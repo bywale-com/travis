@@ -1,0 +1,222 @@
+# Travis Company OS v0.1, as Tessera reads it. STATE-MODEL.md explains it, check-rules.mjs tests it.
+# Controls that begin with "World" are not on screen. They stand for something outside answering.
+things:
+  Sign in: { kind: control }
+  Sign out: { kind: control }
+  Establish: { kind: control }
+  Deploy: { kind: control }
+  Send: { kind: control }
+  Stop: { kind: control }
+  Try again: { kind: control }
+  End conversation: { kind: control }
+  Edit brief: { kind: control }
+  Save: { kind: control }
+  Discard: { kind: control }
+  Keep mine: { kind: control }
+  Take theirs: { kind: control }
+  Confirm: { kind: control }
+  Dismiss: { kind: control }
+  Withdraw: { kind: control }
+  Show source: { kind: control }
+  Back to where I was: { kind: control }
+
+  World accepts company: { kind: control }
+  World refuses company: { kind: control }
+  World accepts agent: { kind: control }
+  World refuses agent: { kind: control }
+  World answer arrives: { kind: control }
+  World answer fails: { kind: control }
+  World agent saves the brief: { kind: control }
+  World agent proposes a decision: { kind: control }
+  World accepts edit: { kind: control }
+  World refuses edit: { kind: control }
+
+  Session: { kind: record, states: [signed out, signed in] }
+  Company: { kind: record, states: [none, saving, not saved, established] }
+  Agent: { kind: record, states: [none, saving, not saved, deployed] }
+  Conversation: { kind: record, states: [none, open, ended] }
+  Turn: { kind: record, states: [none, working, answered, failed, stopped] }
+  Brief: { kind: record, states: [none, first revision, later revision] }
+  Edit: { kind: record, states: [none, writing, saving, not saved, clash] }
+  Decision: { kind: record, states: [none, proposed, confirmed, dismissed, withdrawn] }
+  View: { kind: record, states: [mine, at the source] }
+
+  Turn status: { kind: label }
+  Save status: { kind: label }
+  Decision status: { kind: label }
+
+  App:
+    kind: pane
+    states: [Sign in, Name the company, Deploy the agent, Workspace]
+
+lines:
+  # getting in
+  - when Sign in is pressed, Session becomes signed in
+  - when Sign out is pressed, Session becomes signed out
+  - when Sign out is pressed, View becomes mine
+  - while Session is signed in, Sign in is off
+  - while Session is signed out, Sign out is off
+  - App shows Sign in while Session is signed out
+  - App shows Workspace while Agent is deployed
+  - App shows Deploy the agent while Company is established
+  - App shows Name the company the rest of the time
+
+  # establish
+  - when Establish is pressed, Company becomes saving
+  - when World accepts company is pressed, Company becomes established
+  - when World refuses company is pressed, Company becomes not saved
+  - while Session is signed out, Establish is off
+  - while Company is saving, Establish is off
+  - while Company is established, Establish is off
+  - while Company is none, World accepts company is off
+  - while Company is not saved, World accepts company is off
+  - while Company is established, World accepts company is off
+  - while Company is none, World refuses company is off
+  - while Company is not saved, World refuses company is off
+  - while Company is established, World refuses company is off
+
+  # deploy
+  - when Deploy is pressed, Agent becomes saving
+  - when World accepts agent is pressed, Agent becomes deployed
+  - when World refuses agent is pressed, Agent becomes not saved
+  - while Session is signed out, Deploy is off
+  - while Company is none, Deploy is off
+  - while Company is saving, Deploy is off
+  - while Company is not saved, Deploy is off
+  - while Agent is saving, Deploy is off
+  - while Agent is deployed, Deploy is off
+  - while Agent is none, World accepts agent is off
+  - while Agent is not saved, World accepts agent is off
+  - while Agent is deployed, World accepts agent is off
+  - while Agent is none, World refuses agent is off
+  - while Agent is not saved, World refuses agent is off
+  - while Agent is deployed, World refuses agent is off
+
+  # converse
+  - when Send is pressed, Conversation becomes open
+  - when Send is pressed, Turn becomes working
+  - when Try again is pressed, Turn becomes working
+  - when Stop is pressed, Turn becomes stopped
+  - when World answer arrives is pressed, Turn becomes answered
+  - when World answer fails is pressed, Turn becomes failed
+  - when End conversation is pressed, Conversation becomes ended
+  - when Conversation becomes ended, Turn becomes none
+  - while Session is signed out, Send is off
+  - while Agent is none, Send is off
+  - while Agent is saving, Send is off
+  - while Agent is not saved, Send is off
+  - while Turn is working, Send is off
+  - while Session is signed out, Stop is off
+  - while Turn is none, Stop is off
+  - while Turn is answered, Stop is off
+  - while Turn is failed, Stop is off
+  - while Turn is stopped, Stop is off
+  - while Session is signed out, Try again is off
+  - while Turn is none, Try again is off
+  - while Turn is working, Try again is off
+  - while Turn is answered, Try again is off
+  - while Session is signed out, End conversation is off
+  - while Conversation is none, End conversation is off
+  - while Conversation is ended, End conversation is off
+  - while Turn is working, End conversation is off
+  - while Turn is none, World answer arrives is off
+  - while Turn is answered, World answer arrives is off
+  - while Turn is failed, World answer arrives is off
+  - while Turn is stopped, World answer arrives is off
+  - while Turn is none, World answer fails is off
+  - while Turn is answered, World answer fails is off
+  - while Turn is failed, World answer fails is off
+  - while Turn is stopped, World answer fails is off
+  - Turn status shows Turn
+
+  # the brief, written by the agent
+  - when World agent saves the brief is pressed, Brief becomes first revision, only if Brief is none
+  - when World agent saves the brief is pressed, Brief becomes later revision, only if Brief is first revision
+  - when World agent saves the brief is pressed, Edit becomes clash, only if Edit is writing
+  - when World agent saves the brief is pressed, Edit becomes clash, only if Edit is not saved
+  - while Turn is none, World agent saves the brief is off
+  - while Turn is answered, World agent saves the brief is off
+  - while Turn is failed, World agent saves the brief is off
+  - while Turn is stopped, World agent saves the brief is off
+  - while Edit is saving, World agent saves the brief is off
+
+  # the brief, written by you
+  - when Edit brief is pressed, Edit becomes writing
+  - when Save is pressed, Edit becomes saving
+  - when Discard is pressed, Edit becomes none
+  - when World accepts edit is pressed, Edit becomes none
+  - when World accepts edit is pressed, Brief becomes later revision
+  - when World refuses edit is pressed, Edit becomes not saved
+  - when Keep mine is pressed, Edit becomes saving
+  - when Take theirs is pressed, Edit becomes none
+  - while Session is signed out, Edit brief is off
+  - while Brief is none, Edit brief is off
+  - while Edit is writing, Edit brief is off
+  - while Edit is saving, Edit brief is off
+  - while Edit is not saved, Edit brief is off
+  - while Edit is clash, Edit brief is off
+  - while Session is signed out, Save is off
+  - while Edit is none, Save is off
+  - while Edit is saving, Save is off
+  - while Edit is clash, Save is off
+  - while Session is signed out, Discard is off
+  - while Edit is none, Discard is off
+  - while Edit is saving, Discard is off
+  - while Edit is clash, Discard is off
+  - while Session is signed out, Keep mine is off
+  - while Edit is none, Keep mine is off
+  - while Edit is writing, Keep mine is off
+  - while Edit is saving, Keep mine is off
+  - while Edit is not saved, Keep mine is off
+  - while Session is signed out, Take theirs is off
+  - while Edit is none, Take theirs is off
+  - while Edit is writing, Take theirs is off
+  - while Edit is saving, Take theirs is off
+  - while Edit is not saved, Take theirs is off
+  - while Edit is none, World accepts edit is off
+  - while Edit is writing, World accepts edit is off
+  - while Edit is not saved, World accepts edit is off
+  - while Edit is clash, World accepts edit is off
+  - while Edit is none, World refuses edit is off
+  - while Edit is writing, World refuses edit is off
+  - while Edit is not saved, World refuses edit is off
+  - while Edit is clash, World refuses edit is off
+  - Save status shows Edit
+
+  # decisions
+  - when World agent proposes a decision is pressed, Decision becomes proposed
+  - when Confirm is pressed, Decision becomes confirmed
+  - when Dismiss is pressed, Decision becomes dismissed
+  - when Withdraw is pressed, Decision becomes withdrawn
+  - while Turn is none, World agent proposes a decision is off
+  - while Turn is answered, World agent proposes a decision is off
+  - while Turn is failed, World agent proposes a decision is off
+  - while Turn is stopped, World agent proposes a decision is off
+  - while Decision is proposed, World agent proposes a decision is off
+  - while Decision is confirmed, World agent proposes a decision is off
+  - while Decision is dismissed, World agent proposes a decision is off
+  - while Decision is withdrawn, World agent proposes a decision is off
+  - while Session is signed out, Confirm is off
+  - while Decision is none, Confirm is off
+  - while Decision is confirmed, Confirm is off
+  - while Decision is dismissed, Confirm is off
+  - while Decision is withdrawn, Confirm is off
+  - while Session is signed out, Dismiss is off
+  - while Decision is none, Dismiss is off
+  - while Decision is confirmed, Dismiss is off
+  - while Decision is dismissed, Dismiss is off
+  - while Decision is withdrawn, Dismiss is off
+  - while Session is signed out, Withdraw is off
+  - while Decision is none, Withdraw is off
+  - while Decision is proposed, Withdraw is off
+  - while Decision is dismissed, Withdraw is off
+  - while Decision is withdrawn, Withdraw is off
+  - Decision status shows Decision
+
+  # following a relationship, and coming back
+  - when Show source is pressed, View becomes at the source
+  - when Back to where I was is pressed, View becomes mine
+  - while Session is signed out, Show source is off
+  - while Decision is none, Show source is off
+  - while View is at the source, Show source is off
+  - while View is mine, Back to where I was is off

@@ -1,0 +1,131 @@
+# Travis Company OS v0.1: state model
+
+**Status:** for founder review, with the [PRD](PRD.md).
+
+The states and rules are in [`rules.yaml`](rules.yaml), written in Tessera's language, so the same text can go into the TRAVIS project. [`check-rules.mjs`](check-rules.mjs) plays them on Tessera's own engine:
+
+```sh
+node docs/company-os/v0.1/check-rules.mjs <a Tessera checkout, after npm ci>
+```
+
+**What was run on 25 December 2026**, with Tessera at `2bcdc21`: 9 stories, and 13 promises in all 714 situations that any order of presses can reach. All passed. Each promise was then broken on purpose, and noticed.
+
+This proves that the rules agree with each other. It proves nothing about an app, because there is none yet.
+
+## 1. Four kinds of state
+
+| Kind | Here | Who decides |
+|---|---|---|
+| **View** | Zoom, the focused card, an open list, the palette | You. No rule reads it |
+| **Context** | Signed in, which company and agent, the open conversation, whether you are at a source | You. It decides what an action is about |
+| **Record** | Company, agent, conversation, turn, revision, decision | The database, once it has confirmed |
+| **Outside** | The model answering or failing, a save confirmed or refused, the connection, the clock | Not us. Every one of them can also stay silent |
+
+Only a record can make the page say that something is done.
+
+## 2. What each thing can be, and what moves it
+
+| Thing | From → to | Moved by |
+|---|---|---|
+| **Session** | signed out → signed in | The personal link |
+| | signed in → signed out | Sign out, or the link replaced |
+| **Company** | none → saving | Establish |
+| | saving → established · not saved | The database answers |
+| | not saved → saving | Establish again |
+| **Agent** | none → saving | Deploy. Only with an established company |
+| | saving → deployed · not saved | The database answers |
+| | not saved → saving | Deploy again |
+| **Conversation** | none, ended → open | Your next message |
+| | open → ended | End conversation. Not while a turn works |
+| **Turn** | none, answered, failed, stopped → working | Send, which makes a new turn |
+| | failed, stopped → working | Try again, on the same turn |
+| | working → answered | The whole answer is saved |
+| | working → failed | The model fails, time runs out, or the server stops |
+| | working → stopped | Stop |
+| **Brief** | none → first revision → later revision | A save by the agent or by you, confirmed |
+| **Edit** (your writing) | none → writing | Edit brief |
+| | writing, not saved → saving | Save |
+| | saving → none · not saved | The database answers |
+| | writing, not saved → clash | The agent saved meanwhile |
+| | clash → saving · none | Keep mine · Take theirs |
+| | writing, not saved → none | Discard |
+| **Decision** | none → proposed | The agent proposes |
+| | proposed → confirmed · dismissed | You |
+| | confirmed → withdrawn | You |
+| **View** | mine ⇄ at the source | Show source, Back to where I was |
+
+**A person's own decision** (`talk.record`) goes from none to confirmed in one step, because you word it and confirm it yourself.
+
+**Saving is not only a wait.** If no answer comes, the page does not know. It asks what happened with the same mark, and shows that. It never turns silence into success or failure.
+
+## 3. Which place you see
+
+The first that is true:
+
+1. Signed out: **Sign in**
+2. An agent is deployed: **Workspace**
+3. The company is established: **Deploy the agent**
+4. Otherwise: **Name the company**
+
+It is worked out from the records each time, so a refresh or another computer lands in the right place.
+
+## 4. The example, step by step
+
+| # | What happens | What is true after |
+|---|---|---|
+| 1 | You establish Omcoda and deploy the agent | Workspace. No conversation, no brief |
+| 2 | "Draft a discovery brief for the first interview" | Conversation open. Turn working |
+| 3 | The agent saves | Brief: revision 1, from this turn. Turn still working |
+| 4 | The agent proposes "Start with who pays for downtime" | Decision: proposed. It does not count yet |
+| 5 | The answer is whole | Turn answered |
+| 6 | You press Confirm | Decision: confirmed, with that message as its source |
+| 7 | You rewrite the first question and save | Revision 2, by you. Revision 1 unchanged |
+| 8 | You end the conversation and sign out | Conversation ended. Everything else as it was |
+| 9 | You sign in | Workspace. The same agent, brief and decision |
+| 10 | "What is our first question, and why?" | A new conversation. The agent was given the brief and the decision, not the old messages. This is O17 |
+
+## 5. The same moment, going wrong
+
+| When | And then | What is true |
+|---|---|---|
+| Step 2 | The model fails | Turn failed. No brief. Try again works on the same message |
+| After step 3 | You press Stop | Turn stopped. Revision 1 stays, and the turn says so |
+| After step 3 | The server stops | Within 30 seconds the turn is failed. Revision 1 stays |
+| Step 5 | You had closed the page | The same as if you had stayed |
+| Step 7 | The save is refused | Edit not saved. The latest is still revision 1 |
+| Step 7 | The agent saved revision 2 meanwhile | Clash. Keep mine makes yours revision 3 |
+
+## 6. Promises
+
+Checked in every situation:
+
+- Nothing of the company is shown, or can be used, signed out.
+- There is no agent without a company.
+- A deployed agent stays deployed, and is never deployed twice.
+- An established company stays.
+- One turn at a time.
+- Only a real answer makes a turn answered.
+- The brief never goes back to an earlier state.
+- The brief changes only when a save is confirmed.
+- What you are writing goes only by a confirmed save, Discard or Take theirs.
+- Only you confirm a decision.
+- Ending a conversation keeps the brief and the decisions.
+- Following a relationship and coming back changes nothing else.
+- Signing in or out changes no record.
+
+Not in the rules, so the app's own tests must prove them:
+
+- The agent never writes its mandate.
+- A saved revision never changes.
+- A late answer from a turn that was stopped or tried again changes nothing.
+- No request ever reaches another company's records.
+- Asking twice with the same mark makes one.
+
+## 7. Where the rules and the app differ
+
+- **How many.** The rules have one turn, one decision and three states of the brief. The app has many turns and decisions, and numbered revisions.
+- **Two saves at the same instant.** The rules do not let the agent save while your save is on its way. In the app it can happen. The database lets one in, and the other becomes a clash.
+- **Not known yet** is part of "saving" and "working" here. On the page it is said in words after a few seconds.
+- **Your own decision, restoring a revision, renaming and changing the mandate** are not in the rules. They use the same saving as the brief.
+- **What the answer says** is not a state. Nothing here can prove that an answer is good.
+- Controls that begin with **World** stand for the outside. They are never drawn.

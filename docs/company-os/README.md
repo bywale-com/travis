@@ -4,7 +4,9 @@
 
 Omcoda is the first company. Its first agent has the role of an Ogent, responsible for commercial origination. Open the workspace to talk with that agent, inspect its work and make decisions in context.
 
-[Product vision](VISION.md) · [First version proposal](v0.1/PRD.md) · [How to develop it with Tessera](PROCESS.md)
+[Product vision](VISION.md) · [How to develop it with Tessera](PROCESS.md)
+
+**v0.1, for founder review:** [PRD](v0.1/PRD.md) · [State model](v0.1/STATE-MODEL.md) · [Data model](v0.1/DATA-MODEL.md) · [Rules](v0.1/rules.yaml)
 
 ![Plate 05, the Ogent working on a cold storage opportunity](plates/05-Mission.png)
 
