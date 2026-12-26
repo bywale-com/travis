@@ -7,12 +7,15 @@ import {
 import { describeServerError } from "@/lib/http";
 import { artifactForProxy } from "@/server/artifacts";
 import { downloadCursorArtifact } from "@/server/cursor-port";
+import { AuthError } from "@/server/api-error";
+import { requireOperator, requireOwnedSession } from "@/server/operator";
 
 export async function GET(
-  _req: Request,
+  req: Request,
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
+    await requireOperator(req);
     const { id } = await ctx.params;
     const artifactId = id.trim();
     if (!artifactId) {
@@ -22,6 +25,8 @@ export async function GET(
     if (!row) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
+    // A file belongs to its room. Someone else's file is not found.
+    await requireOwnedSession(req, row.sessionId);
     if (isHttpArtifactPath(row.path)) {
       return NextResponse.redirect(row.path, 302);
     }
@@ -47,6 +52,12 @@ export async function GET(
       },
     });
   } catch (err) {
+    if (err instanceof AuthError) {
+      return NextResponse.json(
+        { error: err.status === 404 ? "Not found" : err.message },
+        { status: err.status },
+      );
+    }
     console.error("[travis] artifact proxy failed:", err);
     return NextResponse.json(
       { error: describeServerError(err) },

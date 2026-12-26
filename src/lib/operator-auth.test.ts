@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   OPERATOR_COOKIE,
+  TEST_OPERATOR_EMAIL,
+  TEST_SECRET_MIN_LENGTH,
   isOpenDesk,
+  isTestOperatorSecret,
   isOperatorEmail,
   normalizeOperatorEmail,
   operatorLinkPath,
@@ -69,23 +72,30 @@ test("mail copy names the same link, not a code", () => {
   assert.doesNotMatch(body, /password|one-time code/i);
 });
 
-test("open desk: explicit flag, else Vercel production only", () => {
+test("open desk is a flag for local and preview, and never opens production", () => {
   assert.equal(isOpenDesk({}), false);
-  assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: "" }), false);
-  assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: "0" }), false);
-  assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: "1" }), true);
-  assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: "true" }), true);
-  assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: "YES" }), true);
-  assert.equal(isOpenDesk({ VERCEL_ENV: "production" }), true);
-  assert.equal(
-    isOpenDesk({ VERCEL_ENV: "production", TRAVIS_OPEN_DESK: "0" }),
-    false,
-  );
+  for (const v of ["", "0", "no"]) assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: v }), false);
+  for (const v of ["1", "true", "YES"]) {
+    assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: v }), true);
+    assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: v, VERCEL_ENV: "preview" }), true);
+    assert.equal(isOpenDesk({ TRAVIS_OPEN_DESK: v, VERCEL_ENV: "production" }), false);
+  }
+  assert.equal(isOpenDesk({ VERCEL_ENV: "production" }), false);
   assert.equal(isOpenDesk({ VERCEL_ENV: "preview" }), false);
-  assert.equal(
-    isOpenDesk({ VERCEL_ENV: "preview", TRAVIS_OPEN_DESK: "1" }),
-    true,
-  );
+});
+
+test("the walks sign in with a real secret only", () => {
+  const secret = "k".repeat(TEST_SECRET_MIN_LENGTH);
+  const on = { TRAVIS_TEST_OPERATOR_COOKIE: secret };
+  assert.equal(isTestOperatorSecret(secret, on), true);
+  assert.equal(isTestOperatorSecret(`${secret}x`, on), false);
+  assert.equal(isTestOperatorSecret("", on), false);
+  assert.equal(isTestOperatorSecret("", {}), false);
+  assert.equal(isTestOperatorSecret(secret, {}), false);
+  const guessable = [TEST_OPERATOR_EMAIL, "short", `someone-with-a-long-name@example-company.com`];
+  for (const v of guessable) {
+    assert.equal(isTestOperatorSecret(v, { TRAVIS_TEST_OPERATOR_COOKIE: v }), false, v);
+  }
 });
 
 test("cookie header yields the token and ignores neighbors", () => {

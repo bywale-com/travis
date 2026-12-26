@@ -7,8 +7,10 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import {
   OPERATOR_COOKIE,
   OPERATOR_COOKIE_MAX_AGE,
+  TEST_OPERATOR_EMAIL,
   isOpenDesk,
   isOperatorEmail,
+  isTestOperatorSecret,
   normalizeOperatorEmail,
   operatorRoomScope,
   preferredOperator,
@@ -133,26 +135,26 @@ export async function openDeskOperator(): Promise<Operator | null> {
   );
 }
 
-export async function resolveOperator(tokenOrEmail: string): Promise<Operator | null> {
-  const value = tokenOrEmail.trim();
+async function testOperator(): Promise<Operator | null> {
+  const row = await operatorByEmail(TEST_OPERATOR_EMAIL);
+  if (row) return row;
+  await db
+    .insert(operator)
+    .values({ email: TEST_OPERATOR_EMAIL, loginToken: newLoginToken() })
+    .onConflictDoNothing();
+  return operatorByEmail(TEST_OPERATOR_EMAIL);
+}
+
+/**
+ * Only a secret signs you in: the token of a personal link, or the walks' own
+ * secret. An email address is not a secret and never mints an account.
+ */
+export async function resolveOperator(token: string): Promise<Operator | null> {
+  const value = token.trim();
   if (value) {
     const row = await operatorByToken(value);
     if (row) return row;
-    if (isOperatorEmail(value)) {
-      const byEmail = await operatorByEmail(value);
-      if (byEmail) return byEmail;
-      // Auto-create unknown test/operator email on valid format
-      const [created] = await db
-        .insert(operator)
-        .values({
-          email: normalizeOperatorEmail(value),
-          loginToken: newLoginToken(),
-        })
-        .onConflictDoNothing()
-        .returning();
-      if (created) return created;
-      return operatorByEmail(value);
-    }
+    if (isTestOperatorSecret(value)) return testOperator();
   }
   return openDeskOperator();
 }
