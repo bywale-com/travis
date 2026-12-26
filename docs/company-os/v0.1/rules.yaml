@@ -4,6 +4,7 @@ things:
   Sign in: { kind: control }
   Sign out: { kind: control }
   Establish: { kind: control }
+  Go on: { kind: control }
   Deploy: { kind: control }
   Send: { kind: control }
   Stop: { kind: control }
@@ -33,6 +34,7 @@ things:
 
   Session: { kind: record, states: [signed out, signed in] }
   Company: { kind: record, states: [none, saving, not saved, established] }
+  Context: { kind: record, states: [open, done] }
   Agent: { kind: record, states: [none, saving, not saved, deployed] }
   Conversation: { kind: record, states: [none, open, ended] }
   Turn: { kind: record, states: [none, working, answered, failed, stopped] }
@@ -47,7 +49,7 @@ things:
 
   App:
     kind: pane
-    states: [Sign in, Name the company, Deploy the agent, Workspace]
+    states: [Sign in, Name the company, Starting context, Deploy the agent, Workspace]
 
 lines:
   # getting in
@@ -58,7 +60,8 @@ lines:
   - while Session is signed out, Sign out is off
   - App shows Sign in while Session is signed out
   - App shows Workspace while Agent is deployed
-  - App shows Deploy the agent while Company is established
+  - App shows Deploy the agent while Context is done
+  - App shows Starting context while Company is established
   - App shows Name the company the rest of the time
 
   # establish
@@ -75,6 +78,14 @@ lines:
   - while Company is not saved, World refuses company is off
   - while Company is established, World refuses company is off
 
+  # starting context. knowledge.yaml says what happens to the files
+  - when Go on is pressed, Context becomes done
+  - while Session is signed out, Go on is off
+  - while Company is none, Go on is off
+  - while Company is saving, Go on is off
+  - while Company is not saved, Go on is off
+  - while Context is done, Go on is off
+
   # deploy
   - when Deploy is pressed, Agent becomes saving
   - when World accepts agent is pressed, Agent becomes deployed
@@ -83,6 +94,7 @@ lines:
   - while Company is none, Deploy is off
   - while Company is saving, Deploy is off
   - while Company is not saved, Deploy is off
+  - while Context is open, Deploy is off
   - while Agent is saving, Deploy is off
   - while Agent is deployed, Deploy is off
   - while Agent is none, World accepts agent is off

@@ -37,10 +37,10 @@ const story = (says, presses, end) => {
   for (const [k, v] of Object.entries(end)) if (!bad && s(k) !== v) bad = `${k} is ${s(k)}, not ${v}`;
   check(!bad, bad ? `${says}: ${bad}` : says);
 };
-const DEPLOYED = ["Sign in", "Establish", "World accepts company", "Deploy", "World accepts agent"];
+const DEPLOYED = ["Sign in", "Establish", "World accepts company", "Go on", "Deploy", "World accepts agent"];
 const BRIEF = [...DEPLOYED, "Send", "World agent saves the brief", "World agent proposes a decision", "World answer arrives", "Confirm"];
 story("S1 establish and deploy", DEPLOYED, { App: "Workspace", Company: "established", Agent: "deployed" });
-story("S2 a deployment that is not saved can be tried again", ["Sign in", "Establish", "World accepts company", "Deploy", "World refuses agent", "Deploy", "World accepts agent"], { Agent: "deployed" });
+story("S2 a deployment that is not saved can be tried again", ["Sign in", "Establish", "World accepts company", "Go on", "Deploy", "World refuses agent", "Deploy", "World accepts agent"], { Agent: "deployed" });
 story("S3 a failed turn, tried again", [...DEPLOYED, "Send", "World answer fails", "Try again", "World answer arrives"], { Turn: "answered" });
 story("S4 a stopped turn keeps the brief it had saved", [...DEPLOYED, "Send", "World agent saves the brief", "Stop"], { Turn: "stopped", Brief: "first revision" });
 story("S5 an edit that is not saved keeps the last revision", [...BRIEF, "Edit brief", "Save", "World refuses edit"], { Edit: "not saved", Brief: "first revision" });
@@ -50,7 +50,7 @@ story("S8 end, sign out, return", [...BRIEF, "Edit brief", "Save", "World accept
 story("S9 leaving does not stop the work", [...DEPLOYED, "Send", "Sign out", "World agent saves the brief", "World answer arrives", "Sign in"], { Turn: "answered", Brief: "first revision" });
 
 // ── promises. Each looks at one step: what was so before, what was pressed, what is so after.
-const THINGS = ["Session", "Company", "Agent", "Conversation", "Turn", "Brief", "Edit", "Decision", "View", "App"];
+const THINGS = ["Session", "Company", "Context", "Agent", "Conversation", "Turn", "Brief", "Edit", "Decision", "View", "App"];
 const YOURS = (n) => !n.startsWith("world");
 const RANK = { none: 0, "first revision": 1, "later revision": 2 };
 const PROMISES = {
@@ -94,7 +94,7 @@ const swap = (from, to) => { if (!TEXT.includes(from)) throw new Error(`not in r
 const cut = (line) => swap(`  - ${line}\n`, ""), add = (line) => `${TEXT}  - ${line}\n`;
 const BREAKS = {
   "Nothing of the company is shown, or can be used, signed out": cut("while Session is signed out, Send is off"),
-  "There is no agent without a company": cut("while Company is none, Deploy is off"),
+  "There is no agent without a company": cut("while Company is none, Deploy is off").replace("  - while Company is none, Go on is off\n", ""),
   "A deployed agent stays deployed, and is never deployed twice": cut("while Agent is deployed, Deploy is off"),
   "An established company stays": cut("while Company is established, Establish is off"),
   "One turn at a time": cut("while Turn is working, Send is off"),

@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: state model
 
-**Status:** accepted with the [PRD](PRD.md) on 26 December 2026. Slice 1 has a finer model of its own, in review (§2a).
+**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and waits for acceptance. Slice 1 has a finer model of its own, in review (§2a).
 
 The states and rules are in [`rules.yaml`](rules.yaml), written in Tessera's language, so the same text can go into the TRAVIS project. [`check-rules.mjs`](check-rules.mjs) plays them on Tessera's own engine:
 
@@ -8,7 +8,7 @@ The states and rules are in [`rules.yaml`](rules.yaml), written in Tessera's lan
 node docs/company-os/v0.1/check-rules.mjs <a Tessera checkout, after npm ci>
 ```
 
-**What was run on 25 December 2026**, with Tessera at `2bcdc21`: 9 stories, and 13 promises in all 714 situations that any order of presses can reach. All passed. Each promise was then broken on purpose, and noticed.
+**What was run on 26 December 2026**, with Tessera at `eea3467`: 9 stories, and 13 promises in all 716 situations that any order of presses can reach. All passed. Each promise was then broken on purpose, and noticed.
 
 This proves that the rules agree with each other. It proves nothing about an app, because there is none yet.
 
@@ -74,14 +74,41 @@ node docs/company-os/v0.1/check-slice.mjs <a Tessera checkout, after npm ci>
 
 **Saving is not only a wait.** If no answer comes, the page does not know. It asks what happened with the same mark, and shows that. It never turns silence into success or failure.
 
+### 2b. What it works from
+
+These rules are in a file of their own, [`knowledge.yaml`](knowledge.yaml), and [`check-knowledge.mjs`](check-knowledge.mjs) plays them.
+
+| Thing | From → to | Moved by |
+|---|---|---|
+| **Starting context** | open → done | Go on, with files or without |
+| **File** | none → uploading | Add file |
+| | uploading → reading · none | The storage answers |
+| | reading → ready · cannot be read | The reader answers |
+| | cannot be read → reading | Read again |
+| | ready, cannot be read → removed | Remove file |
+| **Access** | none ⇄ read | You, in Setup |
+| **Memory** | none → held | The agent learns, with evidence |
+| | held → corrected | You reword it |
+| | held, corrected → forgotten | You |
+| **Prospect** | none → found | The agent or you |
+| | found → worth approaching · not a fit | The agent or you |
+| | any → any | You |
+| **Connection to Notion** | not connected, stopped → connecting | Connect |
+| | connecting → working · not connected | Notion answers |
+| | working → stopped | Notion no longer takes the key |
+| | connecting, working, stopped → not connected | Disconnect |
+| **Request** | none, answered, dismissed → open | The agent asks |
+| | open → answered · dismissed | You |
+
 ## 3. Which place you see
 
 The first that is true:
 
 1. Signed out: **Sign in**
 2. An agent is deployed: **Workspace**
-3. The company is established: **Deploy the agent**
-4. Otherwise: **Name the company**
+3. The starting context is done: **Deploy the agent**
+4. The company is established: **Starting context**
+5. Otherwise: **Name the company**
 
 It is worked out from the records each time, so a refresh or another computer lands in the right place.
 
@@ -129,6 +156,17 @@ Checked in every situation:
 - Following a relationship and coming back changes nothing else.
 - Signing in or out changes no record.
 
+And in what it works from:
+
+- Only you put in or remove a file you gave.
+- A file is ready only after it was read.
+- The agent has no access that you did not give.
+- Only you correct or forget a memory, and it never comes back by itself.
+- Only you move a prospect to Contacted or Talking.
+- A connection works only after the other side says so.
+- Only you answer or dismiss a request.
+- Removing a file or disconnecting changes no memory and no prospect.
+
 Not in the rules, so the app's own tests must prove them:
 
 - The agent never writes its mandate.
@@ -136,9 +174,12 @@ Not in the rules, so the app's own tests must prove them:
 - A late answer from a turn that was stopped or tried again changes nothing.
 - No request ever reaches another company's records.
 - Asking twice with the same mark makes one.
+- What `talk.used` shows is what was read.
+- With a memory and a decision that differ, the decision is followed. This is about the model's behaviour, so it is tried, not proved.
 
 ## 7. Where the rules and the app differ
 
+- **What the agent works from** is checked apart from the rest: each thing alone, once with the others untouched and once with them in use.
 - **How many.** The rules have one turn, one decision and three states of the brief. The app has many turns and decisions, and numbered revisions.
 - **Two saves at the same instant.** The rules do not let the agent save while your save is on its way. In the app it can happen. The database lets one in, and the other becomes a clash.
 - **Not known yet** is part of "saving" and "working" here. On the page it is said in words after a few seconds.

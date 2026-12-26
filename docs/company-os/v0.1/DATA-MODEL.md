@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: data model
 
-**Status:** accepted with the [PRD](PRD.md) on 26 December 2026. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
+**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and waits for acceptance. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
 
 ## 1. What is kept, and what is not
 
@@ -8,7 +8,10 @@ One question for each state: does it need to survive a refresh, be seen by someo
 
 | State | So |
 |---|---|
-| Company, agent, conversations, turns, revisions, decisions | **Database** |
+| Company, agent, conversations, turns, files, versions, prospects, decisions, access, requests | **Database** |
+| The originals of uploaded files | **File storage**, not reachable from outside. The database holds their address and their text |
+| Memories | **The memory service** (PRD D20). Your corrections, and what is forgotten: **database**, and they win |
+| Keys of connections | **Secret storage of the server**. Never in a record, a log, a page or the model |
 | Where cards sit | **Database**. Your arrangement is there on another computer |
 | Saving, not saved, clash | **Memory of the page.** They are about one attempt |
 | What you are writing and have not saved or sent | **Storage of the browser**, until it is saved, sent or discarded |
@@ -29,11 +32,20 @@ A schema of its own means the new version can be seen, copied or taken out as on
 Every `id` is made by the page or the server before the first attempt, and is the mark that makes asking twice harmless. Every record has the time it was made.
 
 ```text
-company ─── agent ─┬─ conversation ─── turn
-                   ├─ document ─── document_revision ──┐ came from
-                   ├─ decision ─────────────── turn ◄──┘
+company ─┬─ folder ─── file ─── file_version ──── came from ──► turn
+         ├─ prospect ─┬─ person
+         │            └─ prospect_change ──────── came from ──► turn, file_version or page
+         ├─ decision ──────────────────────────── came from ──► turn
+         ├─ connection
+         └─ agent ─┬─ grant ──► folder or connection
+                   ├─ mandate_revision
+                   ├─ conversation ─── turn ─┬─ turn_used ──► anything it read
+                   │                         └─ request
+                   ├─ memory ─── memory_evidence ──► turn, file_version or prospect_change
                    └─ placement
 ```
+
+Above `agent`: what stays if the agent goes. Below it: what is its own.
 
 ### `company`
 
@@ -49,7 +61,7 @@ company ─── agent ─┬─ conversation ─── turn
 | `id`, `company_id`, `name` | One agent for each company in v0.1 |
 | `role` | `ogent` |
 
-Deploying writes the agent, its mandate document and the mandate's first revision **together, or none of them**.
+Deploying writes the agent, its first mandate, its own folder and its grants **together, or none of them**.
 
 ### `conversation`
 
@@ -72,32 +84,99 @@ Deploying writes the agent, its mandate document and the mandate's first revisio
 | `alive_at` | Renewed every 10 seconds while working |
 | `finished_at` | |
 
-### `document`
+### `mandate_revision`
+
+`id`, `agent_id`, `number`, `text`. Written once, by you only.
+
+### `folder`
 
 | Field | Rule |
 |---|---|
-| `id`, `agent_id`, `kind` | `mandate` or `brief`. One of each for an agent |
-| `title` | |
-| `latest` | The number of the latest revision |
+| `id`, `company_id`, `name` | No name twice in one parent |
+| `parent_id` | Empty at the top |
+| `made_for_agent_id` | Only for an agent's own folder. That one agent may write there, and no other |
 
-### `document_revision`
-
-Written once. No code changes or removes one.
+### `file`
 
 | Field | Rule |
 |---|---|
-| `id`, `document_id`, `number` | 1, 2, 3 …. No number twice in a document |
-| `text` | The whole text, as Markdown. At most 100,000 characters |
-| `saved_by` | `person` or `agent`. For a mandate, only `person` |
+| `id`, `folder_id`, `name` | |
+| `kind` | `given`, which you put in, or `written`, a document made here |
+| `latest` | The number of the latest version |
+| `removed_at` | Hides it and stops the agent reading it. The record stays, so evidence can say what is gone |
+
+The discovery brief is a `written` file in the agent's own folder.
+
+### `file_version`
+
+Written once. No code changes or removes one, except that removing a file for good empties `text` and `stored_at`.
+
+| Field | Rule |
+|---|---|
+| `id`, `file_id`, `number` | 1, 2, 3 …. No number twice in a file |
+| `stored_at` | Where the original is. Only for `given` |
+| `text` | What the agent reads. For `written` the whole text, as Markdown, at most 100,000 characters |
+| `reading` | `waiting`, `reading`, `ready`, `failed`. Always `ready` for `written` |
+| `problem` | Only when `failed`: `locked`, `damaged`, `too_large`, `only_pictures`, `kind` |
+| `saved_by` | `person` or `agent`. For `given`, only `person` |
 | `turn_id` | The turn it came from. Always there when the agent saved it |
 | `decision_id` | The confirmed decision that led to it, if the agent named one |
 | `restored_from` | The number it was brought back from, if it was |
+
+Passages for searching are made from `text` and can be made again, so they are not a record.
+
+### `prospect`
+
+| Field | Rule |
+|---|---|
+| `id`, `company_id`, `name`, `place` | |
+| `website` | Two prospects never have the same one. That is how a double is noticed |
+| `stage` | `found`, `worth_approaching`, `contacted`, `talking`, `not_a_fit`. Only a person sets `contacted` or `talking` |
+| `why` | One or two sentences |
+
+`person`: `prospect_id`, `name`, `role`, `reach`. `prospect_change`: which field, from what, to what, by whom, and the source. Required when the agent made it.
+
+### `connection`
+
+| Field | Rule |
+|---|---|
+| `id`, `company_id`, `service` | `notion` in v0.1 |
+| `account` | Whose it is, as the service names it |
+| `state` | `connecting`, `working`, `stopped`, `disconnected` |
+| `key_name` | The name of the secret. Never the key |
+| `checked_at` | When it last answered |
+
+### `grant`
+
+`agent_id`, one folder **or** one connection, `may`: `read`, or `write` for its own folder only. No row means no access. A folder's grant counts for the folders in it.
+
+### `memory`
+
+What we keep beside the memory service.
+
+| Field | Rule |
+|---|---|
+| `id`, `agent_id`, `service_id` | Which one it is there |
+| `kind` | `fact` or `conclusion` |
+| `text` | As learned |
+| `your_text` | Your wording. When there is one, it is the only one the agent is told |
+| `state` | `held`, `corrected`, `forgotten` |
+
+`memory_evidence`: what it rests on, and the exact words. A memory without evidence cannot be saved. A forgotten memory keeps its evidence, so the same evidence does not bring it back.
+
+### `turn_used`
+
+`turn_id`, what was read (file version, prospect, memory, decision, page or search), and the words. The server writes it while reading, never the model.
+
+### `request`
+
+`id`, `turn_id`, `needs` (`file`, `folder`, `connection` or `answer`), `text`, `state` (`open`, `answered`, `dismissed`). At most one open for each agent.
 
 ### `decision`
 
 | Field | Rule |
 |---|---|
-| `id`, `agent_id` | |
+| `id`, `company_id`, `agent_id` | The company's. The agent is the one it came up with |
 | `text` | The words that count, at most 500 characters |
 | `proposed_text` | What the agent proposed, if you changed the words |
 | `proposed_by` | `person` or `agent` |
@@ -113,9 +192,11 @@ Written once. No code changes or removes one.
 
 | Line | Comes from |
 |---|---|
-| Revision **written in** a conversation | `document_revision.turn_id` |
+| Revision **written in** a conversation | `file_version.turn_id` |
 | Decision **decided in** a conversation | `decision.source_turn_id` |
-| Revision **because of** a decision | `document_revision.decision_id` |
+| Revision **because of** a decision | `file_version.decision_id` |
+| Memory **learned from** something | `memory_evidence` |
+| Answer **used** something | `turn_used` |
 
 Each is a real reference in the database, so a line can never point at something that is not there. A general table of relationships comes when things may be linked freely (PRD D11).
 
@@ -126,6 +207,8 @@ Each is a real reference in the database, so a line can never point at something
 - **While it works.** The work runs on the server and does not need the page. It renews `alive_at`.
 - **Everything a turn writes** — an answer, a revision, a proposal — counts only if that turn is still `working` on the same `attempt`. This is what makes a late answer harmless.
 - **Interrupted.** A turn that is `working` with an `alive_at` older than 30 seconds is marked `failed: interrupted` by whoever looks next. No timer is needed.
+- **Reading a file.** The upload is confirmed before reading begins. Reading runs on the server. One that stops half way is begun again, at most three times.
+- **Taking an access away** counts at the next use, because the grant is looked up each time. What was read already stays in `turn_used`.
 - **Settling a decision** works only from the state it is in, so the second of two windows is refused.
 
 ## 6. Doing things twice
@@ -139,18 +222,22 @@ Each is a real reference in the database, so a line can never point at something
 | The same revision sent again | The same revision |
 | Try again pressed twice | One attempt |
 | Confirm pressed twice | Confirmed once |
+| The same file added again to the same folder | You are asked: a new version, or both |
+| The same company found again | The prospect that is there, with a new source |
 
 ## 7. Who can reach it
 
 - **Signing in.** Only the secret of a personal link, for an address on the allowlist (`TRAVIS_OPERATOR_EMAIL`, `TEST_EMAIL_TO`). An email address as the cookie is refused. There is no way in without signing in, whatever `TRAVIS_OPEN_DESK` says. The allowlist is checked too, because the existing app can make accounts for addresses that are not on it.
 - **More than one address of yours** on the allowlist opens the same company, as it opens the same rooms today.
 - **Every request** finds its company from who is signed in, then the record within that company. A record of another company is answered as "not found".
-- **The agent's abilities** are made for one agent and one turn on the server. The model gives a text and a revision number, never an identity.
-- **What leaves.** The mandate, the brief, confirmed decisions and the open conversation go to the model provider with each turn. Nothing goes anywhere else. Logs hold marks, states and times, never messages, briefs or mandates.
+- **The agent's abilities** are made for one agent and one turn on the server, and look up the grant at every use.
+- **Originals** are given only through the server, after the same check.
+- **Identity.** The model gives a text and a revision number, never an identity.
+- **What leaves.** To the model provider, with each turn: the mandate, confirmed decisions, the open conversation, the memories that bear on it, and the parts of files and prospects it read. For learning, the memory service sends the turn to a model too. To the web search: the words it searches for. To Notion: which page to read. Nothing goes anywhere else. Logs hold marks, states and times, never messages, briefs or mandates.
 
 ## 8. How long
 
-Everything is kept until the founder decides otherwise. Nothing in v0.1 removes a record. Copies for safety are the database's own. Whether they are on has not been checked.
+Everything is kept until the founder decides otherwise. Nothing in v0.1 removes a record, except a file you remove for good. Copies for safety are the database's own. Whether they are on has not been checked.
 
 ## 9. Bringing it in
 

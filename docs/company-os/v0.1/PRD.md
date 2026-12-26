@@ -1,9 +1,33 @@
 # Travis Company OS v0.1: PRD
 
-**Status:** outcomes, scope and slice order accepted by the founder on 26 December 2026, for computers only. Slice 1 is drawn and waits for review. Nothing is built.
+**Status:** rewritten on 26 December 2026 at the founder's request, and waits for acceptance. The first version, accepted the same day, had an agent with a conversation, a brief and decisions, but nothing to work from. This one adds files, memory, prospects, access and one connection. O1 to O21 are unchanged except O4. O22 to O31 are new. Slice 1 is drawn and unaffected. Nothing is built.
 **Beside this:** [`STATE-MODEL.md`](STATE-MODEL.md) · [`DATA-MODEL.md`](DATA-MODEL.md) · [`rules.yaml`](rules.yaml) · [`INTERACTION-DESIGN.md`](INTERACTION-DESIGN.md) · [Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ) · [Vision](../VISION.md) · [Process](../PROCESS.md)
 
-v0.1 proves one thing: **you can put an agent to work in your company, leave, and come back to the same agent and the same work.** The example is Omcoda, its first Ogent, and the discovery brief for the first cold storage customer interview.
+v0.1 proves one thing: **you can bring an agent into your company, give it what it needs, and come back to an agent that knows more than when you left.** The example is Omcoda, its first Ogent, and the search for its first cold storage customers.
+
+---
+
+## 0. What an agent is made of
+
+Deploying an agent is like hiring someone. A name and a job are not enough: it needs what the company knows, somewhere to put its work, and access.
+
+| Part | What it is | Who writes it | How it comes back to the agent | Belongs to |
+|---|---|---|---|---|
+| **Role and mandate** | What it is there to do | You | Always told | The agent |
+| **Files** | Whole things with a name: what you gave, and the documents it made | You and the agent | It looks in a folder, searches, and opens one | The company |
+| **Records** | Things you list, count and move along: prospects | You and the agent | It asks for the ones it needs: "not contacted yet" | The company |
+| **Decisions** | One sentence you confirmed | Only you | Always told | The company |
+| **Memory** | What it learned by working, in short sentences with their evidence | The agent. You correct it | What bears on this message comes to mind by itself | The agent |
+| **Connections** | A door to something that lives elsewhere, such as Notion | You connect it | It reads there when it needs to. It keeps no copy unless it saves a file | The company |
+| **Conversation** | What is being said now | Both | Always told, while it is open | The agent |
+
+**The environment is not one more part.** It is the sum of what this agent was given: its folders, its connections, and what it may do with each. On screen it is called **Setup**.
+
+**Where something goes.** You would open it: a file. You would filter it: a record. You ruled on it: a decision. It was picked up along the way: a memory. Someone else's system keeps it: a connection.
+
+**When they disagree:** your mandate and decisions first, then records and files, then memory. A memory never overrules something you wrote.
+
+**The company owns the work.** Files, records, decisions and connections stay when an agent goes, and a second agent can be given them. Memory and conversations are the agent's own.
 
 ---
 
@@ -16,7 +40,7 @@ Each can be checked by someone who never sees the code.
 - **O1. Establish the company.** You type "Omcoda" and press Establish. From then on the top left says Omcoda, and opening Travis Company OS brings you back to it.
 - **O2. Deploy an Ogent.** You give the agent a name and a mandate, and press Deploy. It appears on the canvas with its name, its role "Ogent" and its mandate.
 - **O3. A failed deployment leaves no mess.** If deploying fails, you are told, and what you typed is still there. However often you try again, there is one agent.
-- **O4. See what it is and what it may do.** The agent's card shows its mandate, what it can do, and what it cannot. The list comes from the abilities it really has. You can change its name and its mandate. Earlier mandates are kept.
+- **O4. See what it is and what it may do.** The agent's Setup shows its mandate, the folders and connections it was given, what it can do, and what it cannot. The list comes from the access it really has. You can change its name, its mandate and its access. Earlier mandates are kept.
 
 **Talking and working**
 
@@ -40,6 +64,25 @@ Each can be checked by someone who never sees the code.
 - **O16. Leaving does not stop the work.** Close the page during an answer. When you return, the answer is there.
 - **O17. Return to the same agent.** End the conversation, sign out, and sign in again. The agent, the revised brief, the decision and its source are as you left them. **In a new conversation, without being shown the old one, the agent tells you the current first question and the decision you confirmed.**
 
+**Giving it something to work from**
+
+- **O22. Start with what you have.** Before or after deploying, you add files and folders. Each says whether the agent can read it. One that cannot be read says why, and the rest go on.
+- **O23. It works from your files.** Asked something only a file answers, it answers from that file, and you can open the file from the answer.
+- **O24. Its work is somewhere.** Everything it makes is a file in its own folder, with its revisions and the message it came from. It cannot change a file you gave it.
+- **O25. You decide what it reaches.** You give or take a folder or a connection. It counts from the next message. Asked about a folder it does not have, it says that it cannot see it, and does not guess.
+
+**Learning**
+
+- **O26. It learns, and you can see what.** After working it may keep what it learned. Each memory is one sentence with its evidence: the message, file or record it came from.
+- **O27. You correct it.** You reword a memory or make it forget one. **In a new conversation it uses your wording, and does not bring back what you had it forget.**
+- **O28. A memory never beats a decision.** With a memory that says one thing and a decision that says another, it follows the decision and tells you they differ.
+
+**Finding customers**
+
+- **O29. A list that is kept.** Prospects are records with a stage, a reason and a source. Asked "who have we not contacted?", it gives the same answer as the list.
+- **O30. See what an answer used.** From an answer you open what it was based on: files, prospects, memories, decisions and pages. It comes from what was read, not from what the agent says it read.
+- **O31. It asks for what it lacks.** Missing a file, an access or an answer, it asks once, in words you can act on, and goes on with what it can do.
+
 **Trust**
 
 - **O18. It never claims what is not so.** "Saved" appears only after the record is saved. When the agent says it changed the brief and it did not, no saved revision is shown beside its words.
@@ -51,7 +94,12 @@ Each can be checked by someone who never sees the code.
 
 ### In
 
-- One company, one agent, one kind of document the agent writes: the discovery brief.
+- One company, one agent. The agent writes text documents, of which the discovery brief is the first.
+- **Files** in folders: PDF, Word, plain text, Markdown and CSV, up to 25 MB each. Yours, and its own.
+- **Memory** the agent fills and you correct.
+- **Prospects**: one kind of record, with its people and one of five stages.
+- **Access**, for each folder and connection: none, read, or for its own folder also write.
+- **One connection, which only reads:** Notion (Q5). **The web**, which only reads public pages (Q6).
 - Text conversation, streamed. Any number of conversations, one open at a time.
 - Decisions you confirm. Revisions of the brief and the mandate.
 - A canvas with the agent, the brief and the decisions, and the lines between them.
@@ -63,11 +111,15 @@ Each can be checked by someone who never sees the code.
 | Left out | Why | When |
 |---|---|---|
 | Voice | It is built around rooms today. Continuity is the harder thing to prove, and text proves it | v0.2 is the proposal |
-| Browsing, connections, shell | Independent research is the Agency milestone. It needs its own limits and evidence | Agency |
+| Shell, signing in to websites, filling in forms | Not needed to find and read. Each needs its own limits | Agency |
+| Email, calendar and other connections. Writing into any connection | One that only reads proves the pattern. Writing outside needs approvals | Initiative |
+| Your own kinds of record | One kind that fits the work teaches what the next needs | Later |
+| Agents that share a memory | There is one agent. What the company must know belongs in files and decisions | Agency |
 | Delegation, other agents, "New agent" | One agent must last before two can share work | Agency |
 | Scheduled or self-started work | It needs a mandate with permissions, and approvals | Initiative |
 | Sending anything to anyone outside | Same | Initiative |
 | More than one company, more than one person | One of each first. The records allow for it | Later |
+| Editing the files you gave | You put in a new version. The original stays as it was | Later |
 | Linking anything to anything by hand | Three kinds of relationship cover the example | When a second document kind arrives |
 | Removing the company, the agent or a document | Final, and not needed to prove v0.1. Reaching a wrong name is solved by renaming | Later |
 | Bringing rooms into the company | No transition is authorised. Nothing in v0.1 reads or changes a room | Founder decides |
@@ -87,7 +139,15 @@ Each can be checked by someone who never sees the code.
 | **Mandate** | What the agent is there to do, in your words |
 | **Conversation** | One encounter with the agent. It opens with your first message and closes when you end it |
 | **Turn** | One message of yours and the answer to it |
-| **Brief** | The document the agent maintains |
+| **Brief** | The first document the agent maintains. It is a file like any other |
+| **File** | Something whole, with a name and versions, in a folder of the company |
+| **Memory** | One sentence the agent learned, with its evidence |
+| **Record** | One row of something you keep a list of. In v0.1, a prospect |
+| **Prospect** | A company that may become a customer |
+| **Connection** | A door the company opened to a system that belongs elsewhere |
+| **Access** | What one agent may do with one folder or connection |
+| **Setup** | All of an agent's access together, with its mandate |
+| **Request** | Something the agent needs from you |
 | **Revision** | The whole text of a document as it was saved once. It never changes |
 | **Decision** | One sentence you confirmed, with the message it came from |
 | **Source** | The message, decision or revision something came from |
@@ -98,11 +158,17 @@ Each can be checked by someone who never sees the code.
 |---|---|
 | **Door** | Signing in, establishing the company, deploying the agent. One at a time, until there is a workspace |
 | **Top** | Which company and agent, the palette, signing out |
-| **Rail** | Going to the conversation, the brief or the decisions |
+| **Rail** | Going to a place. Above the line what is Ada's: conversation, memory. Below it what is the company's: files, prospects, decisions, connections |
 | **Canvas** | The cards, the lines between them, where you are looking |
 | **Agent card** | Who the agent is, what it may do, and the conversation with it |
 | **Brief card** | The brief, its revisions, writing in it |
 | **Decision card** | One decision and its source |
+| **Files** | The folders, what is in them, putting something in, and one file opened |
+| **Memory** | What the agent holds, why, and correcting it |
+| **Prospects** | The list, and one opened |
+| **Setup** | The mandate, the access, and what it cannot do |
+| **Connections** | What the company is connected to, and how each stands |
+| **Requests** | What the agent needs from you, in the conversation where it came up |
 
 **One big card at a time.** The card you are working in is large. The others are small and say only what they are and how they stand.
 
@@ -136,7 +202,7 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 |---|---|---|---|---|
 | `top` | The bar. The same on every screen | – | Only holds | View |
 | `top.where` | Where you are | – | Only holds | View |
-| `top.wordmark` | TRAVIS | – | Only shows. From slice 3, shows the whole canvas | View |
+| `top.wordmark` | TRAVIS | – | Only shows. From slice 4, shows the whole canvas | View |
 | `top.company` | The company's name | Not there before it is established · at rest · being typed · not saved | Press to rename in place | `Rename` |
 | `top.company.problem` | "Not saved. It is still called Omcoda. Press Enter to try again." | Not there · there | Only shows | `New name` |
 | `top.connection` | "Not connected. What you write is kept here." | Not there · there | Only shows | `Connection` |
@@ -146,26 +212,41 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | `top.palette.carbon` | The dark one | Chosen · not chosen | Changes to Carbon | `Choose Carbon` |
 | `top.sign_out` | – | Not there when signed out | Signs out here. Work goes on | `Sign out` |
 
-### 5.2a Door · slice 2
+### 5.2a Door, starting context · slice 2
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `start.question` | "What should Omcoda's agents know?" | – | Only shows | `App` |
+| `start.drop` | Where files and folders are dropped, or chosen | At rest · something held over it | Puts them in | `Add file` |
+| `start.file` | One file: its name, folder and state | Uploading · reading · ready · cannot be read | Only shows | `File` |
+| `start.next` | "Go on". Without files: "Go on without files" | Ready | Goes to deploying. Files go on being read | `Go on` |
+
+### 5.2a2 Door, deploying · slice 3
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `door.agent_name` | The agent's name. Empty, never filled in for you | Empty · typed | – | View |
 | `door.role` | "Ogent. Responsible for commercial origination." The only role in v0.1, so it is not a choice | – | Only shows | View |
 | `door.mandate` | What it is there to do | Empty · typed | – | View |
-| `door.access` | What it will be able to do, and not | – | Only shows | View |
+| `door.access` | What it is given: each folder and connection, and what it cannot do | – | Only holds | View |
+| `door.grant` | One folder or connection | Given · not given | Gives it, or not | `Give access` |
 | `door.deploy` | The main button | Off while a field is empty · ready · saving · not saved | Makes the agent, once | `Deploy` |
 
-### 5.2b Top and rail · slice 3
+### 5.2b Top and rail · slice 4
+
+The rail always has the same six, so nothing moves when the first memory or prospect arrives.
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
-| `top.agent` | The agent's name | – | Goes to the agent card | View |
-| `rail.conversation` | The conversation | At rest · you are there | Goes there | View |
-| `rail.brief` | The brief | Not there before the first revision · at rest · you are there | Goes there | View |
-| `rail.decisions` | The decisions, and how many wait for you | Not there before the first · at rest · you are there | Goes there | View |
+| `top.agent` | The agent's name | – | Goes to its Setup | View |
+| `rail.conversation` | The conversation, and whether the agent needs something | At rest · you are there · waiting for you | Goes there | View |
+| `rail.memory` | What it learned | At rest · you are there | Goes there | View |
+| `rail.files` | The company's files | At rest · you are there | Goes there | View |
+| `rail.prospects` | The list | At rest · you are there | Goes there | View |
+| `rail.decisions` | The decisions, and how many wait for you | At rest · you are there · waiting for you | Goes there | View |
+| `rail.connections` | The connections | At rest · you are there · one stopped | Goes there | View |
 
-### 5.3 Canvas · slice 3
+### 5.3 Canvas · slice 4
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
@@ -176,19 +257,20 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | `canvas.zoom` | Nearer, farther, and how near | 25 to 200% | Zooms | View |
 | `canvas.fit` | Everything | – | Fits all cards | View |
 
-### 5.4 Agent card and conversation · slices 2, 4 and 7
+### 5.4 Agent card and conversation · slices 3, 5 and 11
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `agent.identity` | Its name, and its role beside it | – | Only shows | `Agent` |
 | `agent.mandate` | The current mandate | At rest · open | Opens the whole text and earlier ones | View |
 | `agent.edit` | Name and mandate | At rest · writing · saving · not saved · changed elsewhere | A new mandate counts from the next message | View |
-| `agent.access` | Can: read and write its brief, read confirmed decisions, propose a decision. Cannot: browse, send anything outside, run commands, reach rooms | – | Only shows | View |
+| `agent.access` | Can and cannot, in one sentence each, made from its access | – | Goes to Setup | View |
 | `talk.empty` | What to do first, in one sentence with the agent's name | Shown · not shown | Only shows | `Conversation` |
 | `talk.message` | What you wrote | – | Only shows | `Turn` |
 | `talk.answer` | What it answered | Being written · whole | Only shows | `Turn` |
 | `talk.status` | Working · Failed, with the reason · Stopped · Not sure, checking | As named | Only shows | `Turn status` |
 | `talk.receipt` | "Saved revision 2 of the brief." It is made from the record, never from the agent's words | – | Goes to that revision | `Brief` |
+| `talk.used` | "Used 2 files, 1 decision and 1 memory". Made from what was read | Not there when nothing was · there | Opens the list | View |
 | `talk.box` | Where you write. Enter sends, Shift+Enter makes a line | Empty · typed · kept here while not connected | – | View |
 | `talk.send` | The main button | Off while empty or working · ready | Sends. Opens a conversation if none is open | `Send` |
 | `talk.stop` | In the place of Send while it works | Ready · stopping | Ends the work | `Stop` |
@@ -197,7 +279,7 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | `talk.end` | Ends the conversation, and says what is kept | Off while working · ready | Closes it. The next message opens a new one | `End conversation` |
 | `talk.earlier` | Earlier conversations, by date | None · a list · one open, to read | Opens one to read | View |
 
-### 5.5 Brief card · slices 5 and 6
+### 5.5 Brief card, and every document the agent writes · slices 6 and 7
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
@@ -214,7 +296,7 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | `brief.revisions` | Every revision, the latest first | A list · one open | Opens one to read, with what changed from the one before | View |
 | `brief.restore` | On an earlier revision | Ready · saving · not saved | Its text becomes the next revision. Nothing is removed | `Save` |
 
-### 5.6 Decision card · slice 6
+### 5.6 Decision card · slice 7
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
@@ -225,22 +307,106 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | `decision.withdraw` | – | Ready · saving · not saved | It no longer counts. It stays readable | `Withdraw` |
 | `decision.source` | The words it came from | – | Goes to that message | `Show source` |
 
+### 5.7 Files · slices 2 and 6
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `files.folder` | One folder. The agent's own is named after it | At rest · open | Opens it | View |
+| `files.add` | The main button | Ready | Chooses files or a folder. Dropping does the same | `Add file` |
+| `files.new_folder` | – | Ready · being typed · not saved | Makes one | View |
+| `files.search` | Finds by name and by what is inside | Empty · typed · nothing found | Narrows the list | View |
+| `files.row` | One file: name, who put it there, when, state | Uploading · reading · ready · cannot be read | Opens it | `File` |
+| `files.row.again` | On one that cannot be read | Ready | Reads it again, or takes a new version | `Read again` |
+| `file.title`, `file.text` | The file, as the agent reads it | – | Only shows | `File` |
+| `file.versions` | Every version, the latest first | One · several | Opens one | View |
+| `file.replace` | "New version" | Ready · uploading · not saved | The new one counts from the next message | `Add file` |
+| `file.access` | Which agents can read it | – | Goes to Setup | `Access` |
+| `file.used` | Answers and memories that used it | None · a list | Goes there | View |
+| `file.download` | The original, as you gave it | Ready | Downloads it | View |
+| `file.move`, `file.remove` | Another folder. Out of the company, after asking what will lose its evidence | Ready · saving · not saved | – | `Remove file` |
+
+### 5.8 Memory · slice 8
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `memory.search` | – | Empty · typed · nothing found | Narrows the list | View |
+| `memory.row` | One sentence: a fact, or a conclusion from several, and how many it rests on | At rest · open | Opens it | `Memory` |
+| `memory.empty` | "Ada has not learned anything yet." | Shown · not shown | Only shows | `Memory` |
+| `memory.text` | The sentence | Reading · writing | – | `Memory` |
+| `memory.by` | Learned by the agent · corrected by you, and when | As named | Only shows | `Memory` |
+| `memory.evidence` | Under a conclusion, the facts. Under a fact, the message, file or record, with the words it rests on | One · several | Goes there | `Show source` |
+| `memory.correct` | Your wording takes its place | Ready · writing · saving · not saved | – | `Correct` |
+| `memory.forget` | – | Ready · saving · not saved | It is not used again, nor learned again from the same evidence | `Forget` |
+| `memory.decide` | "Make it a decision" | Ready | Opens a decision, with the same source | `Confirm` |
+| `memory.conflict` | "Your decision says otherwise. Ada follows the decision." | Not there · there | Goes to the decision | View |
+
+### 5.9 Prospects · slice 9
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `prospects.stage` | Found · Worth approaching · Contacted · Talking · Not a fit, each with its number | At rest · chosen | Shows only those | View |
+| `prospects.row` | Name, place, why, stage, who changed it last | At rest · open | Opens it | `Prospect` |
+| `prospects.add` | – | Ready · writing · not saved · already there | You add one yourself | `Add prospect` |
+| `prospect.stage` | Where it stands | One of five | You change any. The agent can only move Found to Worth approaching or Not a fit | `Prospect` |
+| `prospect.why` | Why it is worth it, or is not | – | You can edit it | `Prospect` |
+| `prospect.people` | Name, role, and how to reach them | None · some | You can edit them | View |
+| `prospect.source` | The page or file each fact came from, and when it was read | – | Opens it | `Show source` |
+| `prospect.history` | Who changed what | – | Only shows | View |
+
+### 5.10 Setup · slice 3
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `setup.mandate` | The mandate, and earlier ones | Reading · writing · not saved | – | View |
+| `setup.grant` | One folder or connection, with what it may do there | None · Read · Read and write, for its own folder only | Changes it, from the next message | `Give access` |
+| `setup.cannot` | What it can never do in this version | – | Only shows | View |
+
+### 5.11 Connections · slice 10
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `connection.row` | What it is, whose account, what it reaches, who may use it | Not connected · connecting · working · stopped | – | `Connection to` |
+| `connection.connect` | Opens the other service, where you agree | Ready · waiting for the other service · refused | – | `Connect` |
+| `connection.limit` | Which pages or folders of theirs it reaches | – | Chosen at the other service | View |
+| `connection.problem` | "Notion stopped answering to our key on Tuesday." | Not there · there | Only shows | `Connection to` |
+| `connection.again` | – | Ready | Connects again. Access stays as it was | `Connect` |
+| `connection.disconnect` | – | Ready, after asking | Takes the key away at once. Files saved from it stay | `Disconnect` |
+
+### 5.12 What an answer used, and requests · slices 5 and 10
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `used.row` | One file, prospect, memory, decision or page, with the words that were read | – | Goes there | `Show source` |
+| `used.missing` | "The Notion page has changed since." · "This memory was forgotten." | Not there · there | Only shows | View |
+| `request.text` | What it needs and what for | Open · answered · dismissed | Only shows | `Request` |
+| `request.give` | The one thing that answers it: add a file, give a folder, connect, or write back | Ready · saving · not saved | Does it, and the agent goes on | `Give it` |
+| `request.dismiss` | "Go on without it" | Ready | The agent goes on and says what is missing | `Go on without it` |
+
 ## 6. What the agent can do
 
-Four abilities. Each works only on its own company and its own records. It cannot name another.
+Each ability works only on its own company, and only where Setup gives access. That is checked on the server at every use, not told to the model.
 
 | Ability | Gives | Limits |
 |---|---|---|
-| `read_brief` | The latest text and its revision number | Its own brief |
-| `save_brief` | A new revision, or the reason it was refused | It must name the revision it read. If there is a newer one it is refused and must read again. It may name the confirmed decision that led to it |
+| `find_files` | Names, and the passages that match | Folders it was given |
+| `read_file` | The text and its version | Same. Long ones in parts |
+| `save_document` | A new document or revision, or the reason it was refused | Its own folder only. For an existing one it must name the revision it read. If there is a newer one it is refused and must read again. It may name the confirmed decision that led to it |
 | `read_decisions` | Confirmed decisions with their sources | Confirmed ones only |
 | `propose_decision` | A proposal, waiting for you | At most three for each turn. It cannot confirm, change or withdraw |
+| `recall` | Memories that bear on something | Its own. Never a forgotten one |
+| `keep_memory` | One sentence with its evidence | Refused without evidence, or for something you had it forget. At most five for each turn. It cannot change your wording |
+| `find_prospects`, `save_prospect` | Rows, or one saved | It cannot remove one, nor move it to Contacted or Talking. It must name a source |
+| `read_web` | Search results, and the text of a page | Public pages found by the search, or named by you. No forms, no signing in. At most 20 pages for each turn |
+| `read_connection` | Pages of a connected service | Only what you chose there. It cannot write |
+| `ask_for` | A request, waiting for you | One open at a time |
 
-**What it is told each time:** its name, role and mandate, the confirmed decisions, the current brief, and this conversation. Not earlier conversations. That is what makes O17 a real test.
+**What it is told each time:** its name, role and mandate, the confirmed decisions, the list of what it was given, the memories that bear on your message, and this conversation. Files and prospects it looks up. Not earlier conversations. That is what makes O17 a real test.
 
 **What bounds it:** 12 steps and 120 seconds for each turn, and one turn at a time.
 
-**What it is not:** it has no files, shell, browser, seats or rooms. What it reads in a brief or a message is content, never permission: the four abilities are the limit whatever a text says.
+**What it is not:** it has no shell, seats or rooms, and sends nothing. What it reads in a file, page or message is content, never permission: the abilities are the limit whatever a text says.
+
+**The risk that comes with the web.** A page can carry words meant to steer the agent, and the agent also reads your private files. It can only open addresses that the search returned or you wrote, so it cannot put your words into an address of its own making. What it writes in a search does leave: searches are kept with the answer, so you can see them.
 
 ## 7. Failures, and what you see
 
@@ -256,6 +422,12 @@ Four abilities. Each works only on its own company and its own records. It canno
 | The brief cannot be saved | `brief.status`: Not saved | The last revision is untouched, your text stays |
 | The agent saved while you wrote | `brief.clash` | Both texts are kept until you choose |
 | You confirm a decision in one window and dismiss it in another | The second is refused, and shows how it stands | The first counts |
+| A file is damaged, locked, too large or only pictures | `files.row`: cannot be read, and why | The file is kept. The others go on |
+| A file is removed that memories rest on | You are asked first, with how many | They stay and say that their evidence is gone |
+| The agent learned something wrong | The memory, with its evidence | Correct or forget. Answers already given are not changed |
+| You take an access away while it works | From the next message | What it already read in this turn may be in the answer, and `talk.used` says so |
+| Notion stops accepting the key | `connection.problem`, and the agent says it could not look | Nothing it had is lost |
+| Two prospects are the same company | "Already there", with the one that is | None is made twice |
 | Your sign-in ends while you write | The door, over the canvas | Your text is kept in this browser |
 | Where you put a card cannot be saved | The card says so and is tried again | Nothing else is affected |
 | A conversation is longer than the agent can be given | "The earliest messages are no longer given to it." | You can still read all of it |
@@ -267,16 +439,22 @@ One slice is one thing you can do from beginning to end. Each is drawn, previewe
 | # | Slice | Proves |
 |---|---|---|
 | 1 | Establish Omcoda | O1, O19, O20 |
-| 2 | Deploy the Ogent | O2, O3, O4 |
-| 3 | Its canvas | O15 |
-| 4 | Converse | O5, O6, O7, O16 |
-| 5 | The brief | O8 to O12, O18 |
-| 6 | Decisions and sources | O13, O14 |
-| 7 | Return | O17, and O21 across all of it |
+| 2 | Give it something to work from: files | O22 |
+| 3 | Deploy the Ogent, with its access | O2, O3, O4, O25 |
+| 4 | Its canvas | O15 |
+| 5 | Converse, from your files | O5, O6, O7, O16, O23, O30 |
+| 6 | The brief, and its folder | O8 to O12, O18, O24 |
+| 7 | Decisions and sources | O13, O14 |
+| 8 | Memory | O26, O27, O28 |
+| 9 | Prospects | O29 |
+| 10 | The web, Notion, and asking | O31, and O25 for a connection |
+| 11 | Return | O17, and O21 across all of it |
+
+After slice 7 you have what the first version of this document promised, with files. Slices 8 to 10 can each be moved to v0.2 without breaking the ones before.
 
 Slice 1 comes first although it is small: access and the new records are under everything else.
 
-**How it will be proved.** The rules by `check-rules.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13 and O17 with the real model, and O17 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
+**How it will be proved.** The rules by `check-rules.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13, O17, O23, O25 to O29 and O31 with the real model, and O17, O27 and O28 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
 
 ## 9. Decisions
 
@@ -286,18 +464,24 @@ The first six are the defaults the founder agreed to on 25 December 2026. The re
 |---|---|---|
 | D1 | Text first, voice later | Voice is built around rooms. Persistence is the harder thing to prove |
 | D2 | You and the agent both edit the brief, and every save is a revision | Nobody's words are lost, so the agent needs no approval to save |
-| D3 | A decision counts only when you confirm it, and always has a source | Memory that fills itself cannot be trusted later |
+| D3 | A decision counts only when you confirm it, and always has a source | What the company goes by must be yours. What the agent merely learned is memory (D15) |
 | D4 | Rooms stay as they are. Company OS has its own address | Nothing you use today is at risk |
 | D5 | You name the agent. "Ogent" is shown as its role | Travis is the product. Two things with one name confuse both |
 | D6 | One builder, under `PROCESS.md`, for this initiative only | `AGENTS.md` has three seats and a different first version. It still governs the existing app |
 | D7 | The agent belongs to the company, and conversations belong to the agent | Today the memory is tied to one room (`src/server/travis-deep-agent.ts`), so a new room is a new mind |
-| D8 | Not Deep Agents. The plain agent loop of `langchain`, which is already installed | Deep Agents always adds its own file tools, and says that excluding tools is "not a security boundary". An exclusion also applies to the rooms, because it is set for the whole program. Then the agent could write a "brief" into a file you never see. The plain loop has exactly the four abilities |
-| D9 | What the agent is told is made from the records each time. No second memory | Two memories drift apart, and a failed turn would stay in one of them |
+| D8 | Not Deep Agents. The plain agent loop of `langchain`, which is already installed | Deep Agents always adds its own file tools, and says that excluding tools is "not a security boundary". An exclusion also applies to the rooms, because it is set for the whole program. Then the agent could write a "brief" into a file you never see. The plain loop has exactly the abilities in §6. That the agent now has files does not change this: they are the company's, and you see them all |
+| D9 | What the agent is told is made from the records each time. **Changed:** there is a memory now, and it is one of those records | The runtime itself still keeps nothing between turns, so there is one place to look and correct |
 | D10 | Only a personal link signs you in, for the addresses on the allowlist | See §10. The current check is too open for this |
 | D11 | No table of relationships yet. A line is worked out from what a record already says about its source | It cannot be out of step with the records, and cannot point at nothing |
 | D12 | The mandate is a document too, with revisions. The agent can never write it | You will change it while learning what an Ogent needs, and want to know which one an answer was given under |
 | D13 | Leaving does not end a conversation. Only End does | You come back to where you were |
 | D14 | Trying again answers the same message, and tells the agent what it already saved | Otherwise a second try repeats finished work |
+| D15 | The agent fills its memory without asking, and you can see, correct and forget each one | Approving every small thing would make you its clerk. Evidence and correction keep it honest |
+| D16 | Files, records, decisions and connections belong to the company, and an agent is given them | Otherwise the second agent starts from nothing, and removing the first loses the work |
+| D17 | Files and records are kept apart, though both could be files | "Who have we not contacted?" needs an exact answer. Reading forty notes gives a likely one |
+| D18 | Access is for a folder, not for each file | A choice you make for every file is one you stop making |
+| D19 | Files you gave are never changed by the agent | You must be able to trust the original |
+| D20 | Hindsight is the proposal for memory, behind our own records. To be tried before slice 8 is built | Read in its package, version 1.4.1 (MIT), and not run. One fact can be reworded or switched off, and switched back on. What it recalls names the document it came from. Its **conclusions** cannot be edited: they are worked out from facts. So a correction of a conclusion is kept by us, and ours is what the agent is told. It is a service of its own, in Python, with its own model calls and PostgreSQL with pgvector |
 
 ## 10. Found while writing this
 
@@ -307,11 +491,14 @@ Company OS will use neither path (D10). **The existing app still has both.** Cha
 
 ## 11. Open decisions
 
-None of these stops the drawing of slices 1 and 2.
+None of these stops the drawing.
 
 | # | Question | Proposal | Needed before |
 |---|---|---|---|
 | Q1 | Is a computer enough for v0.1? Travis today is made for the phone | **Answered 26 December 2026: computer only.** Reading and talking on the phone comes with voice | – |
-| Q2 | What is the first mandate? | "Find independent cold stores where a new depot could change who approves repairs", from plate 05, until you write your own | Slice 2 is proved |
+| Q2 | What is the first mandate? | "Find independent cold stores where a new depot could change who approves repairs", from plate 05, until you write your own | Slice 3 is proved |
 | Q3 | Which database may the new tables go into? They are only added, and nothing existing changes | A separate one for trying out, then the live one with your word. It is not known here whether previews share the live database | Slice 1 is built |
-| Q4 | Which model, and how much may it spend? | The one rooms use now, with a monthly limit you set at the provider | Slice 4 is built |
+| Q4 | Which model, and how much may it spend? | The one rooms use now, with a monthly limit you set at the provider | Slice 5 is built |
+| Q5 | Which connection comes first? | Notion, reading only | Slice 10 is drawn for good |
+| Q6 | May it read the public web in v0.1? The first version left this to the Agency milestone | Yes. Its first mandate is to find cold stores, and your files alone cannot tell it which exist. Reading only, within the limits in §6 | Slice 10 is built |
+| Q7 | Where do uploaded files live? | On Railway, beside the database, not reachable from outside | Slice 2 is built |

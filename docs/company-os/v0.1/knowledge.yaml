@@ -1,0 +1,161 @@
+# What the agent works from, as Tessera reads it. STATE-MODEL.md §2b explains it, check-knowledge.mjs tests it.
+# Signing in, deploying and conversing are in rules.yaml. Here the agent is deployed and you are signed in.
+# Controls that begin with "World" are not on screen. They stand for the agent or something outside.
+things:
+  Add file: { kind: control }
+  World stores file: { kind: control }
+  World refuses file: { kind: control }
+  World reads file: { kind: control }
+  World cannot read file: { kind: control }
+  Read again: { kind: control }
+  Remove file: { kind: control }
+  Give access: { kind: control }
+  Take access away: { kind: control }
+  World agent learns: { kind: control }
+  Correct: { kind: control }
+  Forget: { kind: control }
+  World agent finds one: { kind: control }
+  Add prospect: { kind: control }
+  World agent judges it worth it: { kind: control }
+  World agent judges it no fit: { kind: control }
+  Move to Contacted: { kind: control }
+  Move to Talking: { kind: control }
+  Connect: { kind: control }
+  World Notion agrees: { kind: control }
+  World Notion refuses: { kind: control }
+  World Notion stops: { kind: control }
+  Disconnect: { kind: control }
+  World agent asks: { kind: control }
+  Give it: { kind: control }
+  Go on without it: { kind: control }
+
+  File: { kind: record, states: [none, uploading, reading, ready, cannot be read, removed] }
+  Access: { kind: record, states: [none, read] }
+  Memory: { kind: record, states: [none, held, corrected, forgotten] }
+  Prospect: { kind: record, states: [none, found, worth approaching, contacted, talking, not a fit] }
+  Connection to Notion: { kind: record, states: [not connected, connecting, working, stopped] }
+  Request: { kind: record, states: [none, open, answered, dismissed] }
+
+lines:
+  # the files
+  - when Add file is pressed, File becomes uploading
+  - while File is uploading, Add file is off
+  - while File is reading, Add file is off
+  - while File is ready, Add file is off
+  - while File is cannot be read, Add file is off
+  - when World stores file is pressed, File becomes reading
+  - while File is none, World stores file is off
+  - while File is reading, World stores file is off
+  - while File is ready, World stores file is off
+  - while File is cannot be read, World stores file is off
+  - while File is removed, World stores file is off
+  - when World refuses file is pressed, File becomes none
+  - while File is none, World refuses file is off
+  - while File is reading, World refuses file is off
+  - while File is ready, World refuses file is off
+  - while File is cannot be read, World refuses file is off
+  - while File is removed, World refuses file is off
+  - when World reads file is pressed, File becomes ready
+  - while File is none, World reads file is off
+  - while File is uploading, World reads file is off
+  - while File is ready, World reads file is off
+  - while File is cannot be read, World reads file is off
+  - while File is removed, World reads file is off
+  - when World cannot read file is pressed, File becomes cannot be read
+  - while File is none, World cannot read file is off
+  - while File is uploading, World cannot read file is off
+  - while File is ready, World cannot read file is off
+  - while File is cannot be read, World cannot read file is off
+  - while File is removed, World cannot read file is off
+  - when Read again is pressed, File becomes reading
+  - while File is none, Read again is off
+  - while File is uploading, Read again is off
+  - while File is reading, Read again is off
+  - while File is ready, Read again is off
+  - while File is removed, Read again is off
+  - when Remove file is pressed, File becomes removed
+  - while File is none, Remove file is off
+  - while File is uploading, Remove file is off
+  - while File is reading, Remove file is off
+  - while File is removed, Remove file is off
+
+  # access
+  - when Give access is pressed, Access becomes read
+  - while Access is read, Give access is off
+  - when Take access away is pressed, Access becomes none
+  - while Access is none, Take access away is off
+
+  # memory
+  - when World agent learns is pressed, Memory becomes held
+  - while Memory is held, World agent learns is off
+  - while Memory is corrected, World agent learns is off
+  - while Memory is forgotten, World agent learns is off
+  - when Correct is pressed, Memory becomes corrected
+  - while Memory is none, Correct is off
+  - while Memory is forgotten, Correct is off
+  - when Forget is pressed, Memory becomes forgotten
+  - while Memory is none, Forget is off
+  - while Memory is forgotten, Forget is off
+
+  # prospects
+  - when World agent finds one is pressed, Prospect becomes found
+  - while Prospect is found, World agent finds one is off
+  - while Prospect is worth approaching, World agent finds one is off
+  - while Prospect is contacted, World agent finds one is off
+  - while Prospect is talking, World agent finds one is off
+  - while Prospect is not a fit, World agent finds one is off
+  - when Add prospect is pressed, Prospect becomes found
+  - while Prospect is found, Add prospect is off
+  - while Prospect is worth approaching, Add prospect is off
+  - while Prospect is contacted, Add prospect is off
+  - while Prospect is talking, Add prospect is off
+  - while Prospect is not a fit, Add prospect is off
+  - when World agent judges it worth it is pressed, Prospect becomes worth approaching
+  - while Prospect is none, World agent judges it worth it is off
+  - while Prospect is worth approaching, World agent judges it worth it is off
+  - while Prospect is contacted, World agent judges it worth it is off
+  - while Prospect is talking, World agent judges it worth it is off
+  - while Prospect is not a fit, World agent judges it worth it is off
+  - when World agent judges it no fit is pressed, Prospect becomes not a fit
+  - while Prospect is none, World agent judges it no fit is off
+  - while Prospect is worth approaching, World agent judges it no fit is off
+  - while Prospect is contacted, World agent judges it no fit is off
+  - while Prospect is talking, World agent judges it no fit is off
+  - while Prospect is not a fit, World agent judges it no fit is off
+  - when Move to Contacted is pressed, Prospect becomes contacted
+  - while Prospect is none, Move to Contacted is off
+  - while Prospect is contacted, Move to Contacted is off
+  - when Move to Talking is pressed, Prospect becomes talking
+  - while Prospect is none, Move to Talking is off
+  - while Prospect is talking, Move to Talking is off
+
+  # the connection
+  - when Connect is pressed, Connection to Notion becomes connecting
+  - while Connection to Notion is connecting, Connect is off
+  - while Connection to Notion is working, Connect is off
+  - when World Notion agrees is pressed, Connection to Notion becomes working
+  - while Connection to Notion is not connected, World Notion agrees is off
+  - while Connection to Notion is working, World Notion agrees is off
+  - while Connection to Notion is stopped, World Notion agrees is off
+  - when World Notion refuses is pressed, Connection to Notion becomes not connected
+  - while Connection to Notion is not connected, World Notion refuses is off
+  - while Connection to Notion is working, World Notion refuses is off
+  - while Connection to Notion is stopped, World Notion refuses is off
+  - when World Notion stops is pressed, Connection to Notion becomes stopped
+  - while Connection to Notion is not connected, World Notion stops is off
+  - while Connection to Notion is connecting, World Notion stops is off
+  - while Connection to Notion is stopped, World Notion stops is off
+  - when Disconnect is pressed, Connection to Notion becomes not connected
+  - while Connection to Notion is not connected, Disconnect is off
+
+  # requests
+  - when World agent asks is pressed, Request becomes open
+  - while Request is open, World agent asks is off
+  - when Give it is pressed, Request becomes answered
+  - while Request is none, Give it is off
+  - while Request is answered, Give it is off
+  - while Request is dismissed, Give it is off
+  - when Go on without it is pressed, Request becomes dismissed
+  - while Request is none, Go on without it is off
+  - while Request is answered, Go on without it is off
+  - while Request is dismissed, Go on without it is off
