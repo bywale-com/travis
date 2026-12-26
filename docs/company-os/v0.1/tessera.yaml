@@ -2,7 +2,7 @@
 # It says when each drawing shows, what each press does, and what is off.
 # The rules themselves are explained in STATE-MODEL.md. Checked by check-tessera.mjs.
 # Things that begin with "World" are not on screen. They stand for the agent, or something outside, answering.
-# Four states have no drawing yet: Decisions, Decision · confirmed, Conversation · answered, Conversation · stopped.
+# Every state of App has its drawing. Three controls are not drawn yet: End conversation, Drag Nordfrost out and Read again.
 look:
   follows: Palette
   colors:
@@ -107,6 +107,7 @@ things:
   Dismiss: { kind: control, drawn: decision.dismiss }
   Withdraw: { kind: control, drawn: decision.withdraw }
   Show source: { kind: control, drawn: decision.source }
+  Open the decision: { kind: control, states: [ready, off], begins: off, drawn: "Decisions › We meet the operations director first. Finance comes second." }
   Follow the line: { kind: control, drawn: canvas.line.decision }
   Back to where I was: { kind: control, drawn: canvas.back }
   # the rail and the panel
@@ -757,6 +758,12 @@ lines:
   - while Decision is none, Show source is off
   - while Decision is dismissed, Show source is off
   - while View is at the source, Show source is off
+  - when Open the decision is pressed, View becomes at the source
+  - when Open the decision is pressed, Panel becomes closed
+  - while Here is elsewhere, Open the decision is off
+  - while Decision is none, Open the decision is off
+  - while Decision is dismissed, Open the decision is off
+  - while Panel is decisions, Open the decision is ready
   - when Follow the line is pressed, View becomes at the source
   - while Here is elsewhere, Follow the line is off
   - while Decision is none, Follow the line is off

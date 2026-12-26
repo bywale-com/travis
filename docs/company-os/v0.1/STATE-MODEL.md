@@ -122,7 +122,7 @@ Run on 26 December 2026: 8 promises in all 88 situations, 391 presses. All passe
 
 ### 2d. All of v0.1 in Tessera
 
-[`tessera.yaml`](tessera.yaml) is the code of the TRAVIS project: when each of the 55 drawings shows, what every press does, and what is off. It holds the parts above together, and adds what they leave out: which part of the panel is open, the names of conversations, and the steps of connecting Notion. Prospects, memories and earlier conversations are lists in it, with one row for each.
+[`tessera.yaml`](tessera.yaml) is the code of the TRAVIS project: when each of the 59 drawings shows, what every press does, and what is off. It holds the parts above together, and adds what they leave out: which part of the panel is open, the names of conversations, and the steps of connecting Notion. Prospects, memories and earlier conversations are lists in it, with one row for each.
 
 **Connecting gives nobody access.** Once Notion works and nobody may use it, opening Connections asks. *Let Ada read them* answers it. *Not now* closes the panel, and it is asked the next time. It is not asked if you connected while deploying Ada. *Stop waiting* connects nothing. Disconnecting takes the access away, and a connection that stopped and works again keeps it.
 

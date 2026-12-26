@@ -318,7 +318,7 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | `talk.empty` | What to do first, in one sentence with the agent's name | Shown · not shown | Only shows | `Conversation` |
 | `talk.message` | What you wrote | – | Only shows | `Turn` |
 | `talk.answer` | What it answered | Being written · whole | Only shows | `Turn` |
-| `talk.status` | Working · Failed, with the reason · Stopped · Not sure, checking | As named | Only shows | `Turn status` |
+| `talk.status` | Working · Failed, with the reason · Stopped: what was written before stays, and nothing was saved · Not sure, checking | As named | Only shows | `Turn status` |
 | `talk.receipt` | "Saved revision 2 of the brief." It is made from the record, never from the agent's words | – | Goes to that revision | `Brief` |
 | `talk.used` | "Used 2 files, 1 decision and 1 memory". Made from what was read | Not there when nothing was · there | Opens the list | View |
 | `talk.box` | Where you write. Enter sends, Shift+Enter makes a line | Empty · typed · kept here while not connected | – | View |
@@ -361,6 +361,7 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | `decision.dismiss` | – | Ready · saving · not saved | It leaves the graph. It stays in the conversation as dismissed | `Dismiss` |
 | `decision.withdraw` | – | Ready · saving · not saved | It no longer counts. It stays readable | `Withdraw` |
 | `decision.source` | The words it came from | – | Goes to that message | `Show source` |
+| `decisions.row` | In the list: the sentence, and whether it waits for you, was confirmed, was written by you, or was withdrawn. Those that wait come first, withdrawn ones last | Waiting · confirmed · withdrawn | Goes to where it was made | `Open the decision` |
 
 ### 5.7 Files · slices 2 and 6
 
@@ -567,7 +568,7 @@ The first six are the defaults the founder agreed to on 25 December 2026. The re
 
 Company OS will use neither path (D10). **The existing app still has both.** Changing that is outside this version, and the automated walks may depend on it, so it is a separate fix: [bywale-com/travis#207](https://github.com/bywale-com/travis/pull/207), not merged on 26 December 2026.
 
-**Four drawings are missing.** Putting every screen and rule together in Tessera showed it, on 26 December 2026: an answer when nothing was written down, an answer you stopped, a decision you confirmed, and the list that `rail.decisions` opens.
+**Four drawings were missing.** Putting every screen and rule together in Tessera showed it, on 26 December 2026: an answer when nothing was written down, an answer you stopped, a decision you confirmed, and the list that `rail.decisions` opens. They were drawn the same day. Still not drawn: the control that ends a conversation (`talk.end`), and trying again with a file that could not be read.
 
 ## 11. Open decisions
 

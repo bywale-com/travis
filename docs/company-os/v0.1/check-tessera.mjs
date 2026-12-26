@@ -17,7 +17,7 @@ const TEXT = readFileSync(new URL("tessera.yaml", import.meta.url), "utf8");
 let failed = 0;
 const check = (ok, says) => { if (!ok) failed++; console.log(`${ok ? "ok  " : "FAIL"} ${says}`); };
 
-const NOT_DRAWN = ["Decisions", "Decision · confirmed", "Conversation · answered", "Conversation · stopped"];
+const NOT_DRAWN = [];
 const IN = "Send my link > World sends the link > World opens the link", NAMED = `${IN} > Name field > Establish > World keeps the company`;
 const DOOR = `${NAMED} > World asks the next question > Drop files > World stores file > World reads file > Go on`, ADA = `${DOOR} > Deploy > World accepts Ada`;
 const NOTION = `${ADA} > Open connections > Connect`, FOUND = `${ADA} > World agent finds Nordfrost > Open prospects`, FACT = `${ADA} > World agent learns > Open memory > Memory row`;
@@ -51,6 +51,7 @@ const ENDS = {
   "What you forget is gone from the list": [`${FACT} > Forget`, { Memory: "forgotten", App: "Memory" }],
   "A card can come off the graph, and the prospect stays": [`${FOUND} > Place on graph > Close the panel > Take off graph`, { "On the graph": "nothing", Prospect: "found", App: "Canvas · just deployed" }],
   "A file that cannot be read can be tried again": [`${ADA} > Open files > Add file > World stores file > World cannot read file > Read again`, { File: "reading" }],
+  "A decision in the list takes you to where it was made": [`${DECIDED} > Confirm > Open decisions > Open the decision`, { View: "at the source", App: "Decision · where it came from" }],
   "Signed in again, you are where you were": [`${ADA} > Open files > Sign out > Send my link > World sends the link > World opens the link`, { App: "Files · a folder" }],
 };
 function open(text) {
