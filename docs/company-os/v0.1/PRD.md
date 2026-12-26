@@ -1,7 +1,7 @@
 # Travis Company OS v0.1: PRD
 
-**Status:** for founder review. The founder agreed the defaults behind it on 25 December 2026 (§9). Its outcomes, scope and slice order are not accepted yet. Nothing is drawn or built.
-**Beside this:** [`STATE-MODEL.md`](STATE-MODEL.md) · [`DATA-MODEL.md`](DATA-MODEL.md) · [`rules.yaml`](rules.yaml) · [Vision](../VISION.md) · [Process](../PROCESS.md)
+**Status:** outcomes, scope and slice order accepted by the founder on 26 December 2026, for computers only. Slice 1 is drawn and waits for review. Nothing is built.
+**Beside this:** [`STATE-MODEL.md`](STATE-MODEL.md) · [`DATA-MODEL.md`](DATA-MODEL.md) · [`rules.yaml`](rules.yaml) · [`INTERACTION-DESIGN.md`](INTERACTION-DESIGN.md) · [Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ) · [Vision](../VISION.md) · [Process](../PROCESS.md)
 
 v0.1 proves one thing: **you can put an agent to work in your company, leave, and come back to the same agent and the same work.** The example is Omcoda, its first Ogent, and the discovery brief for the first cold storage customer interview.
 
@@ -71,7 +71,7 @@ Each can be checked by someone who never sees the code.
 | Linking anything to anything by hand | Three kinds of relationship cover the example | When a second document kind arrives |
 | Removing the company, the agent or a document | Final, and not needed to prove v0.1. Reaching a wrong name is solved by renaming | Later |
 | Bringing rooms into the company | No transition is authorised. Nothing in v0.1 reads or changes a room | Founder decides |
-| Phones | A canvas needs room. On a narrow window the page says so | Q1 |
+| Phones | A canvas needs room. On a narrow window the page says so | Answered (Q1) |
 | XREAL, touch wall, always listening | Research | Not planned |
 
 **From the plates.** The rail in plates 05 to 10 has six buttons, and the bar has a microphone and a voice button. v0.1 draws only what works: a button that does nothing is not shown. Northbank, Scout and the shortlist are illustrations and never appear as data.
@@ -110,32 +110,57 @@ Each can be checked by someone who never sees the code.
 
 This is every control and status that the outcomes need, so scope can be judged now. While a slice is drawn, its rows are completed, corrected and compared with the drawing in both directions, as [`PROCESS.md`](../PROCESS.md) asks. **Rule** is the name in `rules.yaml`. "View" means no rule reads it: it changes what you look at.
 
-### 5.1 Door · slices 1 and 2
+### 5.1 Door · slice 1
+
+Completed with the drawings. `check-slice.mjs` compares these rows with them in both directions.
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
-| `door.email` | Where your personal link is sent | Empty · typed · not an email | – | View |
-| `door.send_link` | Asks for the link. The answer is the same for an address we do not know | Ready · sending · sent · could not send | Sends the existing personal link | `Sign in` |
-| `door.company_name` | "What is your company called?" | Empty · typed | – | View |
-| `door.establish` | The main button | Off while empty · ready · saving · not saved | Makes the company | `Establish` |
+| `canvas` | The ground under everything, with its dots | – | Only holds | View |
+| `door` | The card in the middle | With a field · without one, when established | Only holds | View |
+| `door.question` | What this step asks, or what is now true | "Sign in" · "Check your email" · "What is your company called?" · "Omcoda is established" | Only shows | `App` |
+| `door.form` | The label and its field | Not there when established | Only holds | View |
+| `door.label` | What to write | "Your email address" · "Company name" | Goes into the field | View |
+| `door.email` | Where your personal link is sent | Empty · typed · not an email · locked while sending | – | `Link` |
+| `door.company_name` | The company's name | Empty · typed · locked while establishing | – | `Name field` |
+| `door.finish` | The button and the words under it | – | Only holds | View |
+| `door.send_link` | Asks for the link. The answer is the same for an address we do not know | "Send my link" · "Sending…" · "Send it again" · "Try again" | Sends the existing personal link | `Send my link` |
+| `door.establish` | The main button | Off while empty · "Establish" · "Establishing…", also while checking · "Try again" | Makes the company, once | `Establish` |
+| `door.help` | What to expect, under the button. When established: "It has no agent yet." | Shown · not there while there is a problem | Only shows | `App` |
+| `door.problem` | What went wrong, in words, in the place of the help | Shown · not shown | Only shows | `App` |
+| `door.narrow` | Narrower than 1024: "Travis Company OS needs a wider window." | Shown · not shown | Only shows | `Window` |
+
+### 5.2 Top · slice 1
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `top` | The bar. The same on every screen | – | Only holds | View |
+| `top.where` | Where you are | – | Only holds | View |
+| `top.wordmark` | TRAVIS | – | Only shows. From slice 3, shows the whole canvas | View |
+| `top.company` | The company's name | Not there before it is established · at rest · being typed · not saved | Press to rename in place | `Rename` |
+| `top.company.problem` | "Not saved. It is still called Omcoda. Press Enter to try again." | Not there · there | Only shows | `New name` |
+| `top.connection` | "Not connected. What you write is kept here." | Not there · there | Only shows | `Connection` |
+| `top.actions` | The palette and Sign out | – | Only holds | View |
+| `top.palette` | Mission or Carbon | One of the two | Only holds. This browser remembers | `Palette` |
+| `top.palette.mission` | The light one | Chosen · not chosen | Changes to Mission | `Choose Mission` |
+| `top.palette.carbon` | The dark one | Chosen · not chosen | Changes to Carbon | `Choose Carbon` |
+| `top.sign_out` | – | Not there when signed out | Signs out here. Work goes on | `Sign out` |
+
+### 5.2a Door · slice 2
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
 | `door.agent_name` | The agent's name. Empty, never filled in for you | Empty · typed | – | View |
 | `door.role` | "Ogent. Responsible for commercial origination." The only role in v0.1, so it is not a choice | – | Only shows | View |
 | `door.mandate` | What it is there to do | Empty · typed | – | View |
 | `door.access` | What it will be able to do, and not | – | Only shows | View |
 | `door.deploy` | The main button | Off while a field is empty · ready · saving · not saved | Makes the agent, once | `Deploy` |
-| `door.problem` | What went wrong, in words, by the button | Shown · not shown | Only shows | `Company`, `Agent` |
-| `door.narrow` | On a narrow window: "Travis Company OS needs a wider window." | Shown · not shown | Only shows | View |
 
-### 5.2 Top and rail · slice 3
+### 5.2b Top and rail · slice 3
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
-| `top.wordmark` | TRAVIS | – | Shows the whole canvas | View |
-| `top.company` | The company's name | At rest · being typed · not saved | Press to rename in place | View |
 | `top.agent` | The agent's name | – | Goes to the agent card | View |
-| `top.palette` | Mission or Carbon | One of the two | Changes it. This browser remembers | View |
-| `top.sign_out` | – | – | Signs out here. Work goes on | `Sign out` |
-| `top.connection` | "Not connected. What you write is kept here." | Not there · there | Only shows | View |
 | `rail.conversation` | The conversation | At rest · you are there | Goes there | View |
 | `rail.brief` | The brief | Not there before the first revision · at rest · you are there | Goes there | View |
 | `rail.decisions` | The decisions, and how many wait for you | Not there before the first · at rest · you are there | Goes there | View |
@@ -278,7 +303,7 @@ The first six are the defaults the founder agreed to on 25 December 2026. The re
 
 **The current sign-in is open.** In `src/server/operator.ts`, a cookie that holds any well-formed email address, and not a secret link, is accepted as that person. If the address is unknown, an account is made for it. Besides that, production lets a visitor in without signing in unless `TRAVIS_OPEN_DESK` is turned off (`src/lib/operator-auth.ts`). This was read in the code and not tried on the live app.
 
-Company OS will use neither path (D10). **The existing app still has both.** Changing that is outside this version, and the automated walks may depend on it, so it is proposed as a separate fix.
+Company OS will use neither path (D10). **The existing app still has both.** Changing that is outside this version, and the automated walks may depend on it, so it is a separate fix: [bywale-com/travis#207](https://github.com/bywale-com/travis/pull/207), not merged on 26 December 2026.
 
 ## 11. Open decisions
 
@@ -286,7 +311,7 @@ None of these stops the drawing of slices 1 and 2.
 
 | # | Question | Proposal | Needed before |
 |---|---|---|---|
-| Q1 | Is a computer enough for v0.1? Travis today is made for the phone | Yes. Reading and talking on the phone comes with voice | Accepting this PRD |
+| Q1 | Is a computer enough for v0.1? Travis today is made for the phone | **Answered 26 December 2026: computer only.** Reading and talking on the phone comes with voice | – |
 | Q2 | What is the first mandate? | "Find independent cold stores where a new depot could change who approves repairs", from plate 05, until you write your own | Slice 2 is proved |
 | Q3 | Which database may the new tables go into? They are only added, and nothing existing changes | A separate one for trying out, then the live one with your word. It is not known here whether previews share the live database | Slice 1 is built |
 | Q4 | Which model, and how much may it spend? | The one rooms use now, with a monthly limit you set at the provider | Slice 4 is built |

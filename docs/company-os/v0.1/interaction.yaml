@@ -1,0 +1,184 @@
+# Travis Company OS v0.1: how every element and every moment behaves. Slice 1.
+# Read INTERACTION-DESIGN.md first. Checked by check-slice.mjs.
+# Every element has a kind. Every kind and every moment answers all 14 questions of Tessera's interaction philosophy.
+# What is not answered in place comes from `defaults`. "None" always says why.
+
+defaults:
+  refresh: The page shows what the server has. What is only about looking begins again, except the palette, which this browser remembers.
+  recovery: "None: it changes nothing that could be lost."
+  empty_invalid: "None: it is only shown when it has something to show."
+  continuity: Nothing else changes place.
+  theming: Mission and Carbon, from the same named colours. Words are at least 4.5 to 1 on their ground, the edge of a field at least 3 to 1. Colour is never the only sign.
+  open_close: "None: it is there as long as what it belongs to."
+  accessibility: Has a name that can be read aloud. Without movement, the same thing happens at once.
+
+kinds:
+  button:
+    trigger: Click, tap, Enter or Space. On release, so sliding off cancels it.
+    acknowledgement: Gives way within 80 ms, before anything is asked of the server.
+    keyboard_focus: Reached with Tab. A dashed ring with a gap. Focus stays on it.
+    states: Ready, pointer over, pressed, off, and busy where it waits for the server.
+    feedback: Its own words say what is happening. The result stands under it or in place of the card's words.
+    motion: press
+    recovery: A second press while busy does nothing. After a failure it says Try again and is ready.
+    empty_invalid: Off is quiet and stays reachable by keyboard. It says why when pointed at or read aloud.
+    verification: Pointer, Enter and Space. Press twice quickly. The server is asked once.
+  field:
+    trigger: Pressing it, or arriving where it is the first thing to do.
+    acknowledgement: The caret, and a darker edge.
+    keyboard_focus: Enter does what the main button does. The caret is the sign of focus, with the darker edge.
+    states: Empty, typed, locked while the server is asked, wrong.
+    feedback: The words under the button, and a coloured edge.
+    motion: "not this, only for something you can put right in the field itself."
+    recovery: Never emptied by a failure. Typing again takes the words about the failure away.
+    empty_invalid: Spaces at the ends do not count. More than one in a row become one.
+    verification: Paste, type, spaces only, 80 letters, letters with accents, and a password manager.
+  text:
+    trigger: "None: it only shows."
+    acknowledgement: "None: it cannot be pressed."
+    keyboard_focus: "None: it is read in order."
+    states: The words listed in the PRD.
+    feedback: It is the feedback.
+    motion: text swap
+    verification: It matches the record at every step of the preview.
+  place:
+    trigger: "None: it holds other things."
+    acknowledgement: "None: it cannot be pressed."
+    keyboard_focus: "None: what is in it has its own."
+    states: As what is in it.
+    feedback: "None: what is in it has its own."
+    motion: "None: it stands still, so that what changes in it can be seen."
+    verification: The same place and size on every drawing where it is shown.
+  choice:
+    trigger: Click, Enter or Space.
+    acknowledgement: The one you pressed is marked at once.
+    keyboard_focus: Each is a stop with Tab. Read as pressed or not pressed.
+    states: Chosen, not chosen, pointer over.
+    feedback: Everything on screen changes with it.
+    motion: pill
+    refresh: This browser remembers it, before and after signing in. The first time it is Mission.
+    recovery: Press the other one.
+    verification: Change it in every state. Nothing but colours changes, and nothing typed is lost.
+
+elements:
+  top: { kind: place }
+  top.where: { kind: place }
+  top.wordmark: { kind: text, trigger: "None in slice 1: there is only one place to be. From slice 3 it shows the whole canvas." }
+  top.company: { kind: button, moment: rename }
+  top.company.problem: { kind: text, moment: rename, accessibility: Read aloud as soon as it is there. }
+  top.connection: { kind: text, moment: lose_connection, accessibility: "Read aloud when it appears, without interrupting." }
+  top.actions: { kind: place }
+  top.palette: { kind: place }
+  top.palette.mission: { kind: choice, moment: change_palette }
+  top.palette.carbon: { kind: choice, moment: change_palette }
+  top.sign_out: { kind: button, moment: sign_out }
+  canvas: { kind: place }
+  door: { kind: place, motion: settle, continuity: "Its top edge, left edge and width never change. In every state with a field its height is the same." }
+  door.question: { kind: text, accessibility: "The heading of the page. Gets focus when the step it asked for is done, so it is read." }
+  door.form: { kind: place }
+  door.label: { kind: text, accessibility: Belongs to its field. Pressing it goes into the field. }
+  door.email: { kind: field, moment: ask_for_link, refresh: "Empty again. An address is not kept on a computer that others may use. The browser can still offer it." }
+  door.company_name: { kind: field, moment: establish, refresh: Still there in this tab until the company is established. }
+  door.finish: { kind: place }
+  door.send_link: { kind: button, moment: ask_for_link }
+  door.establish: { kind: button, moment: establish }
+  door.help: { kind: text, continuity: "It and door.problem have the same place, with room for two lines, so the card never grows." }
+  door.problem: { kind: text, accessibility: Read aloud as soon as it is there., recovery: "Says what happened and what is still there. Goes when you type or try again." }
+  door.narrow: { kind: text, moment: narrow_window }
+
+moments:
+  ask_for_link:
+    intent: Get in with nothing to remember.
+    kind: button
+    rules: [Send my link, World finds no address, World sends the link, World cannot send the link]
+    trigger: Send my link, or Enter in the address.
+    states: Empty, not an email, sending, sent, could not send.
+    feedback: '"Check your email". The answer is the same whether or not the address has an account, so nobody can find out who has one.'
+    motion: "press. text swap. not this, when the address is not complete."
+    keyboard_focus: "Wrong address: back in the field. Otherwise it stays on the button."
+    refresh: "Sign in, empty. A link that was sent still works."
+    recovery: "Could not send: the address stays, and the button says Try again. Sent but nothing arrives: Send it again, or correct the address."
+    empty_invalid: "Empty or incomplete: said at once, without asking the server."
+    verification: Known address, unknown address, incomplete address, mail service off, Enter twice.
+  sign_in:
+    intent: Arrive where you left off.
+    kind: button
+    rules: [World opens the link]
+    trigger: The personal link in the email.
+    acknowledgement: The browser opens the page.
+    states: Signed out, signed in.
+    feedback: "The first time: What is your company called? After that: the company."
+    motion: "None: it is the first time the page is seen, and nothing on it caused it."
+    keyboard_focus: In the company's name if there is none yet, otherwise on the heading.
+    refresh: Still signed in.
+    recovery: "A link that was replaced or is wrong: Sign in, with nothing changed. Nothing but a personal link signs you in."
+    empty_invalid: "Signed in but not on the allowlist: Sign in, and no company is made."
+    verification: Good link, replaced link, invented link, an address in place of a link, two tabs.
+  establish:
+    intent: Make the company, once, and see that it is really there.
+    kind: button
+    rules: [Name field, Establish, World keeps the company, World refuses the company, World loses the answer]
+    trigger: Establish, or Enter in the name.
+    states: Off while empty, ready, establishing, checking, not saved, established.
+    feedback: '"Omcoda is established" and the name at the top left. Both only after the database has said so.'
+    motion: "press. text swap while it waits. Then to its place, and settle for the card."
+    keyboard_focus: On the heading, so the result is read. If it was not saved, focus stays on the button.
+    refresh: "While establishing: the page asks what became of it, and shows that. Never the empty question if the company is there."
+    recovery: "No answer: Checking whether it was made. The same request has the same mark, so trying again cannot make a second company. Not saved: the name stays and the button says Try again."
+    empty_invalid: "Empty or only spaces: off, and says Write a name first."
+    continuity: The card keeps its place. The name goes from the field to where it will always be.
+    verification: Press twice, press Enter twice, cut the connection before and after the save, refresh in the middle, sign out in the middle. There is one company every time.
+  rename:
+    intent: Correct the name where it stands.
+    kind: field
+    rules: [Rename, World keeps the new name, World refuses the new name]
+    trigger: Pressing the name at the top left.
+    acknowledgement: It becomes a field in the same place, with the whole name chosen.
+    open_close: Enter keeps. Escape puts the old name back. Pressing elsewhere keeps too.
+    states: At rest, being typed, locked while it is saved, not saved.
+    feedback: "Kept: the new name stands there and in the card. Not saved: the reason stands beside it, with the name it still has."
+    motion: "None: the words you type must not move. text swap for the card."
+    keyboard_focus: In the field. Afterwards on the name.
+    refresh: What was being typed is lost. The name is the one that was kept.
+    recovery: "Not saved: what you typed stays, and Enter tries again. Escape goes back to the kept name."
+    empty_invalid: "Empty: the old name comes back. The same name: nothing is saved."
+    verification: Enter, Escape, press elsewhere, empty, same name, 80 letters, connection cut. The rest of the bar stays where it is.
+  change_palette:
+    intent: Choose the light you work in.
+    kind: choice
+    rules: [Choose Mission, Choose Carbon]
+    motion: "pill for the mark. The colours cross over in 200 ms, together."
+    verification: In all states, while typing and while waiting. The page opens in the chosen palette without a flash of the other one.
+  lose_connection:
+    intent: Know that nothing reaches the server, without being stopped.
+    kind: text
+    rules: [World drops the connection, World connects again]
+    trigger: The server does not answer.
+    states: There, lost.
+    feedback: '"Not connected. What you write is kept here."'
+    recovery: "It keeps trying by itself. Back: the words go, and nothing announces it."
+    keyboard_focus: Stays where it is.
+    verification: Drop it at rest, while typing, while renaming and while establishing. Nothing typed is lost.
+  sign_out:
+    intent: Leave this computer safely.
+    kind: button
+    rules: [Sign out]
+    trigger: Sign out.
+    states: Signed in, signed out.
+    feedback: "Sign in, empty. The address and the company's name are gone from the screen."
+    motion: "None: what was yours must be gone at once."
+    keyboard_focus: In the address.
+    refresh: Still signed out. The browser's Back shows nothing of the company.
+    recovery: "What was already sent is still finished: a company that was being saved is there when you return. Your personal link still works."
+    verification: At rest, while establishing, with a second tab open. The second tab shows Sign in at its next request.
+  narrow_window:
+    intent: Say honestly that there is not enough room.
+    kind: text
+    rules: [World narrows the window, World widens the window]
+    trigger: The window is narrower than 1024.
+    states: Wide, narrow.
+    feedback: '"Travis Company OS needs a wider window."'
+    motion: "None: it follows your hand on the window's edge."
+    recovery: Make it wider. Everything is where it was, with what you had typed.
+    keyboard_focus: Goes back to where it was.
+    verification: Narrow it while typing, and widen it. At 1023 and at 1024. With the browser's zoom at 200 per cent.

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travis Company OS · slice 1 · preview</title>
+<!-- Shows how slice 1 behaves. Not the product's code: nothing is sent or saved. Names are the layer names in Paper. -->
+<style>
+@font-face { font-family: Geist; src: url(../../plates/source/geist.woff2); font-weight: 100 900 }
+@font-face { font-family: Orbitron; src: url(../../plates/source/orbitron.woff2); font-weight: 400 900 }
+:root {
+  --press: 80ms; --release: 150ms; --hover: 120ms; --swap: 150ms; --settle: 250ms; --palette: 200ms; --place: 420ms; --close: 150ms;
+  --ease: cubic-bezier(.22,1,.36,1); --slow: 1;
+}
+.app { --ground:#F3EFE7; --card:#FAF7F1; --ink:#1C1917; --ink-2:#5C534B; --line:#E0D8CB; --field-line:#8F8478; --dot:#D9CFBF; --wash:#EAE2D4; --accent:#7B2233; --on-accent:#FAF7F1; --problem:#8C3A3A }
+.app.carbon { --ground:#0B0B0B; --card:#161513; --ink:#F3EFE7; --ink-2:#B9B0A5; --line:#2A2724; --field-line:#7E756B; --dot:#24211E; --wash:#332D27; --accent:#E07A3D; --on-accent:#0B0B0B; --problem:#D08A6A }
+* { box-sizing: border-box; margin: 0 } [hidden] { display: none !important }
+body { background: #26231f; font: 14px/20px Geist, sans-serif; color: #f3efe7; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px }
+#fit { width: 100%; max-width: 1440px; position: relative; overflow: hidden; border-radius: 12px }
+.app { width: 1440px; height: 900px; background: var(--ground); display: flex; flex-direction: column; transform-origin: 0 0; position: relative; color: var(--ink); font: 14px/20px Geist, sans-serif; -webkit-font-smoothing: antialiased }
+.app, .app * { transition: background-color calc(var(--palette)*var(--slow)), border-color calc(var(--palette)*var(--slow)), color calc(var(--palette)*var(--slow)) }
+button, input { font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+.app button { cursor: pointer; transition: scale calc(var(--release)*var(--slow)) var(--ease), background-color calc(var(--hover)*var(--slow)), border-color calc(var(--hover)*var(--slow)), color calc(var(--palette)*var(--slow)) }
+.app button:active:not([aria-disabled=true]) { scale: .97; transition-duration: calc(var(--press)*var(--slow)) }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px } #world :focus-visible { outline-color: #e07a3d }
+[data-n=top], [data-n=canvas] { background: radial-gradient(circle at 12px 12px, var(--dot) 0 .8px, transparent 1.2px) 0 0/24px 24px }
+[data-n=top] { height: 96px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0 }
+[data-n="top.where"] { display: flex; align-items: center; gap: 28px }
+[data-n="top.wordmark"] { font: 700 22px/28px Orbitron; letter-spacing: .14em }
+[data-n="top.company"], #rename { height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; font-weight: 500; line-height: 24px }
+[data-n="top.company"]:hover { border-color: var(--field-line) } #rename { border-color: var(--ink); caret-color: var(--accent); field-sizing: content; min-width: 60px; max-width: 420px; outline: 0 } #rename.bad { border-color: var(--problem) }
+[data-n="top.company.problem"] { color: var(--problem) } [data-n="top.connection"] { color: var(--ink-2) }
+[data-n="top.actions"] { height: 44px; padding: 4px; display: flex; gap: 4px; border: 1px solid var(--line); border-radius: 17px; background: var(--card) }
+[data-n="top.palette"] { display: flex; gap: 2px; position: relative } #pill { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: var(--wash) }
+[data-n="top.actions"] button { height: 34px; padding: 0 14px; border-radius: 12px; position: relative; color: var(--ink-2) } [data-n="top.actions"] button[aria-pressed=true] { color: var(--ink); font-weight: 500 }
+[data-n="top.actions"] button:hover { color: var(--ink) } [data-n="top.sign_out"] { color: var(--ink) !important } [data-n="top.sign_out"]:hover { background: var(--wash) }
+[data-n=canvas] { flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 144px }
+[data-n=door] { width: 480px; height: 342px; padding: 36px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 8px 26px #24140008; overflow: clip }
+#in { display: flex; flex-direction: column; gap: 28px } .rest #in { gap: 10px }
+[data-n="door.question"] { font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -.02em; outline: 0 }
+[data-n="door.form"] { display: flex; flex-direction: column; gap: 8px } [data-n="door.label"] { font-weight: 500 }
+[data-n="door.email"], [data-n="door.company_name"] { height: 48px; width: 100%; padding: 0 14px; border: 1px solid var(--field-line); border-radius: 12px; background: var(--card); font-size: 16px; line-height: 24px; caret-color: var(--accent); outline: 0 }
+[data-n="door.form"] input:focus { border-color: var(--ink) } [data-n="door.form"] input.bad { border-color: var(--problem) } [data-n="door.form"] input:read-only { color: var(--ink-2) }
+[data-n="door.finish"] { display: flex; flex-direction: column; gap: 14px }
+.main { height: 48px; border-radius: 12px; background: var(--accent) !important; color: var(--on-accent) !important; font-size: 16px !important; font-weight: 500 !important }
+.main:hover:not([aria-disabled=true]) { background: color-mix(in srgb, var(--accent), var(--ink) 12%) !important } .main[aria-disabled=true] { background: var(--wash) !important; color: var(--ink-2) !important; cursor: default }
+[data-n="door.help"] { color: var(--ink-2); min-height: 40px } [data-n="door.problem"] { color: var(--problem); min-height: 40px } .rest [data-n="door.help"] { font-size: 16px; line-height: 24px; min-height: 24px }
+[data-n="door.narrow"] { text-align: center; padding: 0 60px } [data-n="door.narrow"] b { display: block; font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 10px } [data-n="door.narrow"] span { font-size: 16px; line-height: 24px; color: var(--ink-2) }
+#fly { position: absolute; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; pointer-events: none }
+#world { width: 100%; max-width: 1440px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; color: #b9b0a5 } #world b { color: #f3efe7; font-weight: 500 }
+#world button, #world select { min-height: 34px; padding: 0 12px; border-radius: 10px; background: #3a352f; color: #f3efe7; border: 0; font: inherit; cursor: pointer } #world button[disabled] { opacity: .45; cursor: default } #world label { display: flex; gap: 8px; align-items: center }
+.still, .still * { transition: none !important }
+</style>
+<div id="fit"><div class="app" id="app">
+  <header data-n="top"><div data-n="top.where"><div data-n="top.wordmark">TRAVIS</div><button data-n="top.company" hidden aria-label="Company, Omcoda. Rename"></button><input id="rename" hidden aria-label="Company name" autocomplete="off" maxlength="80"><p data-n="top.company.problem" role="alert" hidden></p><p data-n="top.connection" role="status" hidden>Not connected. What you write is kept here.</p></div>
+    <div data-n="top.actions"><div data-n="top.palette" role="group" aria-label="Palette"><i id="pill"></i><button data-n="top.palette.mission" aria-pressed="true">Mission</button><button data-n="top.palette.carbon" aria-pressed="false">Carbon</button></div><button data-n="top.sign_out" hidden>Sign out</button></div></header>
+  <main data-n="canvas"><section data-n="door"><form id="in" novalidate>
+    <h1 data-n="door.question" tabindex="-1"></h1>
+    <div data-n="door.form"><label data-n="door.label" for="email"></label><input id="email" data-n="door.email" type="email" autocomplete="email"><input id="name" data-n="door.company_name" autocomplete="organization" maxlength="80"></div>
+    <div data-n="door.finish"><button class="main" data-n="door.send_link" type="submit"></button><button class="main" data-n="door.establish" type="submit"></button><p data-n="door.help"></p><p data-n="door.problem" role="alert"></p></div>
+  </form></section><p data-n="door.narrow" hidden><b>Travis Company OS needs a wider window.</b><span>Make this one wider, or use a computer.</span></p></main>
+</div></div>
+<div id="world"><b>What the world does</b>
+  <label>Next answer <select id="answer"><option value="yes">It works</option><option value="no">It fails</option><option value="lost">The answer is lost, then found</option></select></label>
+  <label>It takes <select id="takes"><option value="150">0.15 seconds</option><option value="1400" selected>1.4 seconds</option></select></label>
+  <button id="link">Open the link from the email</button><button id="wire">Drop the connection</button><button id="narrow">Narrow the window</button><button id="again">Start over</button>
+  <label><input type="checkbox" id="slow"> Four times slower</label><label><input type="checkbox" id="still"> Without movement</label><span id="now" aria-hidden="true"></span></div>
+<script>
+const $ = (n) => document.querySelector(`[data-n="${n}"]`), id = (n) => document.getElementById(n), app = id("app"), WAIT = 300, HOLD = 500;
+const FIRST = { session: "signed out", link: "none", company: "none", rename: "none", wire: "there", wide: true, busy: false }; let s = { ...FIRST }, kept = "", turn = 0;
+const still = () => id("still").checked || matchMedia("(prefers-reduced-motion: reduce)").matches, slow = () => (id("slow").checked ? 4 : 1), nap = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const move = (el, frames, ms, easing = "cubic-bezier(.22,1,.36,1)") => (still() ? null : el.animate(frames, { duration: ms * slow(), easing }));
+const NAMES = () => !s.wide ? "Narrow window" : s.session === "signed out" ? `Sign in · ${{ none: "empty", bad: "not an email", sending: "sending", sent: "sent", failed: "could not send" }[s.link]}`
+  : s.company === "established" ? "Established" + (s.rename === "typing" ? " · renaming" : s.rename === "failed" ? " · new name not saved" : s.wire === "lost" ? " · not connected" : "")
+  : `Name the company · ${{ none: id("name").value.trim() ? "ready" : "empty", saving: "saving", checking: "checking", failed: "not saved" }[s.company]}`;
+/** The words change in place, with their room kept. */
+function words(el, text) { if (el.textContent === text) return; el.textContent = text; move(el, [{ opacity: 0 }, { opacity: 1 }], 150, "ease-in-out"); }
+function show(el, on) { if (el.hidden !== on) return; el.hidden = !on; if (on) move(el, [{ opacity: 0 }, { opacity: 1 }], 150, "ease-in-out"); }
+/** Everything on screen follows from s. Called after each change, and nowhere else is anything shown or hidden. */
+function paint() {
+  const out = s.session === "signed out", done = s.company === "established" && !out, busy = s.busy;
+  $("door").hidden = !s.wide; show($("door.narrow"), !s.wide); app.classList.toggle("rest", done);
+  words($("door.question"), out ? (s.link === "sent" ? "Check your email" : "Sign in") : done ? `${kept} is established` : "What is your company called?");
+  $("door.form").hidden = done; $("door.label").textContent = out ? "Your email address" : "Company name"; $("door.label").htmlFor = out ? "email" : "name";
+  $("door.email").hidden = !out; $("door.company_name").hidden = out; $("door.email").readOnly = s.link === "sending"; $("door.company_name").readOnly = ["saving", "checking"].includes(s.company);
+  $("door.email").classList.toggle("bad", s.link === "bad"); $("door.email").setAttribute("aria-invalid", s.link === "bad");
+  $("door.send_link").hidden = !out; $("door.establish").hidden = out || done;
+  words($("door.send_link"), busy && out ? "Sending…" : { sent: "Send it again", failed: "Try again" }[s.link] ?? "Send my link");
+  words($("door.establish"), busy || s.company === "checking" ? "Establishing…" : s.company === "failed" ? "Try again" : "Establish");
+  $("door.establish").setAttribute("aria-disabled", !id("name").value.trim()); $("door.establish").title = id("name").value.trim() ? "" : "Write a name first";
+  const wrong = out ? { bad: "That is not a complete email address.", failed: "The link could not be sent. Your address is still here." }[s.link] : s.company === "failed" ? `${id("name").value.trim()} could not be saved. What you typed is still here.` : "";
+  $("door.problem").hidden = !wrong; words($("door.problem"), wrong ?? ""); $("door.help").hidden = !!wrong;
+  words($("door.help"), out ? (s.link === "sent" ? "If this address has an account, your link is on its way. It is the same link every time." : "We email your personal link. There is no password.") : done ? "It has no agent yet." : s.company === "checking" ? "The connection dropped. Checking whether it was made." : "You can rename it at any time.");
+  $("door").style.height = done ? "142px" : "342px";
+  const naming = done && s.rename !== "none"; $("top.company").hidden = !done || naming || !s.wide; $("top.company").textContent = kept; id("rename").hidden = !naming; id("rename").classList.toggle("bad", s.rename === "failed");
+  show($("top.company.problem"), naming && s.rename === "failed"); $("top.company.problem").textContent = `Not saved. It is still called ${kept}. Press Enter to try again.`;
+  show($("top.connection"), !out && s.wide && s.wire === "lost" && s.rename !== "failed"); $("top.sign_out").hidden = out || !s.wide;
+  id("link").disabled = !(out && s.link === "sent"); id("wire").disabled = !done; words(id("wire"), s.wire === "lost" ? "Connect again" : "Drop the connection"); words(id("narrow"), s.wide ? "Narrow the window" : "Widen the window"); id("now").textContent = NAMES(); app.dataset.shows = NAMES();
+}
+/** Asks the world. Says it is busy only after 0.3 seconds, and then for at least 0.5, so it never flickers. */
+async function ask() {
+  const mine = ++turn, how = id("answer").value, t0 = performance.now(); let said = 0;
+  const say = setTimeout(() => { if (mine === turn) { s.busy = true; said = performance.now(); paint(); } }, WAIT);
+  await nap(+id("takes").value); clearTimeout(say); if (said) await nap(Math.max(0, HOLD - (performance.now() - said)));
+  if (mine !== turn) return null; s.busy = false; id("answer").value = "yes"; return how;
+}
+const shake = (el) => move(el, [0, -4, 4, -3, 2, 0].map((x) => ({ translate: `${x}px` })), 280, "ease-in-out");
+id("in").onsubmit = async (e) => {
+  e.preventDefault(); const out = s.session === "signed out";
+  if (out) { if (s.link === "sending" || s.company === "saving") return; const box = id("email"); if (!/^\S+@\S+\.\S+$/.test(box.value.trim())) { s.link = "bad"; paint(); shake(box); return box.focus(); }
+    s.link = "sending"; paint(); const how = await ask(); if (!how) return; s.link = how === "yes" ? "sent" : "failed"; return paint(); }
+  if (["saving", "checking"].includes(s.company)) return; const name = id("name").value.trim().replace(/\s+/g, " "); if (!name) return id("name").focus();
+  s.company = "saving"; paint(); const how = await ask(); if (!how) return;
+  if (how === "no") { s.company = "failed"; return paint(); }
+  if (how === "lost") { s.company = "checking"; paint(); const mine = turn; await nap(1600); if (mine !== turn) return; }
+  settle(name);
+};
+/** Kept, and only now: the name goes from the box to where it will live. */
+function settle(name) {
+  const box = id("name").getBoundingClientRect(), k = app.getBoundingClientRect().width / 1440, base = app.getBoundingClientRect(), high = $("door").offsetHeight; kept = name; s.company = "established"; paint(); if (s.session === "signed out") return; $("door.question").focus({ preventScroll: true });
+  if (still()) return; const to = $("top.company").getBoundingClientRect(), at = (r, x, y) => `translate(${(r.left - base.left) / k + x}px, ${(r.top - base.top) / k + y}px)`;
+  const fly = Object.assign(document.createElement("span"), { id: "fly", textContent: name }); fly.setAttribute("aria-hidden", true); app.append(fly); fly.style.inset = "0 auto auto 0";
+  $("top.company").animate([{ borderColor: "transparent", backgroundColor: "transparent", color: "transparent" }, { borderColor: "transparent", backgroundColor: "transparent", color: "transparent" }], { duration: 420 * slow() }).onfinish = () => move($("top.company"), [{ borderColor: "transparent", backgroundColor: "transparent" }, {}], 150, "ease-in-out");
+  move(fly, [{ transform: at(box, 15, 12) }, { transform: at(to, 11, 6) }], 420).onfinish = () => fly.remove(); move($("door"), [{ height: `${high}px` }, { height: "142px" }], 250);
+}
+id("email").oninput = () => { if (["bad", "failed", "sent"].includes(s.link)) s.link = "none"; paint(); }; id("name").oninput = () => { if (s.company === "failed") s.company = "none"; paint(); };
+// ── renaming, in place
+let before = false; $("top.company").onclick = () => { s.rename = "typing"; const r = id("rename"); r.value = kept; r.readOnly = false; paint(); r.focus(); r.select(); };
+const leave = () => { s.rename = "none"; paint(); $("top.company").focus({ focusVisible: true }); };
+async function keep(back) { const r = id("rename"), name = r.value.trim().replace(/\s+/g, " "); if (before || s.rename === "none") return; if (!name || name === kept) return leave(); before = r.readOnly = true; const how = s.wire === "lost" ? "no" : await ask(); before = r.readOnly = false; if (!how) return; if (how === "no") { s.rename = "failed"; paint(); return back && r.focus(); } kept = name; leave(); }
+id("rename").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); keep(true); } if (e.key === "Escape") { turn++; before = false; leave(); } }; id("rename").onblur = () => { if (s.rename === "typing") keep(false); };
+// ── around it
+function palette(carbon, first) { app.classList.toggle("carbon", carbon); const on = $(carbon ? "top.palette.carbon" : "top.palette.mission"); for (const n of ["mission", "carbon"]) $(`top.palette.${n}`).setAttribute("aria-pressed", (n === "carbon") === carbon); const p = id("pill"), was = { left: p.style.left, width: p.style.width }; Object.assign(p.style, { left: `${on.offsetLeft}px`, width: `${on.offsetWidth}px` }); if (!first) move(p, [was, { left: p.style.left, width: p.style.width }], 250); }
+$("top.palette.mission").onclick = () => palette(false); $("top.palette.carbon").onclick = () => palette(true);
+// What was already sent goes on without you: a company that is being saved is still saved.
+$("top.sign_out").onclick = () => { if (!["saving", "checking"].includes(s.company)) turn++; before = false; s = { ...s, session: "signed out", link: "none", rename: "none", busy: false }; id("email").value = ""; paint(); id("email").focus(); };
+id("link").onclick = () => { s.session = "signed in"; s.link = "none"; app.classList.add("still"); paint(); requestAnimationFrame(() => app.classList.remove("still")); if (s.company !== "established") id("name").focus(); };
+id("wire").onclick = () => { s.wire = s.wire === "lost" ? "there" : "lost"; paint(); }; id("narrow").onclick = () => { s.wide = !s.wide; app.style.width = s.wide ? "1440px" : "800px"; paint(); fit(); };
+id("again").onclick = () => { turn++; before = false; s = { ...FIRST }; kept = id("email").value = id("name").value = ""; app.style.width = "1440px"; paint(); fit(); id("email").focus({ preventScroll: true }); };
+id("slow").onchange = () => app.style.setProperty("--slow", slow()); id("still").onchange = () => app.classList.toggle("still", id("still").checked);
+function fit() { const w = app.offsetWidth, k = Math.min(1, id("fit").clientWidth / 1440); app.style.transform = `scale(${k})`; app.style.marginLeft = `${((1440 - w) / 2) * k}px`; id("fit").style.height = `${900 * k}px`; }
+addEventListener("resize", fit); paint(); fit(); document.fonts.ready.then(() => { palette(app.classList.contains("carbon"), true); fit(); }); id("email").focus({ preventScroll: true });
+</script>
+</html>

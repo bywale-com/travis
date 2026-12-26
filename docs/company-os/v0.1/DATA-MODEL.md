@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: data model
 
-**Status:** for founder review. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
+**Status:** accepted with the [PRD](PRD.md) on 26 December 2026. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
 
 ## 1. What is kept, and what is not
 

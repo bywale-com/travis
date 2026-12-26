@@ -1,0 +1,200 @@
+# Travis Company OS v0.1, slice 1: Establish Omcoda. This is the code for the TRAVIS project in Tessera.
+# It says when each drawing of slice 1 shows, and it is finer than rules.yaml, which covers all of v0.1.
+# Things that begin with "World" are not on screen. They stand for something outside answering.
+# Checked by check-slice.mjs.
+look:
+  follows: Palette
+  colors:
+    ground: { Mission: "#F3EFE7", Carbon: "#0B0B0B" }
+    card: { Mission: "#FAF7F1", Carbon: "#161513" }
+    ink: { Mission: "#1C1917", Carbon: "#F3EFE7" }
+    ink 2: { Mission: "#5C534B", Carbon: "#B9B0A5" }
+    line: { Mission: "#E0D8CB", Carbon: "#2A2724" }
+    field line: { Mission: "#8F8478", Carbon: "#7E756B" }
+    dot: { Mission: "#D9CFBF", Carbon: "#24211E" }
+    wash: { Mission: "#EAE2D4", Carbon: "#332D27" }
+    accent: { Mission: "#7B2233", Carbon: "#E07A3D" }
+    on accent: { Mission: "#FAF7F1", Carbon: "#0B0B0B" }
+    problem: { Mission: "#8C3A3A", Carbon: "#D08A6A" }
+  fonts:
+    text: Geist
+    wordmark: Orbitron
+  sizes:
+    small: 14
+    body: 16
+    wordmark: 22
+    question: 28
+  corners:
+    field: 12
+    island: 17
+    card: 18
+
+parts:
+  # the drawings are Mission. In Carbon the other word stands out
+  Choose Mission:
+    when Palette is Carbon:
+      background: card
+      colour: ink 2
+      weight: regular
+  Choose Carbon:
+    when Palette is Carbon:
+      background: wash
+      colour: ink
+      weight: medium
+
+things:
+  Send my link: { kind: control, drawn: door.send_link }
+  Name field: { kind: control, drawn: door.company_name }
+  Establish: { kind: control, drawn: door.establish }
+  Rename: { kind: control, drawn: top.company }
+  Sign out: { kind: control, drawn: top.sign_out }
+  Choose Mission: { kind: control, drawn: top.palette.mission }
+  Choose Carbon: { kind: control, drawn: top.palette.carbon }
+
+  World finds no address: { kind: control }
+  World sends the link: { kind: control }
+  World cannot send the link: { kind: control }
+  World opens the link: { kind: control }
+  World keeps the company: { kind: control }
+  World refuses the company: { kind: control }
+  World loses the answer: { kind: control }
+  World keeps the new name: { kind: control }
+  World refuses the new name: { kind: control }
+  World drops the connection: { kind: control }
+  World connects again: { kind: control }
+  World narrows the window: { kind: control }
+  World widens the window: { kind: control }
+
+  Session: { kind: record, states: [signed out, signed in] }
+  Link: { kind: record, states: [none, not an email, sending, sent, could not send] }
+  Name: { kind: record, states: [empty, written] }
+  Company: { kind: record, states: [none, saving, checking, not saved, established] }
+  New name: { kind: record, states: [none, being typed, not saved] }
+  Connection: { kind: record, states: [there, lost] }
+  Window: { kind: record, states: [wide, narrow] }
+  Palette: { kind: record, states: [Mission, Carbon] }
+
+  App:
+    kind: pane
+    states:
+      - Sign in · empty
+      - Sign in · not an email
+      - Sign in · sending
+      - Sign in · sent
+      - Sign in · could not send
+      - Name the company · empty
+      - Name the company · ready
+      - Name the company · saving
+      - Name the company · checking
+      - Name the company · not saved
+      - Established
+      - Established · renaming
+      - Established · new name not saved
+      - Established · not connected
+      - Narrow window
+
+lines:
+  # what shows. The first that is true wins
+  - App shows Narrow window while Window is narrow
+  - App shows Sign in · not an email while Link is not an email
+  - App shows Sign in · sending while Link is sending
+  - App shows Sign in · sent while Link is sent
+  - App shows Sign in · could not send while Link is could not send
+  - App shows Sign in · empty while Session is signed out
+  - App shows Established · renaming while New name is being typed
+  - App shows Established · new name not saved while New name is not saved
+  - App shows Established · not connected while Connection is lost
+  - App shows Established while Company is established
+  - App shows Name the company · saving while Company is saving
+  - App shows Name the company · checking while Company is checking
+  - App shows Name the company · not saved while Company is not saved
+  - App shows Name the company · ready while Name is written
+  - App shows Name the company · empty the rest of the time
+
+  # signing in. Only the personal link does it
+  - when Send my link is pressed, Link becomes sending
+  - when World finds no address is pressed, Link becomes not an email
+  - when World sends the link is pressed, Link becomes sent
+  - when World cannot send the link is pressed, Link becomes could not send
+  - when World opens the link is pressed, Session becomes signed in
+  - when Session becomes signed in, Link becomes none
+  - when Sign out is pressed, Session becomes signed out
+  - when Session becomes signed out, New name becomes none
+
+  # the company
+  - when Name field is pressed, Name becomes written
+  - when Establish is pressed, Company becomes saving
+  - when World loses the answer is pressed, Company becomes checking
+  - when World keeps the company is pressed, Company becomes established
+  - when World refuses the company is pressed, Company becomes not saved
+  - when Rename is pressed, New name becomes being typed
+  - when World keeps the new name is pressed, New name becomes none
+  - when World refuses the new name is pressed, New name becomes not saved
+
+  # around it
+  - when World drops the connection is pressed, Connection becomes lost
+  - when World connects again is pressed, Connection becomes there
+  - when World narrows the window is pressed, Window becomes narrow
+  - when World widens the window is pressed, Window becomes wide
+  - when Choose Carbon is pressed, Palette becomes Carbon
+  - when Choose Mission is pressed, Palette becomes Mission
+
+  # what is off
+  - while Session is signed in, Send my link is off
+  - while Link is sending, Send my link is off
+  - while Link is none, World finds no address is off
+  - while Link is not an email, World finds no address is off
+  - while Link is sent, World finds no address is off
+  - while Link is could not send, World finds no address is off
+  - while Link is none, World sends the link is off
+  - while Link is not an email, World sends the link is off
+  - while Link is sent, World sends the link is off
+  - while Link is could not send, World sends the link is off
+  - while Link is none, World cannot send the link is off
+  - while Link is not an email, World cannot send the link is off
+  - while Link is sent, World cannot send the link is off
+  - while Link is could not send, World cannot send the link is off
+  - while Session is signed in, World opens the link is off
+  - while Link is none, World opens the link is off
+  - while Link is not an email, World opens the link is off
+  - while Link is sending, World opens the link is off
+  - while Link is could not send, World opens the link is off
+  - while Session is signed out, Sign out is off
+  - while Session is signed out, Name field is off
+  - while Company is saving, Name field is off
+  - while Company is checking, Name field is off
+  - while Company is established, Name field is off
+  - while Session is signed out, Establish is off
+  - while Name is empty, Establish is off
+  - while Company is saving, Establish is off
+  - while Company is checking, Establish is off
+  - while Company is established, Establish is off
+  - while Company is none, World loses the answer is off
+  - while Company is checking, World loses the answer is off
+  - while Company is not saved, World loses the answer is off
+  - while Company is established, World loses the answer is off
+  - while Company is none, World keeps the company is off
+  - while Company is not saved, World keeps the company is off
+  - while Company is established, World keeps the company is off
+  - while Company is none, World refuses the company is off
+  - while Company is not saved, World refuses the company is off
+  - while Company is established, World refuses the company is off
+  - while Session is signed out, Rename is off
+  - while Company is none, Rename is off
+  - while Company is saving, Rename is off
+  - while Company is checking, Rename is off
+  - while Company is not saved, Rename is off
+  - while New name is none, World keeps the new name is off
+  - while Connection is lost, World keeps the new name is off
+  - while New name is none, World refuses the new name is off
+  - while New name is not saved, World refuses the new name is off
+  - while Company is none, World drops the connection is off
+  - while Company is saving, World drops the connection is off
+  - while Company is checking, World drops the connection is off
+  - while Company is not saved, World drops the connection is off
+  - while Connection is lost, World drops the connection is off
+  - while Connection is there, World connects again is off
+  - while Window is narrow, World narrows the window is off
+  - while Window is wide, World widens the window is off
+  - while Palette is Mission, Choose Mission is off
+  - while Palette is Carbon, Choose Carbon is off

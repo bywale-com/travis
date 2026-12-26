@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: state model
 
-**Status:** for founder review, with the [PRD](PRD.md).
+**Status:** accepted with the [PRD](PRD.md) on 26 December 2026. Slice 1 has a finer model of its own, in review (§2a).
 
 The states and rules are in [`rules.yaml`](rules.yaml), written in Tessera's language, so the same text can go into the TRAVIS project. [`check-rules.mjs`](check-rules.mjs) plays them on Tessera's own engine:
 
@@ -55,6 +55,22 @@ Only a record can make the page say that something is done.
 | **View** | mine ⇄ at the source | Show source, Back to where I was |
 
 **A person's own decision** (`talk.record`) goes from none to confirmed in one step, because you word it and confirm it yourself.
+
+### 2a. Slice 1, in detail
+
+[`slice-1.yaml`](slice-1.yaml) says when each of the 15 drawings shows. It adds what `rules.yaml` leaves out: asking for the link, a connection that goes in the middle of a save, a new name that is not kept, a narrow window and the palette. [`check-slice.mjs`](check-slice.mjs) plays it and compares the drawings, the inventory and `interaction.yaml`:
+
+```sh
+node docs/company-os/v0.1/check-slice.mjs <a Tessera checkout, after npm ci>
+```
+
+| Thing | From → to | Moved by |
+|---|---|---|
+| **Link** | none, not an email, sent, could not send → sending | Send my link |
+| | sending → sent · could not send · not an email | The mail service answers, or the address is not one |
+| **Company** | saving → **checking** | The connection goes before the answer |
+| | checking → established · not saved | The page has asked again, with the same mark |
+| **New name** | none → being typed → none · not saved | Pressing the name, and the database |
 
 **Saving is not only a wait.** If no answer comes, the page does not know. It asks what happened with the same mark, and shows that. It never turns silence into success or failure.
 

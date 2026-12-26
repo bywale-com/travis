@@ -1,0 +1,51 @@
+screen Sign in · empty
+screen Sign in · not an email
+screen Sign in · sending
+screen Sign in · sent
+screen Sign in · could not send
+screen Name the company · empty
+screen Name the company · ready
+screen Name the company · saving
+screen Name the company · checking
+screen Name the company · not saved
+screen Established
+screen Established · renaming
+screen Established · new name not saved
+screen Established · not connected
+screen Narrow window
+screen Carbon · Sign in · empty
+screen Carbon · Name the company · ready
+screen Carbon · Name the company · not saved
+screen Carbon · Established
+canvas
+door
+door.company_name
+door.company_name.caret
+door.company_name.text
+door.email
+door.email.caret
+door.email.text
+door.establish
+door.establish.text
+door.finish
+door.form
+door.help
+door.label
+door.narrow
+door.problem
+door.question
+door.send_link
+door.send_link.text
+top
+top.actions
+top.company
+top.company.caret
+top.company.problem
+top.company.text
+top.connection
+top.palette
+top.palette.carbon
+top.palette.mission
+top.sign_out
+top.where
+top.wordmark
