@@ -327,7 +327,11 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | `talk.again` | On a failed or stopped turn, the latest only | Ready | Answers the same message again | `Try again` |
 | `talk.record` | On a message: "Keep as a decision" | Under the pointer or focused | Opens a decision to word and confirm, with this message as its source | `Confirm` |
 | `talk.end` | Ends the conversation, and says what is kept | Off while working · ready | Closes it. The next message opens a new one | `End conversation` |
-| `talk.earlier` | Earlier conversations, by date | None · a list · one open, to read | Opens one to read | View |
+| `talk.earlier` | "Earlier conversations" | Not there when there are none · there | Opens the list in the panel | View |
+| `earlier.search` | Finds by what either of you said | Empty · typed · nothing found | Narrows the list | View |
+| `earlier.row` | One that has ended: its name, the day, your first words, and what it left | At rest | Opens it to read | View |
+| `earlier.open` | All of it, in the panel. It has ended, so there is nowhere to write | Whole | Only shows | View |
+| `earlier.left` | What it left: files, decisions, prospects, memories. Made from the record | Nothing · a list | Goes there | `Show source` |
 
 ### 5.5 Brief card, and every document the agent writes · slices 6 and 7
 
@@ -343,7 +347,8 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | `brief.clash` | "[The agent] saved revision 4 while you were writing." With both texts | Not there · there | Only shows | `Edit` |
 | `brief.keep_mine` | – | Ready · saving | Yours becomes the next revision. The agent's stays before it | `Keep mine` |
 | `brief.take_theirs` | – | Ready | Drops yours, after asking | `Take theirs` |
-| `brief.revisions` | Every revision, the latest first | A list · one open | Opens one to read, with what changed from the one before | View |
+| `brief.revisions` | Every revision, the latest first | A list · one open | Opens in the panel. Pressing one shows it, with what changed from the one before | View |
+| `brief.change` | On an earlier revision, a line that changed, with what it said before | – | Only shows | View |
 | `brief.restore` | On an earlier revision | Ready · saving · not saved | Its text becomes the next revision. Nothing is removed | `Save` |
 
 ### 5.6 Decision card · slice 7
@@ -418,12 +423,20 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `connection.row` | What it is, whose account, what it reaches, who may use it | Not connected · connecting · working · stopped | – | `Connection to` |
-| `connection.connect` | Opens the other service, where you agree | Ready · waiting for the other service · refused | – | `Connect` |
+| `connection.connect` | Opens the other service in a window of its own, where you agree. Beside it: what it would reach, what it could do, and that nobody may use it yet | Ready · off while waiting · after a refusal: "Try again" | – | `Connect` |
+| `connection.waiting` | "Notion is open in another window." | Not there · there | Only shows. It notices when the other service has answered | `Connection to` |
+| `connection.open` | "Show Notion again" | While waiting | Brings that window back. It does not begin again | View |
+| `connection.cancel` | "Stop waiting" | While waiting | Nothing is connected. An answer that comes later counts for nothing | `Disconnect` |
+| `connection.ask` | Once it works and nobody may use it: "May Ada read these 3 pages?" | Not there · there | `connection.give` lets the agent you are with read it. `connection.later` puts the question away | `Give access` |
 | `connection.limit` | Which pages or folders of theirs it reaches | – | Chosen at the other service | View |
-| `connection.problem` | "Notion stopped answering to our key on Tuesday." | Not there · there | Only shows | `Connection to` |
+| `connection.problem` | "Notion said no." or "Notion stopped answering to our key on Tuesday.", each with what you can do | Not there · there | Only shows | `Connection to` |
 | `connection.again` | – | Ready | Connects again. Access stays as it was | `Connect` |
 | `connection.disconnect` | – | Ready, after asking | Takes the key away at once. Files saved from it stay | `Disconnect` |
-| `connection.searches` | On the web, which is shown here too although it needs no account: what the agent searched for and which pages it opened | None · a list | Opens the list | View |
+| `connection.searches` | On the web, which is shown here too although it needs no account: what the agent searched for and which pages it opened | None · a list | Opens the list in the panel | View |
+| `searches.for` | The message of yours that a search was for, and the day | – | Goes to that answer | `Show source` |
+| `searches.row` | The exact words that were sent out, and under them the pages opened. A page you named has no words | – | Opens the page | View |
+
+Connecting gives nobody access. You say who may use it. If you connected because the agent asked, or while deploying it, that was the answer and it is not asked again.
 
 ### 5.12 What an answer used, and requests · slices 5 and 10
 
@@ -484,6 +497,7 @@ Each ability works only on its own company, and only where Setup gives access. T
 | A file is removed that memories rest on | You are asked first, with how many | They stay and say that their evidence is gone |
 | The agent learned something wrong | The memory, with its evidence | Correct or forget. Answers already given are not changed |
 | You take an access away while it works | From the next message | What it already read in this turn may be in the answer, and `talk.used` says so |
+| Notion refuses, or you close its window | `connection.problem`: "Notion said no." A closed window keeps waiting until you stop | Nothing was connected, nothing else changed |
 | Notion stops accepting the key | `connection.problem`, and the agent says it could not look | Nothing it had is lost |
 | Two prospects are the same company | "Already there", with the one that is | None is made twice |
 | Your sign-in ends while you write | The door, over the graph | Your text is kept in this browser |

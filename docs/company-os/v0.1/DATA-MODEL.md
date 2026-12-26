@@ -68,6 +68,7 @@ Deploying writes the agent, its first mandate, its own folder and its grants **t
 | Field | Rule |
 |---|---|
 | `id`, `agent_id` | |
+| `name` | Up to 60 characters. The agent names it after its first answer. Until then, your first words. A file it saved shows this name as where it came from |
 | `ended_at` | Empty while open. At most one open for each agent |
 
 ### `turn`
