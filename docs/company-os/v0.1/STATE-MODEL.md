@@ -16,7 +16,7 @@ This proves that the rules agree with each other. It proves nothing about an app
 
 | Kind | Here | Who decides |
 |---|---|---|
-| **View** | Zoom, the focused card, an open list, the palette | You. No rule reads it |
+| **View** | Zoom, the focused card, an open list, how wide the panel is, the palette | You. No rule reads it |
 | **Context** | Signed in, which company and agent, the open conversation, whether you are at a source | You. It decides what an action is about |
 | **Record** | Company, agent, conversation, turn, revision, decision | The database, once it has confirmed |
 | **Outside** | The model answering or failing, a save confirmed or refused, the connection, the clock | Not us. Every one of them can also stay silent |
@@ -100,12 +100,31 @@ These rules are in a file of their own, [`knowledge.yaml`](knowledge.yaml), and 
 | **Request** | none, answered, dismissed → open | The agent asks |
 | | open → answered · dismissed | You |
 
+### 2c. The graph, the panel and a second agent
+
+These rules are in [`graph.yaml`](graph.yaml), and [`check-graph.mjs`](check-graph.mjs) plays them. The example uses Ada, an Ogent, and Ellis, an Analyst.
+
+| Thing | From → to | Moved by |
+|---|---|---|
+| **Where you are** | Omcoda ⇄ an agent's workspace | Omcoda in the top bar, or pressing an agent |
+| **Deploying another** | closed → open | New agent, on Omcoda's graph |
+| | open → closed | Cancel, or the database has the agent |
+| **Second agent** | none, not saved → saving | Deploy |
+| | saving → deployed · not saved | The database answers |
+| **Panel** | closed → a module → one thing | You open them |
+| | one thing → a module | Back |
+| | a module, one thing → closed | Close |
+| **Card** | not placed → placed | Place on graph, or dragging it there |
+| | placed → not placed | Take off graph, or the thing itself is removed |
+
+Run on 26 December 2026: 8 promises in all 88 situations, 391 presses. All passed, and each was noticed when broken. A drag, the panel's width and where a card sits are not rules.
+
 ## 3. Which place you see
 
 The first that is true:
 
 1. Signed out: **Sign in**
-2. An agent is deployed: **Workspace**
+2. An agent is deployed: **where you were last**, Omcoda's graph or a workspace. The first time, the new agent's workspace
 3. The starting context is done: **Deploy the agent**
 4. The company is established: **Starting context**
 5. Otherwise: **Name the company**
@@ -166,6 +185,14 @@ And in what it works from:
 - A connection works only after the other side says so.
 - Only you answer or dismiss a request.
 - Removing a file or disconnecting changes no memory and no prospect.
+
+And on the graph:
+
+- Going in and out, and opening or closing the panel, changes no record.
+- Placing a card or taking it off changes nothing but the card.
+- No card is left of a thing that is gone.
+- The second agent is there only after the database has it.
+- It has no access that you did not give.
 
 Not in the rules, so the app's own tests must prove them:
 

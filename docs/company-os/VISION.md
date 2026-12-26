@@ -18,6 +18,17 @@ Starting from the agent led back to that room. Who populates the canvas while yo
 - **An agent instance** has a persistent identity, workspace, mandate, permissions and resources. Conversations are encounters with that agent. Memory can record a decision and its provenance separately from a transcript.
 - **The graph** records meaningful relationships. An agent assigns research, a source supports a finding, a finding informs a document, a draft awaits approval. A spatial position alone cannot establish any of those facts.
 
+## One graph, with workspaces inside
+
+There is one graph for a company. Omcoda is the view from farthest out. An agent is a place in it, and going into its workspace is looking nearer.
+
+- **Sub-agents.** An agent that deploys another makes a new workspace inside its own. It is on the same graph, so you can go into it as you go into any agent.
+- **Computers.** Every kind of agent can be given a computer, a sub-agent too. The computer is a card in that agent's workspace. You see what it sees, and it stays where you put it.
+- **Anything can be on the graph.** A module, a file, one row of a list, one memory, a running computer. It is the thing itself, not a picture of it.
+- **Specialised agents have specialised modules.** What every agent has stays the same for all. A role adds what its work needs, as an Ogent has prospects.
+
+v0.1 has the company graph, agents side by side, modules by role and placing. Sub-agents and computers come with Agency.
+
 ## Attention and scale
 
 Compare plates 05, 07 and 09 as three questions about the same operation. What is my agent doing? Why this opportunity? What else is happening at Omcoda? The underlying graph can contain thousands of relationships. We have no obligation to render every one simultaneously.

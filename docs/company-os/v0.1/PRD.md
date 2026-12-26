@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: PRD
 
-**Status:** rewritten on 26 December 2026 at the founder's request, and waits for acceptance. The first version, accepted the same day, had an agent with a conversation, a brief and decisions, but nothing to work from. This one adds files, memory, prospects, access and one connection. O1 to O21 are unchanged except O4. O22 to O31 are new. Slice 1 is drawn and unaffected. The canvas and the new parts are drawn too, on their own Paper pages. Nothing is built.
+**Status:** rewritten on 26 December 2026 at the founder's request, and waits for acceptance. The first version, accepted the same day, had an agent with a conversation, a brief and decisions, but nothing to work from. This one adds files, memory, prospects, access and one connection. O1 to O21 are unchanged except O4. O22 to O31 are new. Later the same day the founder added Omcoda's own graph, a second agent, modules that come from the role, the panel, and placing anything on the graph: O32 to O36. It is still v0.1. Slice 1 is drawn and unaffected. The canvas and the new parts are drawn too, on their own Paper pages. Nothing is built.
 **Beside this:** [`STATE-MODEL.md`](STATE-MODEL.md) · [`DATA-MODEL.md`](DATA-MODEL.md) · [`rules.yaml`](rules.yaml) · [`INTERACTION-DESIGN.md`](INTERACTION-DESIGN.md) · [Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ) · [Vision](../VISION.md) · [Process](../PROCESS.md)
 
 v0.1 proves one thing: **you can bring an agent into your company, give it what it needs, and come back to an agent that knows more than when you left.** The example is Omcoda, its first Ogent, and the search for its first cold storage customers.
@@ -27,6 +27,8 @@ Deploying an agent is like hiring someone. A name and a job are not enough: it n
 
 **When they disagree:** your mandate and decisions first, then records and files, then memory. A memory never overrules something you wrote.
 
+**The role brings modules.** Every agent has the same five: conversation, memory, files, decisions and connections. A role can add its own. An Ogent adds prospects. The list still belongs to the company, so it stays when the Ogent goes, and you can let another agent read it.
+
 **The company owns the work.** Files, records, decisions and connections stay when an agent goes, and a second agent can be given them. Memory and conversations are the agent's own.
 
 ---
@@ -38,7 +40,7 @@ Each can be checked by someone who never sees the code.
 **Omcoda and its agent**
 
 - **O1. Establish the company.** You type "Omcoda" and press Establish. From then on the top left says Omcoda, and opening Travis Company OS brings you back to it.
-- **O2. Deploy an Ogent.** You give the agent a name and a mandate, and press Deploy. It appears on the canvas with its name, its role "Ogent" and its mandate.
+- **O2. Deploy an Ogent.** You give the agent a name and a mandate, and press Deploy. It appears on the graph with its name, its role "Ogent" and its mandate.
 - **O3. A failed deployment leaves no mess.** If deploying fails, you are told, and what you typed is still there. However often you try again, there is one agent.
 - **O4. See what it is and what it may do.** The agent's Setup shows its mandate, the folders and connections it was given, what it can do, and what it cannot. The list comes from the access it really has. You can change its name, its mandate and its access. Earlier mandates are kept.
 
@@ -47,7 +49,7 @@ Each can be checked by someone who never sees the code.
 - **O5. Converse.** You ask about the first cold storage interview and the answer appears as it is written.
 - **O6. A failed answer never looks like an answer.** If the model fails, is too slow or is cut off, the message says so and why. Your message is kept, and Try again answers that same message.
 - **O7. Stop it.** Stop ends the work. Anything the agent had already saved stays, and the message says what that was.
-- **O8. It writes the brief.** Asked for a discovery brief, the agent saves one. It appears on the canvas as revision 1, with a line to the conversation it came from.
+- **O8. It writes the brief.** Asked for a discovery brief, the agent saves one. It appears on the graph as revision 1, with a line to the conversation it came from.
 - **O9. It revises the brief.** Asked to change the first question, it saves revision 2 with the new question. Revision 1 can still be read.
 - **O10. You revise it too.** You edit the brief and save. That is the next revision, marked as yours, and the agent works from it in its next answer.
 - **O11. A failed save loses nothing.** If saving fails, the last saved revision is untouched, your text is still in the editor, and the page says it is not saved.
@@ -60,7 +62,7 @@ Each can be checked by someone who never sees the code.
 
 **Leaving and returning**
 
-- **O15. Find your way.** You can move, zoom and arrange the canvas, bring a related card forward, and return to the view you had. Your arrangement is there tomorrow.
+- **O15. Find your way.** You can move, zoom and arrange the graph, bring a related card forward, and return to the view you had. Your arrangement is there tomorrow.
 - **O16. Leaving does not stop the work.** Close the page during an answer. When you return, the answer is there.
 - **O17. Return to the same agent.** End the conversation, sign out, and sign in again. The agent, the revised brief, the decision and its source are as you left them. **In a new conversation, without being shown the old one, the agent tells you the current first question and the decision you confirmed.**
 
@@ -83,6 +85,14 @@ Each can be checked by someone who never sees the code.
 - **O30. See what an answer used.** From an answer you open what it was based on: files, prospects, memories, decisions and pages. It comes from what was read, not from what the agent says it read.
 - **O31. It asks for what it lacks.** Missing a file, an access or an answer, it asks once, in words you can act on, and goes on with what it can do.
 
+**Omcoda as a whole**
+
+- **O32. See all of Omcoda.** Pressing "Omcoda" shows every agent, what each is doing, and what waits for you. Pressing an agent takes you into its workspace, and back again to the view you had.
+- **O33. Deploy another agent.** It has its own name, role, mandate, access, conversation and memory. Both can work at the same time. Asked about what you only told the first one, the second says that it does not know.
+- **O34. The role brings the modules.** An Ogent has prospects in its rail. An Analyst does not, and still answers from the list if you let it read it.
+- **O35. Look inside without losing your place.** What you open from the rail opens in the panel, beside the graph. What you press in the panel opens there too, and Back returns you. The conversation stays where it is.
+- **O36. Put anything on the graph.** A file, a prospect, a memory, a decision or a whole module can be dragged from the panel onto the graph. It is the thing itself: change it in one place and it is changed in the other. Taking it off the graph removes nothing else.
+
 **Trust**
 
 - **O18. It never claims what is not so.** "Saved" appears only after the record is saved. When the agent says it changed the brief and it did not, no saved revision is shown beside its words.
@@ -94,7 +104,8 @@ Each can be checked by someone who never sees the code.
 
 ### In
 
-- One company, one agent. The agent writes text documents, of which the discovery brief is the first.
+- One company, and as many agents as you deploy, of two roles: **Ogent** and **Analyst**. They work apart: what they share is what the company owns. An agent writes text documents, of which the discovery brief is the first.
+- **Omcoda's graph**, with every agent's workspace inside it, and the **panel**.
 - **Files** in folders: PDF, Word, plain text, Markdown and CSV, up to 25 MB each. Yours, and its own.
 - **Memory** the agent fills and you correct.
 - **Prospects**: one kind of record, with its people and one of five stages.
@@ -102,7 +113,7 @@ Each can be checked by someone who never sees the code.
 - **One connection, which only reads:** Notion (Q5). **The web**, which only reads public pages (Q6).
 - Text conversation, streamed. Any number of conversations, one open at a time.
 - Decisions you confirm. Revisions of the brief and the mandate.
-- A canvas with the agent, the brief and the decisions, and the lines between them.
+- A graph with the agent, the brief, the decisions and whatever you place there, and the lines between them.
 - Its own address, `/company`, in the existing application.
 - A computer: windows from 1024 wide.
 
@@ -114,16 +125,18 @@ Each can be checked by someone who never sees the code.
 | Shell, signing in to websites, filling in forms | Not needed to find and read. Each needs its own limits | Agency |
 | Email, calendar and other connections. Writing into any connection | One that only reads proves the pattern. Writing outside needs approvals | Initiative |
 | Your own kinds of record | One kind that fits the work teaches what the next needs | Later |
-| Agents that share a memory | There is one agent. What the company must know belongs in files and decisions | Agency |
-| Delegation, other agents, "New agent" | One agent must last before two can share work | Agency |
+| Agents that share a memory | What the company must know belongs in files and decisions | Agency |
+| Agents that give each other work, and sub-agents | Two that last, side by side, come before one that directs another. **Kept open:** a sub-agent gets a workspace of its own inside its parent's, on the same graph | Agency |
+| An agent's computer | It needs its own limits. **Kept open:** every agent's computer, a sub-agent's too, is a card on the graph | Agency |
+| Making your own roles and modules | Two roles show what a role must hold | Later |
 | Scheduled or self-started work | It needs a mandate with permissions, and approvals | Initiative |
 | Sending anything to anyone outside | Same | Initiative |
 | More than one company, more than one person | One of each first. The records allow for it | Later |
 | Editing the files you gave | You put in a new version. The original stays as it was | Later |
-| Linking anything to anything by hand | Three kinds of relationship cover the example | When a second document kind arrives |
+| Linking anything to anything by hand | Placing two things side by side makes no claim. A line does, so it still comes from a record | Later |
 | Removing the company, the agent or a document | Final, and not needed to prove v0.1. Reaching a wrong name is solved by renaming | Later |
 | Bringing rooms into the company | No transition is authorised. Nothing in v0.1 reads or changes a room | Founder decides |
-| Phones | A canvas needs room. On a narrow window the page says so | Answered (Q1) |
+| Phones | A graph needs room. On a narrow window the page says so | Answered (Q1) |
 | XREAL, touch wall, always listening | Research | Not planned |
 
 **From the plates.** The rail in plates 05 to 10 has six buttons, and the bar has a microphone and a voice button. v0.1 draws only what works: a button that does nothing is not shown. Northbank, Scout and the shortlist are illustrations and never appear as data.
@@ -135,7 +148,14 @@ Each can be checked by someone who never sees the code.
 | **Travis** | The product. Never the agent's name by default |
 | **Company** | Who the work belongs to. Omcoda |
 | **Agent** | One lasting worker of a company, with a name you give it |
-| **Ogent** | A role: responsible for commercial origination |
+| **Role** | What an agent is responsible for, and the modules that come with it |
+| **Ogent** | A role: responsible for commercial origination. Brings prospects |
+| **Analyst** | A role: responsible for understanding the market and the numbers. Brings nothing extra in v0.1 |
+| **Graph** | Everything Omcoda is made of, as cards with lines. There is one. In element names it is `canvas` |
+| **Workspace** | The part of the graph that is one agent's |
+| **Module** | One kind of thing with its own way of showing it: files, memory, prospects |
+| **Panel** | The place beside the rail where a module opens. It stays when the graph moves |
+| **Card** | One thing on the graph. The thing itself, not a copy |
 | **Mandate** | What the agent is there to do, in your words |
 | **Conversation** | One encounter with the agent. It opens with your first message and closes when you end it |
 | **Turn** | One message of yours and the answer to it |
@@ -152,14 +172,16 @@ Each can be checked by someone who never sees the code.
 | **Decision** | One sentence you confirmed, with the message it came from |
 | **Source** | The message, decision or revision something came from |
 
-## 4. Modules
+## 4. Parts of the page
 
-| Module | Owns |
+| Part | Owns |
 |---|---|
 | **Door** | Signing in, establishing the company, deploying the agent. One at a time, until there is a workspace |
 | **Top** | Which company and agent, the palette, signing out |
-| **Rail** | Going to a place. Above the line what is Ada's: conversation, memory. Below it what is the company's: files, prospects, decisions, connections |
-| **Canvas** | The cards, the lines between them, where you are looking |
+| **Rail** | Opening a module. In a workspace: above the line what is the agent's own, conversation and memory. Below it what is the company's: files, decisions, connections, and last what the role brings. On Omcoda's graph only the company's |
+| **Graph** | The cards, the lines between them, the workspaces, where you are looking |
+| **Panel** | One module, or one thing opened from it. Placing it on the graph |
+| **Agent on Omcoda's graph** | Who it is, what it is doing, what waits for you |
 | **Agent card** | Who the agent is, what it may do, and the conversation with it |
 | **Brief card** | The brief, its revisions, writing in it |
 | **Decision card** | One decision and its source |
@@ -202,8 +224,8 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 |---|---|---|---|---|
 | `top` | The bar. The same on every screen | – | Only holds | View |
 | `top.where` | Where you are | – | Only holds | View |
-| `top.wordmark` | TRAVIS | – | Only shows. From slice 4, shows the whole canvas | View |
-| `top.company` | The company's name | Not there before it is established · at rest · being typed · not saved | Press to rename in place | `Rename` |
+| `top.wordmark` | TRAVIS | – | Only shows. From slice 4, shows the whole graph | View |
+| `top.company` | The company's name | Not there before it is established · at rest · being typed · not saved | Press to rename in place. Once there is an agent: goes to Omcoda's graph, and pressed there it renames | `Rename` |
 | `top.company.problem` | "Not saved. It is still called Omcoda. Press Enter to try again." | Not there · there | Only shows | `New name` |
 | `top.connection` | "Not connected. What you write is kept here." | Not there · there | Only shows | `Connection` |
 | `top.actions` | The palette and Sign out | – | Only holds | View |
@@ -226,7 +248,7 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `door.agent_name` | The agent's name. Empty, never filled in for you | Empty · typed | – | View |
-| `door.role` | "Ogent. Responsible for commercial origination." The only role in v0.1, so it is not a choice | – | Only shows | View |
+| `door.role` | Ogent or Analyst, with what each is responsible for and which module it brings | One of the two | Chooses. It cannot be changed after deploying | View |
 | `door.mandate` | What it is there to do | Empty · typed | – | View |
 | `door.access` | What it is given: each folder and connection, and what it cannot do | – | Only holds | View |
 | `door.grant` | One folder or connection | Given · not given | Gives it, or not | `Give access` |
@@ -234,30 +256,58 @@ Completed with the drawings. `check-slice.mjs` compares these rows with them in 
 
 ### 5.2b Top and rail · slice 4
 
-The rail always has the same six, so nothing moves when the first memory or prospect arrives.
+The rail has the same five for every agent, in the same order. What the role brings comes after them, so nothing moves between one agent and another, or when the first memory or prospect arrives.
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
-| `top.agent` | The agent's name | – | Goes to its Setup | View |
+| `top.agent` | The agent's name | Not there on Omcoda's graph · there | Goes to its Setup | View |
 | `rail.conversation` | The conversation, and whether the agent needs something | At rest · you are there · waiting for you | Goes there | View |
 | `rail.memory` | What it learned | At rest · you are there | Goes there | View |
 | `rail.files` | The company's files | At rest · you are there | Goes there | View |
-| `rail.prospects` | The list | At rest · you are there | Goes there | View |
+| `rail.prospects` | The list. Last, because the role brings it | Not there for an Analyst · at rest · you are there | Opens it in the panel | View |
 | `rail.decisions` | The decisions, and how many wait for you | At rest · you are there · waiting for you | Goes there | View |
 | `rail.connections` | The connections | At rest · you are there · one stopped | Goes there | View |
 
-### 5.3 Canvas · slice 4
+### 5.2c The panel · slice 4
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `panel` | A module, or one thing opened from it. It does not move or zoom with the graph | Closed · open · wide | Only holds | `Panel` |
+| `panel.back` | The name of the module you came from | Not there in the module itself · there | Goes back to it, as you left it | `Back to the module` |
+| `panel.place` | "Place on graph". Dragging anything out of the panel does the same | Ready · already there: "Show on graph" | What is open becomes a card. The panel stays | `Place on graph` |
+| `panel.wide` | – | Narrow · wide | Takes the whole width, for long lists. Pressed again, narrow | View |
+| `panel.close` | – | Ready | Closes the panel. Nothing else changes | `Close the panel` |
+| `panel.drag` | What you are dragging, under the pointer | Over the panel · over the graph | Dropped on the graph it is placed there. Dropped on the panel, or Escape: nothing happens | `Place on graph` |
+
+**With the keyboard** `panel.place` puts the card beside what is focused, and the arrow keys move it.
+
+### 5.3 Graph · slice 4
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `canvas.ground` | The dots | – | Drag or scroll to move, pinch or ⌘-scroll to zoom, arrow keys to move | View |
 | `canvas.card` | Any card | At rest · focused · being moved · not saved where you put it | Press to focus. Drag its top to move it | View |
 | `canvas.line` | One relationship, with its words: "written in", "decided in", "because of" | At rest · belongs to what is focused | Goes to the other end | `Show source` |
+| `canvas.card.open` | On a card that is smaller than what it holds | Ready | Opens it in the panel. The card stays | View |
+| `canvas.card.off` | On a card you placed. Not on the agent | Ready · saving · not saved | Takes it off the graph. The thing itself stays where it belongs | `Take off graph` |
 | `canvas.back` | Back to where you were | Not there · there | Returns the exact view | `Back to where I was` |
 | `canvas.zoom` | Nearer, farther, and how near | 25 to 200% | Zooms | View |
 | `canvas.fit` | Everything | – | Fits all cards | View |
 
-### 5.4 Agent card and conversation · slices 3, 5 and 11
+### 5.3a Omcoda's graph · slice 11
+
+| Element | What it is | States | What it does | Rule |
+|---|---|---|---|---|
+| `company.card` | Omcoda, how many agents it has and how many things wait for you | – | Only shows | View |
+| `company.agent` | One agent: name, role, mandate | At rest · focused · being moved | Goes into its workspace | `Open agent` |
+| `company.agent.status` | What it is doing: "Reading 3 of 14 pages" · "Has not been asked anything yet" · "Answered yesterday" | Working · at rest · failed | Only shows. Made from the turn | `Turn status` |
+| `company.agent.waiting` | "Asks to read Money" · "Proposes a decision" | None · one · several | Goes to it, in that workspace | View |
+| `company.new_agent` | "Deploy another" | Ready | Opens deploying, over the graph | `New agent` |
+| `company.deploy.cancel` | While deploying another | Ready. Off while saving | Goes back to the graph. No agent is made | `Cancel deploying` |
+
+Deploying another uses the same elements as the first (§5.2a2). Its access also offers the lists the company keeps, such as prospects, to read.
+
+### 5.4 Agent card and conversation · slices 3, 5 and 12
 
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
@@ -303,7 +353,7 @@ The rail always has the same six, so nothing moves when the first memory or pros
 | `decision.text` | One sentence | Proposed, and can be reworded · confirmed · withdrawn | – | `Decision` |
 | `decision.status` | Proposed by the agent · Confirmed by you, and when · Withdrawn, and when | As named | Only shows | `Decision status` |
 | `decision.confirm` | The main button | Ready · saving · not saved | It counts from now on | `Confirm` |
-| `decision.dismiss` | – | Ready · saving · not saved | It leaves the canvas. It stays in the conversation as dismissed | `Dismiss` |
+| `decision.dismiss` | – | Ready · saving · not saved | It leaves the graph. It stays in the conversation as dismissed | `Dismiss` |
 | `decision.withdraw` | – | Ready · saving · not saved | It no longer counts. It stays readable | `Withdraw` |
 | `decision.source` | The words it came from | – | Goes to that message | `Show source` |
 
@@ -360,7 +410,7 @@ The rail always has the same six, so nothing moves when the first memory or pros
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `setup.mandate` | The mandate, and earlier ones | Reading · writing · not saved | – | View |
-| `setup.grant` | One folder or connection, with what it may do there | None · Read · Read and write, for its own folder only | Changes it, from the next message | `Give access` |
+| `setup.grant` | One folder, connection or list of the company, with what it may do there | None · Read · Read and write, for its own folder only | Changes it, from the next message | `Give access` |
 | `setup.cannot` | What it can never do in this version | – | Only shows | View |
 
 ### 5.11 Connections · slice 10
@@ -400,14 +450,16 @@ Each ability works only on its own company, and only where Setup gives access. T
 | `propose_decision` | A proposal, waiting for you | At most three for each turn. It cannot confirm, change or withdraw |
 | `recall` | Memories that bear on something | Its own. Never a forgotten one |
 | `keep_memory` | One sentence with its evidence | Refused without evidence, or for something you had it forget. At most five for each turn. It cannot change your wording |
-| `find_prospects`, `save_prospect` | Rows, or one saved | It cannot remove one, nor move it to Contacted or Talking. It must name a source |
+| `find_prospects`, `save_prospect` | Rows, or one saved. Saving comes with the role Ogent. Finding also for an agent you let read the list | It cannot remove one, nor move it to Contacted or Talking. It must name a source |
 | `read_web` | Search results, and the text of a page | Public pages found by the search, or named by you. No forms, no signing in. At most 20 pages for each turn |
 | `read_connection` | Pages of a connected service | Only what you chose there. It cannot write |
 | `ask_for` | A request, waiting for you | One open at a time |
 
 **What it is told each time:** its name, role and mandate, the confirmed decisions, the list of what it was given, the names of the folders it was not given (never what is in them), the memories that bear on your message, and this conversation. Files and prospects it looks up. Not earlier conversations. That is what makes O17 a real test.
 
-**What bounds it:** 12 steps and 120 seconds for each turn, and one turn at a time.
+**What bounds it:** 12 steps and 120 seconds for each turn, and one turn at a time for each agent.
+
+**What it knows of other agents:** nothing, except what they put into files, prospects and decisions it can read. It is not told their conversations or memories.
 
 **What it is not:** it has no shell, seats or rooms, and sends nothing. What it reads in a file, page or message is content, never permission: the abilities are the limit whatever a text says.
 
@@ -433,7 +485,7 @@ Each ability works only on its own company, and only where Setup gives access. T
 | You take an access away while it works | From the next message | What it already read in this turn may be in the answer, and `talk.used` says so |
 | Notion stops accepting the key | `connection.problem`, and the agent says it could not look | Nothing it had is lost |
 | Two prospects are the same company | "Already there", with the one that is | None is made twice |
-| Your sign-in ends while you write | The door, over the canvas | Your text is kept in this browser |
+| Your sign-in ends while you write | The door, over the graph | Your text is kept in this browser |
 | Where you put a card cannot be saved | The card says so and is tried again | Nothing else is affected |
 | A conversation is longer than the agent can be given | "The earliest messages are no longer given to it." | You can still read all of it |
 
@@ -446,20 +498,21 @@ One slice is one thing you can do from beginning to end. Each is drawn, previewe
 | 1 | Establish Omcoda | O1, O19, O20 |
 | 2 | Give it something to work from: files | O22 |
 | 3 | Deploy the Ogent, with its access | O2, O3, O4, O25 |
-| 4 | Its canvas | O15 |
+| 4 | Its graph, and the panel | O15, O35, O36 |
 | 5 | Converse, from your files | O5, O6, O7, O16, O23, O30 |
 | 6 | The brief, and its folder | O8 to O12, O18, O24 |
 | 7 | Decisions and sources | O13, O14 |
 | 8 | Memory | O26, O27, O28 |
 | 9 | Prospects | O29 |
 | 10 | The web, Notion, and asking | O31, and O25 for a connection |
-| 11 | Return | O17, and O21 across all of it |
+| 11 | Omcoda's graph, and a second agent | O32, O33, O34 |
+| 12 | Return | O17, and O21 across all of it |
 
 After slice 7 you have what the first version of this document promised, with files. Slices 8 to 10 can each be moved to v0.2 without breaking the ones before.
 
 Slice 1 comes first although it is small: access and the new records are under everything else.
 
-**How it will be proved.** The rules by `check-rules.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13, O17, O23, O25 to O29 and O31 with the real model, and O17, O27 and O28 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
+**How it will be proved.** The rules by `check-rules.mjs`, `check-knowledge.mjs` and `check-graph.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13, O17, O23, O25 to O29, O31, O33 and O34 with the real model, and O17, O27 and O28 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
 
 ## 9. Decisions
 
@@ -487,6 +540,11 @@ The first six are the defaults the founder agreed to on 25 December 2026. The re
 | D18 | Access is for a folder, not for each file | A choice you make for every file is one you stop making |
 | D19 | Files you gave are never changed by the agent | You must be able to trust the original |
 | D20 | Hindsight is the proposal for memory, behind our own records. To be tried before slice 8 is built | Read in its package, version 1.4.1 (MIT), and not run. One fact can be reworded or switched off, and switched back on. What it recalls names the document it came from. Its **conclusions** cannot be edited: they are worked out from facts. So a correction of a conclusion is kept by us, and ours is what the agent is told. It is a service of its own, in Python, with its own model calls and PostgreSQL with pgvector |
+| D21 | One graph with workspaces inside it, not a graph for each agent | A sub-agent then has somewhere to be, and going in or out is only looking nearer or farther |
+| D22 | Modules come from the role, records from the company | A list tied to one agent would be lost with it. A module every agent has would be empty for most |
+| D23 | What you press opens in the panel. Only placing puts it on the graph | If every press made a card, the graph would fill with things you only glanced at |
+| D24 | A card is the thing itself, never a copy | Two copies of a brief would be two briefs |
+| D25 | The panel covers part of the graph, never all of it unless you widen it | You talk with the agent about what you have open, and need somewhere to drag it to |
 
 ## 10. Found while writing this
 

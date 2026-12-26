@@ -1,0 +1,100 @@
+# The graph, the panel and a second agent, as Tessera reads it. STATE-MODEL.md §2c explains it, check-graph.mjs tests it.
+# Here you are signed in, and Ada, an Ogent, is deployed. The second agent is Ellis, an Analyst.
+# Thing stands for anything that can be placed: a file, a prospect, a memory.
+# Controls that begin with "World" are not on screen. They stand for something outside.
+things:
+  Omcoda: { kind: control }
+  Open agent: { kind: control }
+  Open Ellis: { kind: control }
+  New agent: { kind: control }
+  Cancel deploying: { kind: control }
+  Deploy another: { kind: control }
+  World accepts Ellis: { kind: control }
+  World refuses Ellis: { kind: control }
+  Give Ellis access: { kind: control }
+  Open module: { kind: control }
+  Open one thing: { kind: control }
+  Back to the module: { kind: control }
+  Close the panel: { kind: control }
+  Place on graph: { kind: control }
+  Take off graph: { kind: control }
+  Remove thing: { kind: control }
+
+  Where: { kind: record, states: [Ada, Ellis, Omcoda] }
+  Deploying: { kind: record, states: [closed, open] }
+  Ellis: { kind: record, states: [none, saving, not saved, deployed] }
+  Ellis reads prospects: { kind: record, states: [no, yes] }
+  Panel: { kind: record, states: [closed, a module, one thing] }
+  Thing: { kind: record, states: [there, removed] }
+  Card: { kind: record, states: [not placed, placed] }
+
+lines:
+  # in and out
+  - when Omcoda is pressed, Where becomes Omcoda
+  - while Where is Omcoda, Omcoda is off
+  - when Open agent is pressed, Where becomes Ada
+  - while Where is Ada, Open agent is off
+  - while Where is Ellis, Open agent is off
+  - while Deploying is open, Open agent is off
+  - when Open Ellis is pressed, Where becomes Ellis
+  - while Where is Ada, Open Ellis is off
+  - while Where is Ellis, Open Ellis is off
+  - while Ellis is none, Open Ellis is off
+  - while Ellis is saving, Open Ellis is off
+  - while Ellis is not saved, Open Ellis is off
+
+  # deploying another
+  - when New agent is pressed, Deploying becomes open
+  - while Where is Ada, New agent is off
+  - while Where is Ellis, New agent is off
+  - while Deploying is open, New agent is off
+  - while Ellis is deployed, New agent is off
+  - when Cancel deploying is pressed, Deploying becomes closed
+  - when Cancel deploying is pressed, Ellis becomes none
+  - while Deploying is closed, Cancel deploying is off
+  - while Ellis is saving, Cancel deploying is off
+  - when Deploy another is pressed, Ellis becomes saving
+  - while Deploying is closed, Deploy another is off
+  - while Ellis is saving, Deploy another is off
+  - while Ellis is deployed, Deploy another is off
+  - when World accepts Ellis is pressed, Ellis becomes deployed
+  - when World accepts Ellis is pressed, Deploying becomes closed
+  - while Ellis is none, World accepts Ellis is off
+  - while Ellis is not saved, World accepts Ellis is off
+  - while Ellis is deployed, World accepts Ellis is off
+  - when World refuses Ellis is pressed, Ellis becomes not saved
+  - while Ellis is none, World refuses Ellis is off
+  - while Ellis is not saved, World refuses Ellis is off
+  - while Ellis is deployed, World refuses Ellis is off
+  - when Give Ellis access is pressed, Ellis reads prospects becomes yes
+  - while Ellis is none, Give Ellis access is off
+  - while Ellis is saving, Give Ellis access is off
+  - while Ellis is not saved, Give Ellis access is off
+  - while Ellis reads prospects is yes, Give Ellis access is off
+
+  # the panel
+  - when Open module is pressed, Panel becomes a module
+  - while Panel is a module, Open module is off
+  - when Open one thing is pressed, Panel becomes one thing
+  - while Panel is closed, Open one thing is off
+  - while Panel is one thing, Open one thing is off
+  - while Thing is removed, Open one thing is off
+  - when Back to the module is pressed, Panel becomes a module
+  - while Panel is closed, Back to the module is off
+  - while Panel is a module, Back to the module is off
+  - when Close the panel is pressed, Panel becomes closed
+  - while Panel is closed, Close the panel is off
+
+  # cards
+  - when Place on graph is pressed, Card becomes placed
+  - while Panel is closed, Place on graph is off
+  - while Thing is removed, Place on graph is off
+  - while Card is placed, Place on graph is off
+  - when Take off graph is pressed, Card becomes not placed
+  - while Card is not placed, Take off graph is off
+  - when Remove thing is pressed, Thing becomes removed
+  - when Remove thing is pressed, Card becomes not placed
+  - when Remove thing is pressed, Panel becomes a module
+  - while Thing is removed, Remove thing is off
+  - while Panel is closed, Remove thing is off
+  - while Panel is a module, Remove thing is off

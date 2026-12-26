@@ -37,12 +37,12 @@ company ─┬─ folder ─── file ─── file_version ──── came
          │            └─ prospect_change ──────── came from ──► turn, file_version or page
          ├─ decision ──────────────────────────── came from ──► turn
          ├─ connection
-         └─ agent ─┬─ grant ──► folder or connection
+         ├─ placement
+         └─ agent ─┬─ grant ──► folder, connection or list
                    ├─ mandate_revision
                    ├─ conversation ─── turn ─┬─ turn_used ──► anything it read
                    │                         └─ request
-                   ├─ memory ─── memory_evidence ──► turn, file_version or prospect_change
-                   └─ placement
+                   └─ memory ─── memory_evidence ──► turn, file_version or prospect_change
 ```
 
 Above `agent`: what stays if the agent goes. Below it: what is its own.
@@ -58,8 +58,8 @@ Above `agent`: what stays if the agent goes. Below it: what is its own.
 
 | Field | Rule |
 |---|---|
-| `id`, `company_id`, `name` | One agent for each company in v0.1 |
-| `role` | `ogent` |
+| `id`, `company_id`, `name` | Any number for each company. No name twice |
+| `role` | `ogent` or `analyst`. Never changed. Which modules a role brings is in the code, not here |
 
 Deploying writes the agent, its first mandate, its own folder and its grants **together, or none of them**.
 
@@ -148,7 +148,7 @@ Passages for searching are made from `text` and can be made again, so they are n
 
 ### `grant`
 
-`agent_id`, one folder **or** one connection, `may`: `read`, or `write` for its own folder only. No row means no access. A folder's grant counts for the folders in it.
+`agent_id`, one folder, one connection **or** one list of the company (`prospects`), `may`: `read`, or `write` for its own folder only. No row means no access. A folder's grant counts for the folders in it. An Ogent is deployed with `write` on `prospects`. Any other agent can only be given `read`.
 
 ### `memory`
 
@@ -186,7 +186,11 @@ What we keep beside the memory service.
 
 ### `placement`
 
-`agent_id`, the card (`agent`, a document or a decision), `x`, `y`. One for each card. The last move wins, because a place on the canvas means nothing.
+`company_id`, `workspace_agent_id` (empty on Omcoda's own graph), what is there, `x`, `y`.
+
+What is there is one agent, file, prospect, memory, decision or connection, **or** one whole module. It is a reference and never a copy. One for each thing in each workspace, and the same thing may be in several. Taking a card off removes this row only. Removing a file removes its placements. The last move wins, because a place on the graph means nothing.
+
+An agent's memory can only be placed in its own workspace.
 
 ## 4. The lines
 
@@ -197,6 +201,9 @@ What we keep beside the memory service.
 | Revision **because of** a decision | `file_version.decision_id` |
 | Memory **learned from** something | `memory_evidence` |
 | Answer **used** something | `turn_used` |
+| Agent **reads** a folder, connection or list | `grant` |
+
+A line shows only when both its ends are on the graph.
 
 Each is a real reference in the database, so a line can never point at something that is not there. A general table of relationships comes when things may be linked freely (PRD D11).
 
@@ -216,7 +223,9 @@ Each is a real reference in the database, so a line can never point at something
 | Twice | Result |
 |---|---|
 | Establish or Deploy, sent again | The same `id`: the first one is given back |
-| Establish or Deploy, from two windows | The database allows one. The second window is shown it |
+| Establish, from two windows | The database allows one. The second window is shown it |
+| Deploy, from two windows | Two different marks make two agents, if the names differ. The same name is refused, and the one that has it is shown |
+| The same thing placed twice in one workspace | One card, where it was put last |
 | The same message sent again | The same turn |
 | Two different messages at once | The second is refused: one turn at a time. Its text stays in the box |
 | The same revision sent again | The same revision |
@@ -233,6 +242,7 @@ Each is a real reference in the database, so a line can never point at something
 - **The agent's abilities** are made for one agent and one turn on the server, and look up the grant at every use.
 - **Originals** are given only through the server, after the same check.
 - **Identity.** The model gives a text and a revision number, never an identity.
+- **One agent never reaches another's** conversation, memory or own folder, unless you give it that folder to read.
 - **What leaves.** To the model provider, with each turn: the mandate, confirmed decisions, the open conversation, the memories that bear on it, and the parts of files and prospects it read. For learning, the memory service sends the turn to a model too. To the web search: the words it searches for. To Notion: which page to read. Nothing goes anywhere else. Logs hold marks, states and times, never messages, briefs or mandates.
 
 ## 8. How long
