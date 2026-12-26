@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: PRD
 
-**Status:** rewritten on 26 December 2026 at the founder's request, and waits for acceptance. The first version, accepted the same day, had an agent with a conversation, a brief and decisions, but nothing to work from. This one adds files, memory, prospects, access and one connection. O1 to O21 are unchanged except O4. O22 to O31 are new. Slice 1 is drawn and unaffected. Nothing is built.
+**Status:** rewritten on 26 December 2026 at the founder's request, and waits for acceptance. The first version, accepted the same day, had an agent with a conversation, a brief and decisions, but nothing to work from. This one adds files, memory, prospects, access and one connection. O1 to O21 are unchanged except O4. O22 to O31 are new. Slice 1 is drawn and unaffected. The canvas and the new parts are drawn too, on their own Paper pages. Nothing is built.
 **Beside this:** [`STATE-MODEL.md`](STATE-MODEL.md) · [`DATA-MODEL.md`](DATA-MODEL.md) · [`rules.yaml`](rules.yaml) · [`INTERACTION-DESIGN.md`](INTERACTION-DESIGN.md) · [Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ) · [Vision](../VISION.md) · [Process](../PROCESS.md)
 
 v0.1 proves one thing: **you can bring an agent into your company, give it what it needs, and come back to an agent that knows more than when you left.** The example is Omcoda, its first Ogent, and the search for its first cold storage customers.
@@ -317,6 +317,7 @@ The rail always has the same six, so nothing moves when the first memory or pros
 | `files.search` | Finds by name and by what is inside | Empty · typed · nothing found | Narrows the list | View |
 | `files.row` | One file: name, who put it there, when, state | Uploading · reading · ready · cannot be read | Opens it | `File` |
 | `files.row.again` | On one that cannot be read | Ready | Reads it again, or takes a new version | `Read again` |
+| `files.access` | Whether the agent can read the open folder | Can · cannot | Goes to Setup | `Access` |
 | `file.title`, `file.text` | The file, as the agent reads it | – | Only shows | `File` |
 | `file.versions` | Every version, the latest first | One · several | Opens one | View |
 | `file.replace` | "New version" | Ready · uploading · not saved | The new one counts from the next message | `Add file` |
@@ -336,6 +337,7 @@ The rail always has the same six, so nothing moves when the first memory or pros
 | `memory.by` | Learned by the agent · corrected by you, and when | As named | Only shows | `Memory` |
 | `memory.evidence` | Under a conclusion, the facts. Under a fact, the message, file or record, with the words it rests on | One · several | Goes there | `Show source` |
 | `memory.correct` | Your wording takes its place | Ready · writing · saving · not saved | – | `Correct` |
+| `memory.cancel` | While writing | Ready | Drops your wording | View |
 | `memory.forget` | – | Ready · saving · not saved | It is not used again, nor learned again from the same evidence | `Forget` |
 | `memory.decide` | "Make it a decision" | Ready | Opens a decision, with the same source | `Confirm` |
 | `memory.conflict` | "Your decision says otherwise. Ada follows the decision." | Not there · there | Goes to the decision | View |
@@ -371,6 +373,7 @@ The rail always has the same six, so nothing moves when the first memory or pros
 | `connection.problem` | "Notion stopped answering to our key on Tuesday." | Not there · there | Only shows | `Connection to` |
 | `connection.again` | – | Ready | Connects again. Access stays as it was | `Connect` |
 | `connection.disconnect` | – | Ready, after asking | Takes the key away at once. Files saved from it stay | `Disconnect` |
+| `connection.searches` | On the web, which is shown here too although it needs no account: what the agent searched for and which pages it opened | None · a list | Opens the list | View |
 
 ### 5.12 What an answer used, and requests · slices 5 and 10
 
@@ -378,6 +381,8 @@ The rail always has the same six, so nothing moves when the first memory or pros
 |---|---|---|---|---|
 | `used.row` | One file, prospect, memory, decision or page, with the words that were read | – | Goes there | `Show source` |
 | `used.missing` | "The Notion page has changed since." · "This memory was forgotten." | Not there · there | Only shows | View |
+| `used.close` | – | Ready | Closes the list | View |
+| `request.about` | Beside the request: what you would be giving. You see the files, the agent does not | – | Only shows | View |
 | `request.text` | What it needs and what for | Open · answered · dismissed | Only shows | `Request` |
 | `request.give` | The one thing that answers it: add a file, give a folder, connect, or write back | Ready · saving · not saved | Does it, and the agent goes on | `Give it` |
 | `request.dismiss` | "Go on without it" | Ready | The agent goes on and says what is missing | `Go on without it` |
@@ -400,7 +405,7 @@ Each ability works only on its own company, and only where Setup gives access. T
 | `read_connection` | Pages of a connected service | Only what you chose there. It cannot write |
 | `ask_for` | A request, waiting for you | One open at a time |
 
-**What it is told each time:** its name, role and mandate, the confirmed decisions, the list of what it was given, the memories that bear on your message, and this conversation. Files and prospects it looks up. Not earlier conversations. That is what makes O17 a real test.
+**What it is told each time:** its name, role and mandate, the confirmed decisions, the list of what it was given, the names of the folders it was not given (never what is in them), the memories that bear on your message, and this conversation. Files and prospects it looks up. Not earlier conversations. That is what makes O17 a real test.
 
 **What bounds it:** 12 steps and 120 seconds for each turn, and one turn at a time.
 
