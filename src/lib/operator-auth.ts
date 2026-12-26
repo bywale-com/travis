@@ -87,9 +87,9 @@ export function operatorLinkText(url: string): string {
 }
 
 /**
- * Open desk for plates / agents. Same rooms as the preferred operator.
- * On when TRAVIS_OPEN_DESK is 1/true/yes, or when unset on Vercel production
- * (psi). Off when the flag is 0/false/off/no. Cookie still wins.
+ * Open desk for plates / agents, on a local or preview app only. Same rooms as
+ * the preferred operator. On when TRAVIS_OPEN_DESK is 1/true/yes. Production
+ * always asks for the personal link, whatever the flag says (hotfix 100).
  */
 export function isOpenDesk(env?: {
   TRAVIS_OPEN_DESK?: string;
@@ -99,10 +99,31 @@ export function isOpenDesk(env?: {
     TRAVIS_OPEN_DESK: process.env.TRAVIS_OPEN_DESK,
     VERCEL_ENV: process.env.VERCEL_ENV,
   };
+  if (src.VERCEL_ENV === "production") return false;
   const v = src.TRAVIS_OPEN_DESK?.trim().toLowerCase();
-  if (v === "0" || v === "false" || v === "off" || v === "no") return false;
-  if (v === "1" || v === "true" || v === "yes") return true;
-  return src.VERCEL_ENV === "production";
+  return v === "1" || v === "true" || v === "yes";
+}
+
+/** Who the runtime walks are. Own rooms, never the founder's. */
+export const TEST_OPERATOR_EMAIL = "test-runner@travis.internal";
+
+export const TEST_SECRET_MIN_LENGTH = 32;
+
+/**
+ * The walks sign in with TRAVIS_TEST_OPERATOR_COOKIE. It opens the test
+ * operator only when it is a real secret: an email address or a short word
+ * can be guessed, so it opens nothing (hotfix 100).
+ */
+export function isTestOperatorSecret(
+  value: string,
+  env?: { TRAVIS_TEST_OPERATOR_COOKIE?: string },
+): boolean {
+  const src = env ?? {
+    TRAVIS_TEST_OPERATOR_COOKIE: process.env.TRAVIS_TEST_OPERATOR_COOKIE,
+  };
+  const want = src.TRAVIS_TEST_OPERATOR_COOKIE?.trim() ?? "";
+  if (want.length < TEST_SECRET_MIN_LENGTH || want.includes("@")) return false;
+  return value.trim() === want;
 }
 
 export function tokenFromCookieHeader(header: string | null): string {

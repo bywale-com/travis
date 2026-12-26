@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jsonRoute } from "@/server/api-error";
 import { createAgentBinding } from "@/server/create-agent";
+import { requireOperator } from "@/server/operator";
 
 type Body = {
   label?: string;
@@ -14,6 +15,7 @@ export const maxDuration = 120;
 
 export async function POST(req: Request) {
   return jsonRoute(async () => {
+    await requireOperator(req);
     const body = (await req.json().catch(() => ({}))) as Body;
     try {
       const agent = await createAgentBinding({

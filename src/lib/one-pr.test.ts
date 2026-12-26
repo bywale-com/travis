@@ -47,7 +47,8 @@ test("one PR per initiative is written where seats will see it", () => {
   assert.match(index, /HOTFIX-097-DIRECT-SEAT-BIND/);
   assert.match(index, /HOTFIX-098-BROWSER-REAL-RUNTIME/);
   assert.match(index, /HOTFIX-099-CANCELLED-DOORS-ARE-RED/);
-  assert.match(index, /Next: \*\*100\*\*/);
+  assert.match(index, /HOTFIX-100-CLOSED-SIGN-IN/);
+  assert.match(index, /Next: \*\*101\*\*/);
 
   const house =
     read("docs/register/house-now/protocols/engineer.md") +

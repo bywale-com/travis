@@ -38,7 +38,13 @@ function headers(): Headers {
 
 /** Open desk + seed inbox resume the founder’s tape. Walks need their own cookie. */
 function requireOwnRooms(): void {
-  if (testOperatorCookie()) return;
+  const cookie = testOperatorCookie();
+  if (cookie.includes("@")) {
+    throw new Error(
+      "TRAVIS_TEST_OPERATOR_COOKIE is an email address. Since hotfix 100 it must be a random secret of 32 characters or more, the same in GitHub Actions and on Vercel.",
+    );
+  }
+  if (cookie) return;
   throw new Error(
     "Runtime walks will not open a desk without TRAVIS_TEST_OPERATOR_COOKIE (own rooms, not the living tape).",
   );
@@ -77,6 +83,11 @@ export async function openRoom(): Promise<Desk> {
   });
   if (kind !== "json") {
     throw new Error(`openRoom expected JSON, got ${kind} (${res.status})`);
+  }
+  if (res.status === 401) {
+    throw new Error(
+      "openRoom 401: this app does not accept TRAVIS_TEST_OPERATOR_COOKIE. It must be 32 characters or more and the same in GitHub Actions and on Vercel (hotfix 100).",
+    );
   }
   if (!res.ok) {
     throw new Error(`openRoom ${res.status}: ${bodyText.slice(0, 140)}`);
