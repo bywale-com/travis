@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: state model
 
-**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and waits for acceptance. Slice 1 has a finer model of its own, in review (§2a).
+**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and accepted with it. Slice 1 has a finer model of its own, in review (§2a).
 
 The states and rules are in [`rules.yaml`](rules.yaml), written in Tessera's language, so the same text can go into the TRAVIS project. [`check-rules.mjs`](check-rules.mjs) plays them on Tessera's own engine:
 

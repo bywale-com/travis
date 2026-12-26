@@ -6,7 +6,7 @@ Omcoda is the first company. Its first agent has the role of an Ogent, responsib
 
 [Product vision](VISION.md) · [How to develop it with Tessera](PROCESS.md)
 
-**v0.1, rewritten 26 December 2026 to include files, memory, prospects, access and a connection, then Omcoda's own graph, a second agent and the panel. It waits for acceptance:** [PRD](v0.1/PRD.md) · [State model](v0.1/STATE-MODEL.md) · [Data model](v0.1/DATA-MODEL.md) · [Rules](v0.1/rules.yaml) and [what the agent works from](v0.1/knowledge.yaml) and [the graph](v0.1/graph.yaml) · [Interaction design](v0.1/INTERACTION-DESIGN.md) · [Preview](v0.1/motion/door.html) · [Drawings in Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ)
+**v0.1, rewritten 26 December 2026 to include files, memory, prospects, access and a connection, then Omcoda's own graph, a second agent and the panel. Accepted the same day:** [PRD](v0.1/PRD.md) · [State model](v0.1/STATE-MODEL.md) · [Data model](v0.1/DATA-MODEL.md) · [Rules](v0.1/rules.yaml) and [what the agent works from](v0.1/knowledge.yaml) and [the graph](v0.1/graph.yaml) · [Interaction design](v0.1/INTERACTION-DESIGN.md) · [Preview](v0.1/motion/door.html) · [Drawings in Paper](https://app.paper.design/file/01MAQV12EJVZQEK6SNJBMV70AZ)
 
 ![Plate 05, the Ogent working on a cold storage opportunity](plates/05-Mission.png)
 

@@ -1,6 +1,6 @@
 # Travis Company OS v0.1: data model
 
-**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and waits for acceptance. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
+**Status:** rewritten with the [PRD](PRD.md) on 26 December 2026, and accepted with it. It follows from the [state model](STATE-MODEL.md). No table exists yet, and none is made without the founder's word (PRD Q3).
 
 ## 1. What is kept, and what is not
 
