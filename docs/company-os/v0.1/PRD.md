@@ -427,11 +427,12 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 
 ### 5.12 What an answer used, and requests · slices 5 and 10
 
+What an answer used opens in the panel, and closes with `panel.close`.
+
 | Element | What it is | States | What it does | Rule |
 |---|---|---|---|---|
 | `used.row` | One file, prospect, memory, decision or page, with the words that were read | – | Goes there | `Show source` |
 | `used.missing` | "The Notion page has changed since." · "This memory was forgotten." | Not there · there | Only shows | View |
-| `used.close` | – | Ready | Closes the list | View |
 | `request.about` | Beside the request: what you would be giving. You see the files, the agent does not | – | Only shows | View |
 | `request.text` | What it needs and what for | Open · answered · dismissed | Only shows | `Request` |
 | `request.give` | The one thing that answers it: add a file, give a folder, connect, or write back | Ready · saving · not saved | Does it, and the agent goes on | `Give it` |
