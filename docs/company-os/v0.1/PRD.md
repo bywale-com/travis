@@ -426,8 +426,8 @@ Deploying another uses the same elements as the first (§5.2a2). Its access also
 | `connection.connect` | Opens the other service in a window of its own, where you agree. Beside it: what it would reach, what it could do, and that nobody may use it yet | Ready · off while waiting · after a refusal: "Try again" | – | `Connect` |
 | `connection.waiting` | "Notion is open in another window." | Not there · there | Only shows. It notices when the other service has answered | `Connection to` |
 | `connection.open` | "Show Notion again" | While waiting | Brings that window back. It does not begin again | View |
-| `connection.cancel` | "Stop waiting" | While waiting | Nothing is connected. An answer that comes later counts for nothing | `Disconnect` |
-| `connection.ask` | Once it works and nobody may use it: "May Ada read these 3 pages?" | Not there · there | `connection.give` lets the agent you are with read it. `connection.later` puts the question away | `Give access` |
+| `connection.cancel` | "Stop waiting" | While waiting | Nothing is connected. An answer that comes later counts for nothing | `Stop waiting` |
+| `connection.ask` | Once it works and nobody may use it: "May Ada read these 3 pages?" | Not there · there | `connection.give` lets the agent you are with read it. `connection.later` closes the panel. It is asked again when you next open Connections | `Give access` |
 | `connection.limit` | Which pages or folders of theirs it reaches | – | Chosen at the other service | View |
 | `connection.problem` | "Notion said no." or "Notion stopped answering to our key on Tuesday.", each with what you can do | Not there · there | Only shows | `Connection to` |
 | `connection.again` | – | Ready | Connects again. Access stays as it was | `Connect` |
@@ -527,7 +527,7 @@ After slice 7 you have what the first version of this document promised, with fi
 
 Slice 1 comes first although it is small: access and the new records are under everything else.
 
-**How it will be proved.** The rules by `check-rules.mjs`, `check-knowledge.mjs` and `check-graph.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13, O17, O23, O25 to O29, O31, O33 and O34 with the real model, and O17, O27 and O28 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
+**How it will be proved.** The rules by `check-rules.mjs`, `check-knowledge.mjs` and `check-graph.mjs`, and all of it together, with the drawings, by `check-tessera.mjs`. Every outcome in a real browser at 1440 × 900 and 1024 × 768. O5 to O9, O13, O17, O23, O25 to O29, O31, O33 and O34 with the real model, and O17, O27 and O28 three times, because one good answer can be luck. Failures by making them happen: the model refused, the save refused, the server stopped, the connection cut. Records are read back from the database, not from the page. Results, and what was not checked, go in `EVIDENCE.md`.
 
 ## 9. Decisions
 
@@ -566,6 +566,8 @@ The first six are the defaults the founder agreed to on 25 December 2026. The re
 **The current sign-in is open.** In `src/server/operator.ts`, a cookie that holds any well-formed email address, and not a secret link, is accepted as that person. If the address is unknown, an account is made for it. Besides that, production lets a visitor in without signing in unless `TRAVIS_OPEN_DESK` is turned off (`src/lib/operator-auth.ts`). This was read in the code and not tried on the live app.
 
 Company OS will use neither path (D10). **The existing app still has both.** Changing that is outside this version, and the automated walks may depend on it, so it is a separate fix: [bywale-com/travis#207](https://github.com/bywale-com/travis/pull/207), not merged on 26 December 2026.
+
+**Four drawings are missing.** Putting every screen and rule together in Tessera showed it, on 26 December 2026: an answer when nothing was written down, an answer you stopped, a decision you confirmed, and the list that `rail.decisions` opens.
 
 ## 11. Open decisions
 

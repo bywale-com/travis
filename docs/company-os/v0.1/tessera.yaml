@@ -1,0 +1,1105 @@
+# Travis Company OS v0.1, as one project. This is the code for the TRAVIS project in Tessera.
+# It says when each drawing shows, what each press does, and what is off.
+# The rules themselves are explained in STATE-MODEL.md. Checked by check-tessera.mjs.
+# Things that begin with "World" are not on screen. They stand for the agent, or something outside, answering.
+# Four states have no drawing yet: Decisions, Decision · confirmed, Conversation · answered, Conversation · stopped.
+look:
+  follows: Palette
+  colors:
+    ground: { Mission: "#F3EFE7", Carbon: "#0B0B0B" }
+    card: { Mission: "#FAF7F1", Carbon: "#161513" }
+    ink: { Mission: "#1C1917", Carbon: "#F3EFE7" }
+    ink 2: { Mission: "#5C534B", Carbon: "#B9B0A5" }
+    line: { Mission: "#E0D8CB", Carbon: "#2A2724" }
+    field line: { Mission: "#8F8478", Carbon: "#7E756B" }
+    dot: { Mission: "#D9CFBF", Carbon: "#24211E" }
+    wash: { Mission: "#EAE2D4", Carbon: "#332D27" }
+    accent: { Mission: "#7B2233", Carbon: "#E07A3D" }
+    on accent: { Mission: "#FAF7F1", Carbon: "#0B0B0B" }
+    problem: { Mission: "#8C3A3A", Carbon: "#D08A6A" }
+  fonts:
+    text: Geist
+    wordmark: Orbitron
+  sizes:
+    small: 14
+    body: 16
+    wordmark: 22
+    question: 28
+  corners:
+    field: 12
+    island: 17
+    card: 18
+
+parts:
+  # the drawings are Mission. In Carbon the other word stands out
+  Choose Mission:
+    when Palette is Carbon:
+      background: card
+      colour: ink 2
+      weight: regular
+  Choose Carbon:
+    when Palette is Carbon:
+      background: wash
+      colour: ink
+      weight: medium
+
+things:
+  # signing in. Only the personal link does it
+  Send my link: { kind: control, drawn: door.send_link }
+  World finds no address: { kind: control }
+  World sends the link: { kind: control }
+  World cannot send the link: { kind: control }
+  World opens the link: { kind: control }
+  Sign out: { kind: control, drawn: top.sign_out }
+  # the company
+  Name field: { kind: control, drawn: door.company_name }
+  Establish: { kind: control, drawn: door.establish }
+  World loses the answer: { kind: control }
+  World keeps the company: { kind: control }
+  World refuses the company: { kind: control }
+  World keeps the new name: { kind: control }
+  World refuses the new name: { kind: control }
+  # starting context, and deploying Ada
+  World asks the next question: { kind: control }
+  Drop files: { kind: control, drawn: start.drop }
+  Go on: { kind: control, drawn: start.next }
+  Deploy: { kind: control, drawn: door.deploy }
+  Connect while deploying: { kind: control, drawn: Connect }
+  World accepts Ada: { kind: control }
+  World refuses Ada: { kind: control }
+  # Omcoda’s graph, and a second agent
+  Omcoda: { kind: control, drawn: top.company }
+  Open Ada: { kind: control, drawn: Omcoda · one agent › company.agent }
+  Open Ada beside Ellis: { kind: control, drawn: "Working. 3 of 14 pages read" }
+  Open Ellis: { kind: control, drawn: "Working. Reading Invoices 2026" }
+  New agent: { kind: control, drawn: company.new_agent }
+  Cancel deploying: { kind: control, drawn: company.deploy.cancel }
+  World accepts Ellis: { kind: control }
+  World refuses Ellis: { kind: control }
+  # the conversation
+  Send: { kind: control, drawn: talk.send }
+  Stop: { kind: control, drawn: talk.stop }
+  Try again: { kind: control, drawn: talk.again }
+  End conversation: { kind: control }
+  World answer arrives: { kind: control }
+  World answer fails: { kind: control }
+  World agent asks for Money: { kind: control }
+  Give it: { kind: control, drawn: request.give }
+  Go on without it: { kind: control, drawn: request.dismiss }
+  See what was used: { kind: control, drawn: talk.used }
+  Show earlier: { kind: control, drawn: talk.earlier }
+  Earlier row: { kind: control, states: [ready, off], begins: off, carries: Earlier one, drawn: the row }
+  # the brief
+  World agent saves the brief: { kind: control }
+  Edit brief: { kind: control, drawn: brief.edit }
+  Save: { kind: control, drawn: brief.save }
+  Discard: { kind: control, drawn: brief.discard }
+  Keep mine: { kind: control, drawn: brief.keep_mine }
+  Take theirs: { kind: control, drawn: brief.take_theirs }
+  World accepts edit: { kind: control }
+  World refuses edit: { kind: control }
+  Show revisions: { kind: control, drawn: brief.head › brief.revisions }
+  Show what was saved: { kind: control, drawn: talk › talk.receipt }
+  Restore: { kind: control, states: [ready, off], begins: off, drawn: brief.restore }
+  # decisions
+  World agent proposes a decision: { kind: control }
+  Confirm: { kind: control, drawn: decision.confirm }
+  Dismiss: { kind: control, drawn: decision.dismiss }
+  Withdraw: { kind: control, drawn: decision.withdraw }
+  Show source: { kind: control, drawn: decision.source }
+  Follow the line: { kind: control, drawn: canvas.line.decision }
+  Back to where I was: { kind: control, drawn: canvas.back }
+  # the rail and the panel
+  Show the conversation: { kind: control, drawn: rail.conversation }
+  Open memory: { kind: control, drawn: rail.memory }
+  Open files: { kind: control, drawn: rail.files }
+  Open decisions: { kind: control, drawn: rail.decisions }
+  Open connections: { kind: control, drawn: rail.connections }
+  Open prospects: { kind: control, drawn: rail.prospects }
+  Open setup: { kind: control, drawn: top.agent }
+  Close the panel: { kind: control, drawn: panel.close }
+  Back to the module: { kind: control, drawn: panel.back }
+  Widen: { kind: control, states: [ready, off], begins: off, drawn: panel.wide }
+  Place on graph: { kind: control, drawn: panel.place }
+  Drag Nordfrost out: { kind: control, states: [ready, off], begins: off }
+  Drop it on the graph: { kind: control, drawn: panel.drag }
+  Open the card: { kind: control, drawn: canvas.card.open }
+  Take off graph: { kind: control, drawn: canvas.card.off }
+  # files
+  Add file: { kind: control, drawn: files.add }
+  World stores file: { kind: control }
+  World refuses file: { kind: control }
+  World reads file: { kind: control }
+  World cannot read file: { kind: control }
+  Read again: { kind: control }
+  Open Ada’s work: { kind: control, states: [ready, off], begins: off, drawn: Files › Ada’s work }
+  Open Customer calls: { kind: control, states: [ready, off], begins: off, drawn: Files › Customer calls }
+  Open a file: { kind: control, states: [ready, off], begins: off, drawn: "Files · a folder › Harbour Cold, first call.docx" }
+  Give a new version: { kind: control, states: [ready, off], begins: off, drawn: file.replace }
+  Remove file: { kind: control, states: [ready, off], begins: off, drawn: file.remove }
+  See what was learned from it: { kind: control, states: [ready, off], begins: off, drawn: file.used.memory }
+  See the prospect from it: { kind: control, states: [ready, off], begins: off, drawn: file.used.prospect }
+  # memory
+  World agent learns: { kind: control, carries: Thing learned }
+  Memory row: { kind: control, states: [ready, off], begins: off, carries: Thing learned, drawn: the row }
+  Correct: { kind: control, states: [ready, off], begins: off, carries: Thing learned, drawn: memory.correct }
+  Cancel correcting: { kind: control, states: [ready, off], begins: off, drawn: memory.cancel }
+  Forget: { kind: control, states: [ready, off], begins: off, carries: Thing learned, drawn: memory.forget }
+  Make it a decision: { kind: control, states: [ready, off], begins: off, drawn: memory.decide }
+  Open the decision that differs: { kind: control, states: [ready, off], begins: off, drawn: memory.conflict.open }
+  # prospects
+  World agent finds Nordfrost: { kind: control, carries: Company found }
+  Add prospect: { kind: control, states: [ready, off], begins: off, carries: Company found, drawn: prospects.add }
+  Prospect row: { kind: control, states: [ready, off], begins: off, carries: Company found, drawn: the row }
+  World agent judges it worth it: { kind: control, carries: Company found }
+  World agent judges it no fit: { kind: control, carries: Company found }
+  Move to Contacted: { kind: control, states: [ready, off], begins: off, carries: Company found, drawn: Prospects · one opened › Contacted }
+  Move to Talking: { kind: control, states: [ready, off], begins: off, carries: Company found, drawn: Prospects · one opened › Talking }
+  # Notion. Connecting it gives nobody access until you say so
+  Connect: { kind: control, drawn: connection.connect }
+  Connect again: { kind: control, drawn: connection.again }
+  Show Notion again: { kind: control, drawn: connection.open }
+  Stop waiting: { kind: control, drawn: connection.cancel }
+  World Notion agrees: { kind: control }
+  World Notion refuses: { kind: control }
+  World Notion stops: { kind: control }
+  Let Ada read them: { kind: control, drawn: connection.give }
+  Not now: { kind: control, states: [ready, off], begins: off, drawn: connection.later }
+  Disconnect: { kind: control, drawn: connection.disconnect }
+  See what Ada searched for: { kind: control, drawn: connection.searches }
+  # around it
+  World drops the connection: { kind: control }
+  World connects again: { kind: control }
+  World narrows the window: { kind: control }
+  World widens the window: { kind: control }
+  Choose Mission: { kind: control, drawn: top.palette.mission }
+  Choose Carbon: { kind: control, drawn: top.palette.carbon }
+
+  # lists. One row for each
+  Company found:
+    kind: record
+    rows: prospects
+    chosen: Nordfrost
+    examples:
+      - Harbour Cold
+      - Fjord Lager
+      - Nordfrost
+      - Isbjerg Cold Stores
+      - Lund & Sons
+      - Kestrel
+  Thing learned:
+    kind: record
+    rows: memory
+    examples:
+      - "Operations directors settle small repairs themselves. Finance hears afterwards."
+      - "A second depot moves approval away from the site manager."
+      - "You want questions short enough to say aloud."
+      - "Kestrel rents its building, so the landlord pays for repairs."
+      - "Most of these companies do not name an operations director."
+      - "Harbour Cold opens in Aarhus in March."
+  Earlier one:
+    kind: record
+    rows: earlier
+    examples:
+      - First interview
+      - Finding prospects
+      - Reading the first call
+      - The market
+  Company name: { kind: label, drawn: prospects › prospects.row.name }
+  Opened company: { kind: label, drawn: prospect.name }
+  Learned words: { kind: label, drawn: memory › memory.row.text }
+  Earlier name: { kind: label, drawn: earlier › earlier.row.name }
+  Opened conversation: { kind: label, drawn: earlier.name }
+
+  Session: { kind: record, states: [signed out, signed in] }
+  Link: { kind: record, states: [none, not an email, sending, sent, could not send] }
+  Name: { kind: record, states: [empty, written] }
+  Company: { kind: record, states: [none, saving, checking, not saved, established] }
+  New name: { kind: record, states: [none, being typed, not saved] }
+  Context: { kind: record, states: [closed, open, done] }
+  Agent: { kind: record, states: [none, saving, not saved, deployed] }
+  Ellis: { kind: record, states: [none, saving, not saved, deployed] }
+  Deploying: { kind: record, states: [closed, open] }
+  Where: { kind: record, states: [no agent yet, Ada, Omcoda, Omcoda with both, Ellis] }
+  Conversation: { kind: record, states: [none, open, ended] }
+  Its name: { kind: record, states: [your first words, given by Ada] }
+  Earlier: { kind: record, states: [none, there] }
+  Turn: { kind: record, states: [none, working, answered, failed, stopped] }
+  Request: { kind: record, states: [none, open, answered, dismissed] }
+  Brief: { kind: record, states: [none, first revision, later revision] }
+  Edit: { kind: record, states: [none, writing, saving, not saved, clash] }
+  Decision: { kind: record, states: [none, proposed, confirmed, dismissed, withdrawn] }
+  View: { kind: record, states: [mine, at the source] }
+  Panel: { kind: record, states: [closed, files, Ada’s work, a file, memory, a memory, correcting, prospects, prospects wide, a prospect, connections, Notion not connected, Notion waiting, Notion refused, Notion who may use it, Notion stopped, searches, what was used, setup, earlier, an earlier one, revisions, decisions] }
+  On the graph: { kind: record, states: [nothing, a prospect, all prospects, something else] }
+  Dragging: { kind: record, states: [no, yes] }
+  File: { kind: record, states: [none, uploading, reading, ready, cannot be read, removed] }
+  Money: { kind: record, states: [not given, given] }
+  Memory:
+    kind: record
+    of: Thing learned
+    states: [none, held, corrected, forgotten]
+    begins:
+      "Operations directors settle small repairs themselves. Finance hears afterwards.": none
+      "A second depot moves approval away from the site manager.": held
+      "You want questions short enough to say aloud.": held
+      "Kestrel rents its building, so the landlord pays for repairs.": held
+      "Most of these companies do not name an operations director.": held
+      "Harbour Cold opens in Aarhus in March.": held
+  Prospect:
+    kind: record
+    of: Company found
+    states: [none, found, worth approaching, contacted, talking, not a fit]
+    begins:
+      Harbour Cold: found
+      Fjord Lager: found
+      Nordfrost: none
+      Isbjerg Cold Stores: found
+      Lund & Sons: found
+      Kestrel: found
+  Notion: { kind: record, states: [not connected, connecting, refused, working, stopped] }
+  Who may use Notion: { kind: record, states: [not asked, nobody, Ada] }
+  Connection: { kind: record, states: [there, lost] }
+  Window: { kind: record, states: [wide, narrow] }
+  Palette: { kind: record, states: [Mission, Carbon] }
+  Here: { kind: record, states: [elsewhere, with Ada] }
+
+  App:
+    kind: pane
+    states:
+      - Name the company · empty
+      - Narrow window
+      - Sign in · not an email
+      - Sign in · sending
+      - Sign in · sent
+      - Sign in · could not send
+      - Sign in · empty
+      - Omcoda · deploying a second agent
+      - Omcoda · two agents
+      - Omcoda · one agent
+      - Ellis · just deployed
+      - Ada · dragging a prospect to the graph
+      - Files · a folder
+      - Files · Ada’s work
+      - Files · one you gave
+      - Memory
+      - Memory · why Ada thinks so
+      - Memory · correcting one
+      - Prospects
+      - Prospects · panel widened
+      - Prospects · one opened
+      - Connections
+      - Connecting Notion · before
+      - Connecting Notion · waiting
+      - Connecting Notion · refused
+      - Connecting Notion · who may use it
+      - Connections · one stopped
+      - Connections · what Ada searched for
+      - Conversation · what an answer used
+      - Setup · what Ada was given
+      - Earlier conversations
+      - Earlier conversations · one opened
+      - Brief · its revisions
+      - Decisions
+      - Decision · where it came from
+      - Brief · you both changed it
+      - Brief · you are editing it
+      - Conversation · Ada is working
+      - Conversation · the answer failed
+      - Conversation · stopped
+      - Conversation · Ada needs something
+      - Ada · a prospect on the graph
+      - Ada · all prospects on the graph
+      - Decision · Ada proposes one
+      - Returning · a new conversation
+      - Decision · confirmed
+      - Brief · Ada wrote it
+      - Conversation · answered
+      - Canvas · just deployed
+      - Deploy · with its access
+      - Starting context
+      - Established · renaming
+      - Established · new name not saved
+      - Established · not connected
+      - Established
+      - Name the company · saving
+      - Name the company · checking
+      - Name the company · not saved
+      - Name the company · ready
+
+lines:
+  # what shows. The first that is true wins
+  - App shows Narrow window while Window is narrow
+  - App shows Sign in · not an email while Link is not an email
+  - App shows Sign in · sending while Link is sending
+  - App shows Sign in · sent while Link is sent
+  - App shows Sign in · could not send while Link is could not send
+  - App shows Sign in · empty while Session is signed out
+  - App shows Omcoda · deploying a second agent while Deploying is open
+  - App shows Omcoda · two agents while Where is Omcoda with both
+  - App shows Omcoda · one agent while Where is Omcoda
+  - App shows Ellis · just deployed while Where is Ellis
+  - App shows Ada · dragging a prospect to the graph while Dragging is yes
+  - App shows Files · a folder while Panel is files
+  - App shows Files · Ada’s work while Panel is Ada’s work
+  - App shows Files · one you gave while Panel is a file
+  - App shows Memory while Panel is memory
+  - App shows Memory · why Ada thinks so while Panel is a memory
+  - App shows Memory · correcting one while Panel is correcting
+  - App shows Prospects while Panel is prospects
+  - App shows Prospects · panel widened while Panel is prospects wide
+  - App shows Prospects · one opened while Panel is a prospect
+  - App shows Connections while Panel is connections
+  - App shows Connecting Notion · before while Panel is Notion not connected
+  - App shows Connecting Notion · waiting while Panel is Notion waiting
+  - App shows Connecting Notion · refused while Panel is Notion refused
+  - App shows Connecting Notion · who may use it while Panel is Notion who may use it
+  - App shows Connections · one stopped while Panel is Notion stopped
+  - App shows Connections · what Ada searched for while Panel is searches
+  - App shows Conversation · what an answer used while Panel is what was used
+  - App shows Setup · what Ada was given while Panel is setup
+  - App shows Earlier conversations while Panel is earlier
+  - App shows Earlier conversations · one opened while Panel is an earlier one
+  - App shows Brief · its revisions while Panel is revisions
+  - App shows Decisions while Panel is decisions
+  - App shows Decision · where it came from while View is at the source
+  - App shows Brief · you both changed it while Edit is clash
+  - App shows Brief · you are editing it while Edit is writing
+  - App shows Brief · you are editing it while Edit is saving
+  - App shows Brief · you are editing it while Edit is not saved
+  - App shows Conversation · Ada is working while Turn is working
+  - App shows Conversation · the answer failed while Turn is failed
+  - App shows Conversation · stopped while Turn is stopped
+  - App shows Conversation · Ada needs something while Request is open
+  - App shows Ada · a prospect on the graph while On the graph is a prospect
+  - App shows Ada · all prospects on the graph while On the graph is all prospects
+  - App shows Decision · Ada proposes one while Decision is proposed
+  - App shows Returning · a new conversation while Conversation is ended
+  - App shows Decision · confirmed while Decision is confirmed
+  - App shows Brief · Ada wrote it while Brief is first revision
+  - App shows Brief · Ada wrote it while Brief is later revision
+  - App shows Conversation · answered while Turn is answered
+  - App shows Canvas · just deployed while Where is Ada
+  - App shows Deploy · with its access while Context is done
+  - App shows Starting context while Context is open
+  - App shows Established · renaming while New name is being typed
+  - App shows Established · new name not saved while New name is not saved
+  - App shows Established · not connected while Connection is lost
+  - App shows Established while Company is established
+  - App shows Name the company · saving while Company is saving
+  - App shows Name the company · checking while Company is checking
+  - App shows Name the company · not saved while Company is not saved
+  - App shows Name the company · ready while Name is written
+  - App shows Name the company · empty the rest of the time
+
+  # the names in the lists, and of what is opened
+  - Company name shows the name of Company found
+  - Opened company shows the name of Company found
+  - Learned words shows the name of Thing learned
+  - Earlier name shows the name of Earlier one
+  - Opened conversation shows the name of Earlier one
+
+  # Ada’s workspace is there only for you, signed in
+  - while Where is Ada, Here is with Ada, only if Session is signed in
+
+
+  # what one change brings with it
+  - when Session becomes signed in, Link becomes none
+  - when Session becomes signed out, New name becomes none
+  - when Agent becomes deployed, Where becomes Ada
+  - when Ellis becomes deployed, Deploying becomes closed
+  - when Ellis becomes deployed, Where becomes Ellis
+  - when Where becomes Omcoda, Where becomes Omcoda with both, only if Ellis is deployed
+  - when Conversation becomes open, Its name becomes your first words
+
+  # a conversation is named by the agent, after its first answer
+  - when Turn becomes answered, Its name becomes given by Ada
+  - when Conversation becomes ended, Turn becomes none
+  - when Conversation becomes ended, Earlier becomes there
+  - when Panel becomes closed, Dragging becomes no
+
+  # what Notion says decides what Connections shows
+  - when Panel becomes connections, Panel becomes Notion who may use it, only if Who may use Notion is nobody
+  - when Panel becomes connections, Panel becomes Notion not connected, only if Notion is not connected
+  - when Panel becomes connections, Panel becomes Notion waiting, only if Notion is connecting
+  - when Panel becomes connections, Panel becomes Notion refused, only if Notion is refused
+  - when Panel becomes connections, Panel becomes Notion stopped, only if Notion is stopped
+
+  # nobody may use it, unless you said so before it was connected
+  - when Notion becomes working, Who may use Notion becomes nobody, only if Who may use Notion is not asked
+  - when Notion becomes not connected, Who may use Notion becomes not asked
+  - when Notion becomes refused, Who may use Notion becomes not asked
+
+  # signing in. Only the personal link does it
+  - when Send my link is pressed, Link becomes sending
+  - while Session is signed in, Send my link is off
+  - while Link is sending, Send my link is off
+  - when World finds no address is pressed, Link becomes not an email
+  - while Link is none, World finds no address is off
+  - while Link is not an email, World finds no address is off
+  - while Link is sent, World finds no address is off
+  - while Link is could not send, World finds no address is off
+  - when World sends the link is pressed, Link becomes sent
+  - while Link is none, World sends the link is off
+  - while Link is not an email, World sends the link is off
+  - while Link is sent, World sends the link is off
+  - while Link is could not send, World sends the link is off
+  - when World cannot send the link is pressed, Link becomes could not send
+  - while Link is none, World cannot send the link is off
+  - while Link is not an email, World cannot send the link is off
+  - while Link is sent, World cannot send the link is off
+  - while Link is could not send, World cannot send the link is off
+  - when World opens the link is pressed, Session becomes signed in
+  - while Session is signed in, World opens the link is off
+  - while Link is none, World opens the link is off
+  - while Link is not an email, World opens the link is off
+  - while Link is sending, World opens the link is off
+  - while Link is could not send, World opens the link is off
+  - when Sign out is pressed, Session becomes signed out
+  - while Session is signed out, Sign out is off
+
+  # the company
+  - when Name field is pressed, Name becomes written
+  - while Session is signed out, Name field is off
+  - while Company is saving, Name field is off
+  - while Company is checking, Name field is off
+  - while Company is established, Name field is off
+  - when Establish is pressed, Company becomes saving
+  - while Session is signed out, Establish is off
+  - while Name is empty, Establish is off
+  - while Company is saving, Establish is off
+  - while Company is checking, Establish is off
+  - while Company is established, Establish is off
+  - when World loses the answer is pressed, Company becomes checking
+  - while Company is none, World loses the answer is off
+  - while Company is checking, World loses the answer is off
+  - while Company is not saved, World loses the answer is off
+  - while Company is established, World loses the answer is off
+  - when World keeps the company is pressed, Company becomes established
+  - while Company is none, World keeps the company is off
+  - while Company is not saved, World keeps the company is off
+  - while Company is established, World keeps the company is off
+  - when World refuses the company is pressed, Company becomes not saved
+  - while Company is none, World refuses the company is off
+  - while Company is not saved, World refuses the company is off
+  - while Company is established, World refuses the company is off
+  - when World keeps the new name is pressed, New name becomes none
+  - while New name is none, World keeps the new name is off
+  - while Connection is lost, World keeps the new name is off
+  - when World refuses the new name is pressed, New name becomes not saved
+  - while New name is none, World refuses the new name is off
+  - while New name is not saved, World refuses the new name is off
+
+  # starting context, and deploying Ada
+  - when World asks the next question is pressed, Context becomes open
+  - while Session is signed out, World asks the next question is off
+  - while Company is none, World asks the next question is off
+  - while Company is saving, World asks the next question is off
+  - while Company is checking, World asks the next question is off
+  - while Company is not saved, World asks the next question is off
+  - while Context is open, World asks the next question is off
+  - while Context is done, World asks the next question is off
+  - when Drop files is pressed, File becomes uploading
+  - while Session is signed out, Drop files is off
+  - while Context is closed, Drop files is off
+  - while Context is done, Drop files is off
+  - while File is uploading, Drop files is off
+  - while File is reading, Drop files is off
+  - while File is ready, Drop files is off
+  - while File is cannot be read, Drop files is off
+  - when Go on is pressed, Context becomes done
+  - while Session is signed out, Go on is off
+  - while Context is closed, Go on is off
+  - while Context is done, Go on is off
+  - when Deploy is pressed, Agent becomes saving, only if Agent is none
+  - when Deploy is pressed, Agent becomes saving, only if Agent is not saved
+  - when Deploy is pressed, Ellis becomes saving, only if Deploying is open
+  - while Session is signed out, Deploy is off
+  - while Context is closed, Deploy is off
+  - while Context is open, Deploy is off
+  - while Agent is saving, Deploy is off
+  - while Ellis is saving, Deploy is off
+  - while Agent is deployed, Deploy is off, only if Deploying is closed
+  - when Connect while deploying is pressed, Who may use Notion becomes Ada
+  - when Connect while deploying is pressed, Notion becomes connecting
+  - while Session is signed out, Connect while deploying is off
+  - while Context is closed, Connect while deploying is off
+  - while Context is open, Connect while deploying is off
+  - while Agent is saving, Connect while deploying is off
+  - while Agent is deployed, Connect while deploying is off
+  - while Notion is connecting, Connect while deploying is off
+  - while Notion is working, Connect while deploying is off
+  - while Notion is stopped, Connect while deploying is off
+  - when World accepts Ada is pressed, Agent becomes deployed
+  - while Agent is none, World accepts Ada is off
+  - while Agent is not saved, World accepts Ada is off
+  - while Agent is deployed, World accepts Ada is off
+  - when World refuses Ada is pressed, Agent becomes not saved
+  - while Agent is none, World refuses Ada is off
+  - while Agent is not saved, World refuses Ada is off
+  - while Agent is deployed, World refuses Ada is off
+
+  # Omcoda’s graph, and a second agent
+  - when Omcoda is pressed, Where becomes Omcoda, only if Where is Ada
+  - when Omcoda is pressed, Where becomes Omcoda, only if Where is Ellis
+  - when Omcoda is pressed, New name becomes being typed, only if Where is no agent yet
+  - when Omcoda is pressed, New name becomes being typed, only if Where is Omcoda
+  - when Omcoda is pressed, New name becomes being typed, only if Where is Omcoda with both
+  - while Session is signed out, Omcoda is off
+  - while Company is none, Omcoda is off
+  - while Company is saving, Omcoda is off
+  - while Company is checking, Omcoda is off
+  - while Company is not saved, Omcoda is off
+  - while Deploying is open, Omcoda is off
+  - when Open Ada is pressed, Where becomes Ada
+  - while Session is signed out, Open Ada is off
+  - while Where is no agent yet, Open Ada is off
+  - while Where is Ada, Open Ada is off
+  - while Where is Omcoda with both, Open Ada is off
+  - while Where is Ellis, Open Ada is off
+  - while Deploying is open, Open Ada is off
+  - when Open Ada beside Ellis is pressed, Where becomes Ada
+  - while Session is signed out, Open Ada beside Ellis is off
+  - while Where is no agent yet, Open Ada beside Ellis is off
+  - while Where is Ada, Open Ada beside Ellis is off
+  - while Where is Omcoda, Open Ada beside Ellis is off
+  - while Where is Ellis, Open Ada beside Ellis is off
+  - when Open Ellis is pressed, Where becomes Ellis
+  - while Session is signed out, Open Ellis is off
+  - while Where is no agent yet, Open Ellis is off
+  - while Where is Ada, Open Ellis is off
+  - while Where is Omcoda, Open Ellis is off
+  - while Where is Ellis, Open Ellis is off
+  - when New agent is pressed, Deploying becomes open
+  - while Session is signed out, New agent is off
+  - while Where is no agent yet, New agent is off
+  - while Where is Ada, New agent is off
+  - while Where is Omcoda with both, New agent is off
+  - while Where is Ellis, New agent is off
+  - while Deploying is open, New agent is off
+  - when Cancel deploying is pressed, Deploying becomes closed
+  - when Cancel deploying is pressed, Ellis becomes none
+  - while Session is signed out, Cancel deploying is off
+  - while Deploying is closed, Cancel deploying is off
+  - while Ellis is saving, Cancel deploying is off
+  - while Ellis is deployed, Cancel deploying is off
+  - when World accepts Ellis is pressed, Ellis becomes deployed
+  - while Ellis is none, World accepts Ellis is off
+  - while Ellis is not saved, World accepts Ellis is off
+  - while Ellis is deployed, World accepts Ellis is off
+  - when World refuses Ellis is pressed, Ellis becomes not saved
+  - while Ellis is none, World refuses Ellis is off
+  - while Ellis is not saved, World refuses Ellis is off
+  - while Ellis is deployed, World refuses Ellis is off
+
+  # the conversation
+  - when Send is pressed, Conversation becomes open
+  - when Send is pressed, Turn becomes working
+  - when Send is pressed, Panel becomes closed
+  - when Send is pressed, View becomes mine
+  - while Here is elsewhere, Send is off
+  - while Turn is working, Send is off
+  - when Stop is pressed, Turn becomes stopped
+  - while Here is elsewhere, Stop is off
+  - while Turn is none, Stop is off
+  - while Turn is answered, Stop is off
+  - while Turn is failed, Stop is off
+  - while Turn is stopped, Stop is off
+  - when Try again is pressed, Turn becomes working
+  - while Here is elsewhere, Try again is off
+  - while Turn is none, Try again is off
+  - while Turn is working, Try again is off
+  - while Turn is answered, Try again is off
+  - when End conversation is pressed, Conversation becomes ended
+  - while Here is elsewhere, End conversation is off
+  - while Conversation is none, End conversation is off
+  - while Conversation is ended, End conversation is off
+  - while Turn is working, End conversation is off
+  - when World answer arrives is pressed, Turn becomes answered
+  - while Turn is none, World answer arrives is off
+  - while Turn is answered, World answer arrives is off
+  - while Turn is failed, World answer arrives is off
+  - while Turn is stopped, World answer arrives is off
+  - when World answer fails is pressed, Turn becomes failed
+  - while Turn is none, World answer fails is off
+  - while Turn is answered, World answer fails is off
+  - while Turn is failed, World answer fails is off
+  - while Turn is stopped, World answer fails is off
+  - when World agent asks for Money is pressed, Request becomes open
+  - when World agent asks for Money is pressed, Turn becomes answered
+  - while Turn is none, World agent asks for Money is off
+  - while Turn is answered, World agent asks for Money is off
+  - while Turn is failed, World agent asks for Money is off
+  - while Turn is stopped, World agent asks for Money is off
+  - while Request is open, World agent asks for Money is off
+  - while Money is given, World agent asks for Money is off
+  - when Give it is pressed, Request becomes answered
+  - when Give it is pressed, Money becomes given
+  - while Here is elsewhere, Give it is off
+  - while Request is none, Give it is off
+  - while Request is answered, Give it is off
+  - while Request is dismissed, Give it is off
+  - when Go on without it is pressed, Request becomes dismissed
+  - while Here is elsewhere, Go on without it is off
+  - while Request is none, Go on without it is off
+  - while Request is answered, Go on without it is off
+  - while Request is dismissed, Go on without it is off
+  - when See what was used is pressed, Panel becomes what was used
+  - while Here is elsewhere, See what was used is off
+  - while Conversation is none, See what was used is off
+  - when Show earlier is pressed, Panel becomes earlier
+  - while Here is elsewhere, Show earlier is off
+  - while Earlier is none, Show earlier is off
+  - when Earlier row is pressed, Panel becomes an earlier one
+  - while Here is elsewhere, Earlier row is off
+  - while Earlier is none, Earlier row is off
+  - while Panel is earlier, Earlier row is ready
+
+  # the brief
+  - when World agent saves the brief is pressed, Brief becomes first revision, only if Brief is none
+  - when World agent saves the brief is pressed, Brief becomes later revision, only if Brief is first revision
+  - when World agent saves the brief is pressed, Edit becomes clash, only if Edit is writing
+  - when World agent saves the brief is pressed, Edit becomes clash, only if Edit is not saved
+  - while Turn is none, World agent saves the brief is off
+  - while Turn is answered, World agent saves the brief is off
+  - while Turn is failed, World agent saves the brief is off
+  - while Turn is stopped, World agent saves the brief is off
+  - while Edit is saving, World agent saves the brief is off
+  - when Edit brief is pressed, Edit becomes writing
+  - when Edit brief is pressed, Panel becomes closed
+  - when Edit brief is pressed, View becomes mine
+  - while Here is elsewhere, Edit brief is off
+  - while Brief is none, Edit brief is off
+  - while Edit is writing, Edit brief is off
+  - while Edit is saving, Edit brief is off
+  - while Edit is not saved, Edit brief is off
+  - while Edit is clash, Edit brief is off
+  - when Save is pressed, Edit becomes saving
+  - while Here is elsewhere, Save is off
+  - while Edit is none, Save is off
+  - while Edit is saving, Save is off
+  - while Edit is clash, Save is off
+  - when Discard is pressed, Edit becomes none
+  - while Here is elsewhere, Discard is off
+  - while Edit is none, Discard is off
+  - while Edit is saving, Discard is off
+  - while Edit is clash, Discard is off
+  - when Keep mine is pressed, Edit becomes saving
+  - while Here is elsewhere, Keep mine is off
+  - while Edit is none, Keep mine is off
+  - while Edit is writing, Keep mine is off
+  - while Edit is saving, Keep mine is off
+  - while Edit is not saved, Keep mine is off
+  - when Take theirs is pressed, Edit becomes none
+  - while Here is elsewhere, Take theirs is off
+  - while Edit is none, Take theirs is off
+  - while Edit is writing, Take theirs is off
+  - while Edit is saving, Take theirs is off
+  - while Edit is not saved, Take theirs is off
+  - when World accepts edit is pressed, Edit becomes none
+  - when World accepts edit is pressed, Brief becomes later revision
+  - while Edit is none, World accepts edit is off
+  - while Edit is writing, World accepts edit is off
+  - while Edit is not saved, World accepts edit is off
+  - while Edit is clash, World accepts edit is off
+  - when World refuses edit is pressed, Edit becomes not saved
+  - while Edit is none, World refuses edit is off
+  - while Edit is writing, World refuses edit is off
+  - while Edit is not saved, World refuses edit is off
+  - while Edit is clash, World refuses edit is off
+  - when Show revisions is pressed, Panel becomes revisions
+  - while Here is elsewhere, Show revisions is off
+  - while Brief is none, Show revisions is off
+  - when Show what was saved is pressed, Panel becomes revisions
+  - while Here is elsewhere, Show what was saved is off
+  - while Brief is none, Show what was saved is off
+  - when Restore is pressed, Edit becomes saving
+  - while Here is elsewhere, Restore is off
+  - while Brief is none, Restore is off
+  - while Brief is first revision, Restore is off
+  - while Edit is writing, Restore is off
+  - while Edit is saving, Restore is off
+  - while Edit is not saved, Restore is off
+  - while Edit is clash, Restore is off
+  - while Panel is revisions, Restore is ready
+
+  # decisions
+  - when World agent proposes a decision is pressed, Decision becomes proposed
+  - while Turn is none, World agent proposes a decision is off
+  - while Turn is answered, World agent proposes a decision is off
+  - while Turn is failed, World agent proposes a decision is off
+  - while Turn is stopped, World agent proposes a decision is off
+  - while Decision is proposed, World agent proposes a decision is off
+  - while Decision is confirmed, World agent proposes a decision is off
+  - while Decision is dismissed, World agent proposes a decision is off
+  - while Decision is withdrawn, World agent proposes a decision is off
+  - when Confirm is pressed, Decision becomes confirmed
+  - while Here is elsewhere, Confirm is off
+  - while Decision is none, Confirm is off
+  - while Decision is confirmed, Confirm is off
+  - while Decision is dismissed, Confirm is off
+  - while Decision is withdrawn, Confirm is off
+  - when Dismiss is pressed, Decision becomes dismissed
+  - while Here is elsewhere, Dismiss is off
+  - while Decision is none, Dismiss is off
+  - while Decision is confirmed, Dismiss is off
+  - while Decision is dismissed, Dismiss is off
+  - while Decision is withdrawn, Dismiss is off
+  - when Withdraw is pressed, Decision becomes withdrawn
+  - while Here is elsewhere, Withdraw is off
+  - while Decision is none, Withdraw is off
+  - while Decision is proposed, Withdraw is off
+  - while Decision is dismissed, Withdraw is off
+  - while Decision is withdrawn, Withdraw is off
+  - when Show source is pressed, View becomes at the source
+  - when Show source is pressed, Panel becomes closed
+  - while Here is elsewhere, Show source is off
+  - while Decision is none, Show source is off
+  - while Decision is dismissed, Show source is off
+  - while View is at the source, Show source is off
+  - when Follow the line is pressed, View becomes at the source
+  - while Here is elsewhere, Follow the line is off
+  - while Decision is none, Follow the line is off
+  - while Decision is dismissed, Follow the line is off
+  - while Decision is withdrawn, Follow the line is off
+  - while View is at the source, Follow the line is off
+  - when Back to where I was is pressed, View becomes mine
+  - while Here is elsewhere, Back to where I was is off
+  - while View is mine, Back to where I was is off
+
+  # the rail and the panel
+  - when Show the conversation is pressed, Panel becomes closed
+  - when Show the conversation is pressed, View becomes mine
+  - while Here is elsewhere, Show the conversation is off
+  - when Open memory is pressed, Panel becomes memory
+  - while Here is elsewhere, Open memory is off
+  - when Open files is pressed, Panel becomes files
+  - while Here is elsewhere, Open files is off
+  - when Open decisions is pressed, Panel becomes decisions
+  - while Here is elsewhere, Open decisions is off
+  - when Open connections is pressed, Panel becomes connections
+  - while Here is elsewhere, Open connections is off
+  - when Open prospects is pressed, Panel becomes prospects
+  - while Here is elsewhere, Open prospects is off
+  - when Open setup is pressed, Panel becomes setup
+  - while Here is elsewhere, Open setup is off
+  - when Close the panel is pressed, Panel becomes closed
+  - while Here is elsewhere, Close the panel is off
+  - while Panel is closed, Close the panel is off
+  - when Back to the module is pressed, Panel becomes files, only if Panel is a file
+  - when Back to the module is pressed, Panel becomes memory, only if Panel is a memory
+  - when Back to the module is pressed, Panel becomes memory, only if Panel is correcting
+  - when Back to the module is pressed, Panel becomes prospects, only if Panel is a prospect
+  - when Back to the module is pressed, Panel becomes connections, only if Panel is searches
+  - when Back to the module is pressed, Panel becomes earlier, only if Panel is an earlier one
+  - while Here is elsewhere, Back to the module is off
+  - while Panel is closed, Back to the module is off
+  - while Panel is files, Back to the module is off
+  - while Panel is Ada’s work, Back to the module is off
+  - while Panel is memory, Back to the module is off
+  - while Panel is prospects, Back to the module is off
+  - while Panel is prospects wide, Back to the module is off
+  - while Panel is connections, Back to the module is off
+  - while Panel is Notion not connected, Back to the module is off
+  - while Panel is Notion waiting, Back to the module is off
+  - while Panel is Notion refused, Back to the module is off
+  - while Panel is Notion who may use it, Back to the module is off
+  - while Panel is Notion stopped, Back to the module is off
+  - while Panel is what was used, Back to the module is off
+  - while Panel is setup, Back to the module is off
+  - while Panel is earlier, Back to the module is off
+  - while Panel is revisions, Back to the module is off
+  - while Panel is decisions, Back to the module is off
+  - when Widen is pressed, Panel becomes prospects wide, only if Panel is prospects
+  - when Widen is pressed, Panel becomes prospects, only if Panel is prospects wide
+  - while Here is elsewhere, Widen is off
+  - while Panel is prospects, Widen is ready
+  - while Panel is prospects wide, Widen is ready
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is files
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Ada’s work
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is a file
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is memory
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is a memory
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is correcting
+  - when Place on graph is pressed, On the graph becomes all prospects, only if Panel is prospects
+  - when Place on graph is pressed, On the graph becomes all prospects, only if Panel is prospects wide
+  - when Place on graph is pressed, On the graph becomes a prospect, only if Panel is a prospect
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is connections
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Notion not connected
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Notion waiting
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Notion refused
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Notion who may use it
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is Notion stopped
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is searches
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is what was used
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is earlier
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is an earlier one
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is revisions
+  - when Place on graph is pressed, On the graph becomes something else, only if Panel is decisions
+  - while Here is elsewhere, Place on graph is off
+  - while Panel is closed, Place on graph is off
+  - while Panel is setup, Place on graph is off
+  - when Drag Nordfrost out is pressed, Dragging becomes yes
+  - while Here is elsewhere, Drag Nordfrost out is off
+  - while Prospect is none, Drag Nordfrost out is off
+  - while Dragging is yes, Drag Nordfrost out is off
+  - while Panel is prospects, Drag Nordfrost out is ready
+  - while Panel is prospects wide, Drag Nordfrost out is ready
+  - when Drop it on the graph is pressed, On the graph becomes a prospect
+  - when Drop it on the graph is pressed, Panel becomes closed
+  - while Here is elsewhere, Drop it on the graph is off
+  - while Dragging is no, Drop it on the graph is off
+  - when Open the card is pressed, Panel becomes a prospect, only if On the graph is a prospect
+  - when Open the card is pressed, Panel becomes prospects, only if On the graph is all prospects
+  - while Here is elsewhere, Open the card is off
+  - while On the graph is nothing, Open the card is off
+  - while On the graph is something else, Open the card is off
+  - when Take off graph is pressed, On the graph becomes nothing
+  - while Here is elsewhere, Take off graph is off
+  - while On the graph is nothing, Take off graph is off
+
+  # files
+  - when Add file is pressed, File becomes uploading
+  - while Here is elsewhere, Add file is off
+  - while File is uploading, Add file is off
+  - while File is reading, Add file is off
+  - when World stores file is pressed, File becomes reading
+  - while File is none, World stores file is off
+  - while File is reading, World stores file is off
+  - while File is ready, World stores file is off
+  - while File is cannot be read, World stores file is off
+  - while File is removed, World stores file is off
+  - when World refuses file is pressed, File becomes none
+  - while File is none, World refuses file is off
+  - while File is reading, World refuses file is off
+  - while File is ready, World refuses file is off
+  - while File is cannot be read, World refuses file is off
+  - while File is removed, World refuses file is off
+  - when World reads file is pressed, File becomes ready
+  - while File is none, World reads file is off
+  - while File is uploading, World reads file is off
+  - while File is ready, World reads file is off
+  - while File is cannot be read, World reads file is off
+  - while File is removed, World reads file is off
+  - when World cannot read file is pressed, File becomes cannot be read
+  - while File is none, World cannot read file is off
+  - while File is uploading, World cannot read file is off
+  - while File is ready, World cannot read file is off
+  - while File is cannot be read, World cannot read file is off
+  - while File is removed, World cannot read file is off
+  - when Read again is pressed, File becomes reading
+  - while Here is elsewhere, Read again is off
+  - while File is none, Read again is off
+  - while File is uploading, Read again is off
+  - while File is reading, Read again is off
+  - while File is ready, Read again is off
+  - while File is removed, Read again is off
+  - when Open Ada’s work is pressed, Panel becomes Ada’s work
+  - while Here is elsewhere, Open Ada’s work is off
+  - while Panel is files, Open Ada’s work is ready
+  - while Panel is Ada’s work, Open Ada’s work is ready
+  - when Open Customer calls is pressed, Panel becomes files
+  - while Here is elsewhere, Open Customer calls is off
+  - while Panel is files, Open Customer calls is ready
+  - while Panel is Ada’s work, Open Customer calls is ready
+  - while Panel is a file, Open Customer calls is ready
+  - when Open a file is pressed, Panel becomes a file
+  - while Here is elsewhere, Open a file is off
+  - while File is none, Open a file is off
+  - while File is removed, Open a file is off
+  - while Panel is files, Open a file is ready
+  - when Give a new version is pressed, File becomes uploading
+  - while Here is elsewhere, Give a new version is off
+  - while File is none, Give a new version is off
+  - while File is uploading, Give a new version is off
+  - while File is reading, Give a new version is off
+  - while File is removed, Give a new version is off
+  - while Panel is a file, Give a new version is ready
+  - when Remove file is pressed, File becomes removed
+  - when Remove file is pressed, Panel becomes files
+  - while Here is elsewhere, Remove file is off
+  - while File is none, Remove file is off
+  - while File is uploading, Remove file is off
+  - while File is reading, Remove file is off
+  - while File is removed, Remove file is off
+  - while Panel is a file, Remove file is ready
+  - when See what was learned from it is pressed, Panel becomes a memory
+  - while Here is elsewhere, See what was learned from it is off
+  - while Memory is none, See what was learned from it is off
+  - while Memory is forgotten, See what was learned from it is off
+  - while Panel is a file, See what was learned from it is ready
+  - when See the prospect from it is pressed, Panel becomes a prospect
+  - while Here is elsewhere, See the prospect from it is off
+  - while Prospect is none, See the prospect from it is off
+  - while Panel is a file, See the prospect from it is ready
+
+  # memory
+  - when World agent learns is pressed, Memory becomes held
+  - while Agent is none, World agent learns is off
+  - while Agent is saving, World agent learns is off
+  - while Agent is not saved, World agent learns is off
+  - while Memory is held, World agent learns is off
+  - while Memory is corrected, World agent learns is off
+  - while Memory is forgotten, World agent learns is off
+  - when Memory row is pressed, Panel becomes a memory
+  - while Here is elsewhere, Memory row is off
+  - while Memory is none, Memory row is off
+  - while Memory is forgotten, Memory row is off
+  - while Panel is memory, Memory row is ready
+  - when Correct is pressed, Panel becomes correcting, only if Panel is a memory
+  - when Correct is pressed, Memory becomes corrected, only if Panel is correcting
+  - when Correct is pressed, Panel becomes a memory, only if Panel is correcting
+  - while Here is elsewhere, Correct is off
+  - while Memory is none, Correct is off
+  - while Memory is forgotten, Correct is off
+  - while Panel is a memory, Correct is ready
+  - while Panel is correcting, Correct is ready
+  - when Cancel correcting is pressed, Panel becomes a memory
+  - while Here is elsewhere, Cancel correcting is off
+  - while Panel is correcting, Cancel correcting is ready
+  - when Forget is pressed, Memory becomes forgotten
+  - when Forget is pressed, Panel becomes memory
+  - while Here is elsewhere, Forget is off
+  - while Memory is none, Forget is off
+  - while Memory is forgotten, Forget is off
+  - while Panel is a memory, Forget is ready
+  - when Make it a decision is pressed, Decision becomes confirmed
+  - when Make it a decision is pressed, Panel becomes closed
+  - while Here is elsewhere, Make it a decision is off
+  - while Decision is proposed, Make it a decision is off
+  - while Decision is confirmed, Make it a decision is off
+  - while Panel is a memory, Make it a decision is ready
+  - when Open the decision that differs is pressed, Panel becomes decisions
+  - while Here is elsewhere, Open the decision that differs is off
+  - while Panel is correcting, Open the decision that differs is ready
+
+  # prospects
+  - when World agent finds Nordfrost is pressed, Prospect becomes found
+  - while Agent is none, World agent finds Nordfrost is off
+  - while Agent is saving, World agent finds Nordfrost is off
+  - while Agent is not saved, World agent finds Nordfrost is off
+  - while Prospect is found, World agent finds Nordfrost is off
+  - while Prospect is worth approaching, World agent finds Nordfrost is off
+  - while Prospect is contacted, World agent finds Nordfrost is off
+  - while Prospect is talking, World agent finds Nordfrost is off
+  - while Prospect is not a fit, World agent finds Nordfrost is off
+  - when Add prospect is pressed, Prospect becomes found
+  - while Here is elsewhere, Add prospect is off
+  - while Prospect is found, Add prospect is off
+  - while Prospect is worth approaching, Add prospect is off
+  - while Prospect is contacted, Add prospect is off
+  - while Prospect is talking, Add prospect is off
+  - while Prospect is not a fit, Add prospect is off
+  - while Panel is prospects, Add prospect is ready
+  - while Panel is prospects wide, Add prospect is ready
+  - when Prospect row is pressed, Panel becomes a prospect
+  - while Here is elsewhere, Prospect row is off
+  - while Prospect is none, Prospect row is off
+  - while Panel is prospects, Prospect row is ready
+  - while Panel is prospects wide, Prospect row is ready
+  - when World agent judges it worth it is pressed, Prospect becomes worth approaching
+  - while Prospect is none, World agent judges it worth it is off
+  - while Prospect is worth approaching, World agent judges it worth it is off
+  - while Prospect is contacted, World agent judges it worth it is off
+  - while Prospect is talking, World agent judges it worth it is off
+  - while Prospect is not a fit, World agent judges it worth it is off
+  - when World agent judges it no fit is pressed, Prospect becomes not a fit
+  - while Prospect is none, World agent judges it no fit is off
+  - while Prospect is worth approaching, World agent judges it no fit is off
+  - while Prospect is contacted, World agent judges it no fit is off
+  - while Prospect is talking, World agent judges it no fit is off
+  - while Prospect is not a fit, World agent judges it no fit is off
+  - when Move to Contacted is pressed, Prospect becomes contacted
+  - while Here is elsewhere, Move to Contacted is off
+  - while Prospect is none, Move to Contacted is off
+  - while Prospect is contacted, Move to Contacted is off
+  - while Panel is a prospect, Move to Contacted is ready
+  - when Move to Talking is pressed, Prospect becomes talking
+  - while Here is elsewhere, Move to Talking is off
+  - while Prospect is none, Move to Talking is off
+  - while Prospect is talking, Move to Talking is off
+  - while Panel is a prospect, Move to Talking is ready
+
+  # Notion. Connecting it gives nobody access until you say so
+  - when Connect is pressed, Notion becomes connecting
+  - when Connect is pressed, Panel becomes Notion waiting
+  - while Here is elsewhere, Connect is off
+  - while Notion is connecting, Connect is off
+  - while Notion is working, Connect is off
+  - while Notion is stopped, Connect is off
+  - when Connect again is pressed, Notion becomes connecting
+  - when Connect again is pressed, Panel becomes Notion waiting
+  - while Here is elsewhere, Connect again is off
+  - while Notion is not connected, Connect again is off
+  - while Notion is connecting, Connect again is off
+  - while Notion is refused, Connect again is off
+  - while Notion is working, Connect again is off
+  - while Here is elsewhere, Show Notion again is off
+  - while Notion is not connected, Show Notion again is off
+  - while Notion is refused, Show Notion again is off
+  - while Notion is working, Show Notion again is off
+  - while Notion is stopped, Show Notion again is off
+  - when Stop waiting is pressed, Notion becomes not connected
+  - when Stop waiting is pressed, Panel becomes Notion not connected
+  - while Here is elsewhere, Stop waiting is off
+  - while Notion is not connected, Stop waiting is off
+  - while Notion is refused, Stop waiting is off
+  - while Notion is working, Stop waiting is off
+  - while Notion is stopped, Stop waiting is off
+  - when World Notion agrees is pressed, Notion becomes working
+  - when World Notion agrees is pressed, Panel becomes connections, only if Panel is Notion waiting
+  - while Notion is not connected, World Notion agrees is off
+  - while Notion is refused, World Notion agrees is off
+  - while Notion is working, World Notion agrees is off
+  - while Notion is stopped, World Notion agrees is off
+  - when World Notion refuses is pressed, Notion becomes refused
+  - when World Notion refuses is pressed, Panel becomes Notion refused, only if Panel is Notion waiting
+  - while Notion is not connected, World Notion refuses is off
+  - while Notion is refused, World Notion refuses is off
+  - while Notion is working, World Notion refuses is off
+  - while Notion is stopped, World Notion refuses is off
+  - when World Notion stops is pressed, Notion becomes stopped
+  - when World Notion stops is pressed, Panel becomes Notion stopped, only if Panel is connections
+  - when World Notion stops is pressed, Panel becomes Notion stopped, only if Panel is Notion who may use it
+  - while Notion is not connected, World Notion stops is off
+  - while Notion is connecting, World Notion stops is off
+  - while Notion is refused, World Notion stops is off
+  - while Notion is stopped, World Notion stops is off
+  - when Let Ada read them is pressed, Who may use Notion becomes Ada
+  - when Let Ada read them is pressed, Panel becomes connections
+  - while Here is elsewhere, Let Ada read them is off
+  - while Notion is not connected, Let Ada read them is off
+  - while Notion is connecting, Let Ada read them is off
+  - while Notion is refused, Let Ada read them is off
+  - while Notion is stopped, Let Ada read them is off
+  - while Who may use Notion is not asked, Let Ada read them is off
+  - while Who may use Notion is Ada, Let Ada read them is off
+  - when Not now is pressed, Panel becomes closed
+  - while Here is elsewhere, Not now is off
+  - while Panel is Notion who may use it, Not now is ready
+  - when Disconnect is pressed, Notion becomes not connected
+  - when Disconnect is pressed, Panel becomes Notion not connected
+  - while Here is elsewhere, Disconnect is off
+  - while Notion is not connected, Disconnect is off
+  - while Notion is connecting, Disconnect is off
+  - while Notion is refused, Disconnect is off
+  - when See what Ada searched for is pressed, Panel becomes searches
+  - while Here is elsewhere, See what Ada searched for is off
+
+  # around it
+  - when World drops the connection is pressed, Connection becomes lost
+  - while Company is none, World drops the connection is off
+  - while Company is saving, World drops the connection is off
+  - while Company is checking, World drops the connection is off
+  - while Company is not saved, World drops the connection is off
+  - while Connection is lost, World drops the connection is off
+  - when World connects again is pressed, Connection becomes there
+  - while Connection is there, World connects again is off
+  - when World narrows the window is pressed, Window becomes narrow
+  - while Window is narrow, World narrows the window is off
+  - when World widens the window is pressed, Window becomes wide
+  - while Window is wide, World widens the window is off
+  - when Choose Mission is pressed, Palette becomes Mission
+  - while Palette is Mission, Choose Mission is off
+  - when Choose Carbon is pressed, Palette becomes Carbon
+  - while Palette is Carbon, Choose Carbon is off

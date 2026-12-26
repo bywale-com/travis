@@ -37,6 +37,7 @@ Only a record can make the page say that something is done.
 | | not saved → saving | Deploy again |
 | **Conversation** | none, ended → open | Your next message |
 | | open → ended | End conversation. Not while a turn works |
+| **A conversation’s name** | your first words → given by the agent | Its first answer. The next conversation begins with your first words again |
 | **Turn** | none, answered, failed, stopped → working | Send, which makes a new turn |
 | | failed, stopped → working | Try again, on the same turn |
 | | working → answered | The whole answer is saved |
@@ -118,6 +119,20 @@ These rules are in [`graph.yaml`](graph.yaml), and [`check-graph.mjs`](check-gra
 | | placed → not placed | Take off graph, or the thing itself is removed |
 
 Run on 26 December 2026: 8 promises in all 88 situations, 391 presses. All passed, and each was noticed when broken. A drag, the panel's width and where a card sits are not rules.
+
+### 2d. All of v0.1 in Tessera
+
+[`tessera.yaml`](tessera.yaml) is the code of the TRAVIS project: when each of the 55 drawings shows, what every press does, and what is off. It holds the parts above together, and adds what they leave out: which part of the panel is open, the names of conversations, and the steps of connecting Notion. Prospects, memories and earlier conversations are lists in it, with one row for each.
+
+**Connecting gives nobody access.** Once Notion works and nobody may use it, opening Connections asks. *Let Ada read them* answers it. *Not now* closes the panel, and it is asked the next time. It is not asked if you connected while deploying Ada. *Stop waiting* connects nothing. Disconnecting takes the access away, and a connection that stopped and works again keeps it.
+
+There are too many situations to visit them all, so [`check-tessera.mjs`](check-tessera.mjs) follows a path to every drawing and then presses 60,000 more times in a fixed sequence. Each of its 18 promises is also broken on purpose, to see that the check notices. The checks of the parts still visit every situation of their part.
+
+```sh
+node docs/company-os/v0.1/check-tessera.mjs <a Tessera checkout, after npm ci>
+```
+
+It needs a Tessera with rows, from 26 December 2026 or later.
 
 ## 3. Which place you see
 
@@ -207,6 +222,7 @@ Not in the rules, so the app's own tests must prove them:
 ## 7. Where the rules and the app differ
 
 - **What the agent works from** is checked apart from the rest: each thing alone, once with the others untouched and once with them in use.
+- **An agent that asks for Notion** and gets it connected is not asked about again. `tessera.yaml` has only the other two ways, from Connections and while deploying.
 - **How many.** The rules have one turn, one decision and three states of the brief. The app has many turns and decisions, and numbered revisions.
 - **Two saves at the same instant.** The rules do not let the agent save while your save is on its way. In the app it can happen. The database lets one in, and the other becomes a clash.
 - **Not known yet** is part of "saving" and "working" here. On the page it is said in words after a few seconds.
